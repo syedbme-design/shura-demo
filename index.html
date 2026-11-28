@@ -47,6 +47,7 @@ button{font:inherit;cursor:pointer}
 .lanternup{animation:lup 3.2s ease-out forwards}
 @keyframes lup{0%{transform:translateY(50px);opacity:0}25%{opacity:1}100%{transform:translateY(-20px);opacity:1}}
 @media (prefers-reduced-motion:reduce){.lanternup{animation:none}.dust,.dust:hover{transform:none;transition:none}}
+@media (max-width:900px){.heroside{display:none}}
 @media (max-width:760px){header{gap:12px!important;padding:14px 18px!important}.hlogo img{width:50px!important;height:34px!important}.menubtn{display:flex!important}.mainnav{display:none!important}.mainnav.open{display:flex!important;order:3;width:100%;flex-direction:column;gap:0!important;font-size:17px!important}.mainnav.open a{padding:13px 4px;border-top:1px solid rgba(127,127,127,.22)}.hright{order:2;width:100%;justify-content:space-between}.thsub{display:none}.hright a{padding:9px 14px!important;font-size:14px!important}}
 @media (max-width:600px){.gamegrid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important}.gamedesc{display:none}.gamecard{padding:12px!important;gap:10px!important;border-radius:18px!important}.gamecard strong{font-size:14px!important}.gicon{width:38px!important;height:38px!important;border-radius:12px!important}}
 @media (prefers-reduced-motion:reduce){.kenburns,.ring,.twinkle,.starspin,.breath,.calmline,.rotb,.dota,.dotb,.logobreathe,.logowrap::before{animation:none}.rise{animation:none;opacity:1}}
@@ -84,8 +85,40 @@ button{font:inherit;cursor:pointer}
 </header>
 
 <!-- Opening hero (client artwork) -->
-<section id="top" class="herofit" aria-labelledby="hero-title" style="max-width: min(1536px, calc((100vh - 110px) * 1.5)); margin: 0 auto; padding: 0 0 24px">
-  <div class="herobox" style="position: relative; width: 100%; overflow: hidden; display: flex; flex-direction: column; container-type: inline-size; background: {{t.heroBg2}}; border-radius: {{t.heroRadius}}; -webkit-mask-image: {{t.heroMask}}; mask-image: {{t.heroMask}}">
+<section id="top" class="herofit" aria-labelledby="hero-title" style="position: relative; margin: 0; padding: 0 0 24px; overflow: hidden; background: radial-gradient(55% 75% at 50% 38%, {{t.heroBg1}}, {{t.heroBg2}} 100%)">
+  <svg class="heroside heroside-l" viewBox="0 0 320 820" preserveAspectRatio="xMinYMax meet" aria-hidden="true" style="position: absolute; top: 0; bottom: 0; left: 0; width: max(0px, calc((100% - min(1536px, (100vh - 110px) * 1.5)) / 2 + 90px)); height: 100%; z-index: 0; pointer-events: none">
+  <g fill="none" stroke="{{t.artMain}}" stroke-width="1.1" vector-effect="non-scaling-stroke" stroke-linecap="round" opacity=".32">
+    <path d="M150 0V170"></path>
+    <path d="M150 170l-14 12v40l14 14 14-14v-40z"></path><path d="M136 196h28M136 210h28"></path><path d="M150 236v10"></path>
+    <path d="M70 0V96"></path><path d="M70 96l-9 8v26l9 9 9-9v-26z"></path>
+    <path d="M232 300a26 26 0 1 0 22 40 21 21 0 1 1-22-40z" stroke="{{t.artAccent}}"></path>
+    <path d="M10 820C40 740 30 690 70 640S120 560 110 500" stroke-width="1.6"></path>
+    <path d="M70 640c-22-6-36-22-38-42 22 4 36 20 38 42zM84 610c18-14 38-16 54-8-14 16-34 18-54 8zM98 560c-20-10-30-28-28-48 20 8 30 26 28 48zM108 520c16-16 36-20 52-14-12 18-32 22-52 14zM40 720c-22 0-40-12-48-30 22-2 40 10 48 30zM52 690c14-18 34-24 52-18-10 18-30 24-52 18z"></path>
+    <path d="M250 820c-10-50 10-90 40-118" stroke-width="1.4"></path>
+    <path d="M262 760c-20-4-32-18-34-36 20 4 32 18 34 36zM272 734c14-14 32-16 46-10-12 14-30 16-46 10z"></path>
+  </g>
+  <g fill="{{t.artAccent}}" opacity=".5">
+    <path d="M60 300l3 9 9 3-9 3-3 9-3-9-9-3 9-3z"></path><path d="M220 120l2 6 6 2-6 2-2 6-2-6-6-2 6-2z"></path><path d="M120 420l2 6 6 2-6 2-2 6-2-6-6-2 6-2z"></path><path d="M270 470l2.5 7 7 2.5-7 2.5-2.5 7-2.5-7-7-2.5 7-2.5z"></path><path d="M190 600l2 5 5 2-5 2-2 5-2-5-5-2 5-2z"></path>
+    <circle cx="30" cy="200" r="1.6"></circle><circle cx="250" cy="220" r="1.4"></circle><circle cx="200" cy="380" r="1.6"></circle><circle cx="40" cy="470" r="1.3"></circle><circle cx="290" cy="560" r="1.5"></circle><circle cx="160" cy="300" r="1.2"></circle>
+  </g>
+</svg>
+<svg class="heroside heroside-r" viewBox="0 0 320 820" preserveAspectRatio="xMinYMax meet" aria-hidden="true" style="position: absolute; top: 0; bottom: 0; right: 0; transform: scaleX(-1); width: max(0px, calc((100% - min(1536px, (100vh - 110px) * 1.5)) / 2 + 90px)); height: 100%; z-index: 0; pointer-events: none">
+  <g fill="none" stroke="{{t.artMain}}" stroke-width="1.1" vector-effect="non-scaling-stroke" stroke-linecap="round" opacity=".32">
+    <path d="M150 0V170"></path>
+    <path d="M150 170l-14 12v40l14 14 14-14v-40z"></path><path d="M136 196h28M136 210h28"></path><path d="M150 236v10"></path>
+    <path d="M70 0V96"></path><path d="M70 96l-9 8v26l9 9 9-9v-26z"></path>
+    <path d="M232 300a26 26 0 1 0 22 40 21 21 0 1 1-22-40z" stroke="{{t.artAccent}}"></path>
+    <path d="M10 820C40 740 30 690 70 640S120 560 110 500" stroke-width="1.6"></path>
+    <path d="M70 640c-22-6-36-22-38-42 22 4 36 20 38 42zM84 610c18-14 38-16 54-8-14 16-34 18-54 8zM98 560c-20-10-30-28-28-48 20 8 30 26 28 48zM108 520c16-16 36-20 52-14-12 18-32 22-52 14zM40 720c-22 0-40-12-48-30 22-2 40 10 48 30zM52 690c14-18 34-24 52-18-10 18-30 24-52 18z"></path>
+    <path d="M250 820c-10-50 10-90 40-118" stroke-width="1.4"></path>
+    <path d="M262 760c-20-4-32-18-34-36 20 4 32 18 34 36zM272 734c14-14 32-16 46-10-12 14-30 16-46 10z"></path>
+  </g>
+  <g fill="{{t.artAccent}}" opacity=".5">
+    <path d="M60 300l3 9 9 3-9 3-3 9-3-9-9-3 9-3z"></path><path d="M220 120l2 6 6 2-6 2-2 6-2-6-6-2 6-2z"></path><path d="M120 420l2 6 6 2-6 2-2 6-2-6-6-2 6-2z"></path><path d="M270 470l2.5 7 7 2.5-7 2.5-2.5 7-2.5-7-7-2.5 7-2.5z"></path><path d="M190 600l2 5 5 2-5 2-2 5-2-5-5-2 5-2z"></path>
+    <circle cx="30" cy="200" r="1.6"></circle><circle cx="250" cy="220" r="1.4"></circle><circle cx="200" cy="380" r="1.6"></circle><circle cx="40" cy="470" r="1.3"></circle><circle cx="290" cy="560" r="1.5"></circle><circle cx="160" cy="300" r="1.2"></circle>
+  </g>
+</svg>
+<div class="herobox" style="position: relative; z-index: 1; width: 100%; max-width: min(1536px, calc((100vh - 110px) * 1.5)); margin: 0 auto; overflow: hidden; display: flex; flex-direction: column; container-type: inline-size; background: transparent; border-radius: {{t.heroRadius}}; -webkit-mask-image: linear-gradient(to right, transparent, #000 12%, #000 88%, transparent), linear-gradient(to bottom, #000 80%, transparent); -webkit-mask-composite: source-in; mask-image: linear-gradient(to right, transparent, #000 12%, #000 88%, transparent), linear-gradient(to bottom, #000 80%, transparent); mask-composite: intersect">
     <div class="heroart" style="position: relative; width: 100%; aspect-ratio: 1536 / 1024; overflow: hidden">
     
     <svg viewBox="0 0 1536 1024" preserveAspectRatio="xMidYMax slice" aria-hidden="true" style="position: absolute; inset: 0; width: 100%; height: 100%">
