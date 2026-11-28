@@ -64,7 +64,7 @@ button{font:inherit;cursor:pointer}
 
 
 <!-- Header -->
-<header style="max-width: 1240px; margin: 0 auto; padding: 22px 28px; display: flex; flex-wrap: wrap; gap: 18px; align-items: center; justify-content: space-between">
+<header class="sitehead" style="position: sticky; top: 0; z-index: 60; background: {{t.page}}; border-bottom: 1px solid {{t.line2}}; margin: 0; padding: 12px max(28px, calc((100% - 1184px) / 2)); display: flex; flex-wrap: wrap; gap: 18px; align-items: center; justify-content: space-between">
   <a href="index.html" class="hlogo" aria-label="Shura home" style="display: flex; flex-direction: column; align-items: center; gap: 2px">
     <span class="logowrap"><img class="logobreathe" src="assets/img/logo-mark.png" alt="" width="62" height="42" style="display: block; width: 62px; height: 42px"></span>
     <span style="font-family: Lora, serif; font-size: 13px; font-weight: 600; letter-spacing: 5px; padding-left: 5px; color: {{t.ink}}">SHURA</span>
@@ -122,9 +122,102 @@ button{font:inherit;cursor:pointer}
   <div style="display: flex; flex-direction: column; gap: 8px"><strong style="color: {{t.ink}}">Support</strong><a href="help.html">Contact</a><a href="help.html">FAQ</a><a href="for-therapists.html">Join as a therapist</a><a href="help.html">Privacy &amp; grievance officer</a><a href="help.html">Crisis help</a></div>
   <div style="display: flex; flex-direction: column; gap: 8px"><strong style="color: {{t.ink}}">Connect</strong><span>connect@shura.health</span><span>© 2026 Shura. All rights reserved.</span></div>
 </footer>
+<!-- sakina:start -->
+<!-- Sakina assistant -->
+<div class="sakina" style="position: fixed; right: 20px; bottom: 20px; z-index: 80; display: flex; flex-direction: column; align-items: flex-end; gap: 12px; font-family: Inter, system-ui, sans-serif; max-width: calc(100vw - 40px)">
+  <sc-if value="{{skOpen}}" hint-placeholder-val="{{ false }}">
+    <section role="dialog" aria-label="Sakina, Shura’s helper" style="width: 370px; max-width: 100%; height: min(560px, calc(100vh - 120px)); display: flex; flex-direction: column; border-radius: 22px; overflow: hidden; background: #F4EFE8; color: #1F2522; box-shadow: 0 18px 50px rgba(20,30,25,.28); border: 1px solid #E2D9CA">
+      <div style="display: flex; align-items: center; gap: 12px; padding: 14px 16px; background: #1E2522; color: #F4EFE8">
+        <span aria-hidden="true" style="width: 38px; height: 38px; border-radius: 50%; background: #2F5D50; display: flex; align-items: center; justify-content: center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#EDB766" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"></path><path d="M17 3.5l.6 1.6 1.6.6-1.6.6-.6 1.6-.6-1.6-1.6-.6 1.6-.6z"></path></svg></span>
+        <span style="display: flex; flex-direction: column; flex: 1; min-width: 0"><span style="font-family: Lora, serif; font-size: 17px; font-weight: 600">Sakina</span><span style="font-size: 12px; opacity: .8">Quick answers about Shura</span></span>
+        <button type="button" onClick="{{skClose}}" aria-label="Close Sakina" style="width: 34px; height: 34px; border-radius: 50%; border: 0; background: rgba(255,255,255,.12); color: #F4EFE8; font-size: 18px; line-height: 1; cursor: pointer">×</button>
+      </div>
+      <div id="sk-log" role="log" aria-live="polite" style="flex: 1; overflow-y: auto; padding: 16px; display: flex; flex-direction: column; gap: 10px">
+        <sc-for list="{{skMsgs}}" as="m" hint-placeholder-count="2"><div style="align-self: {{m.align}}; max-width: 86%; display: flex; flex-direction: column; gap: 8px; padding: 11px 14px; border-radius: 16px; border: 1px solid {{m.bd}}; background: {{m.bg}}; color: {{m.ink}}; font-size: 14px; line-height: 1.55"><span class="skwho" style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">{{m.who}}:</span><span>{{m.a}}</span><sc-if value="{{m.hasLinks}}" hint-placeholder-val="{{ false }}"><span style="display: flex; flex-wrap: wrap; gap: 6px"><sc-for list="{{m.links}}" as="lk" hint-placeholder-count="2"><a href="{{lk.h}}" style="padding: 6px 12px; border-radius: 999px; background: #EAF1EC; color: #2F5D50; font-size: 13px; font-weight: 600; text-decoration: none">{{lk.t}} →</a></sc-for></span></sc-if></div></sc-for>
+      </div>
+      <div style="display: flex; gap: 6px; overflow-x: auto; padding: 0 16px 10px">
+        <sc-for list="{{skQuick}}" as="qk" hint-placeholder-count="4"><button type="button" onClick="{{qk.go}}" style="flex: none; padding: 7px 12px; border-radius: 999px; border: 1px solid #D3C9B8; background: #FFFFFF; color: #1F2522; font-size: 13px; font-weight: 500; white-space: nowrap; cursor: pointer">{{qk.q}}</button></sc-for>
+      </div>
+      <div style="display: flex; gap: 8px; padding: 10px 12px; border-top: 1px solid #E2D9CA; background: #FBF8F3">
+        <label for="sk-in" style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">Ask Sakina a question</label>
+        <input id="sk-in" type="text" autocomplete="off" value="{{skDraft}}" onInput="{{skType}}" onKeyDown="{{skKey}}" placeholder="Type a question…" style="flex: 1; min-width: 0; padding: 11px 14px; border-radius: 999px; border: 1px solid #D3C9B8; background: #FFFFFF; color: #1F2522; font-size: 15px">
+        <button type="button" onClick="{{skSend}}" style="padding: 0 16px; border-radius: 999px; border: 0; background: #1E2522; color: #FFFFFF; font-size: 14px; font-weight: 600; cursor: pointer">Send</button>
+      </div>
+      <p style="margin: 0; padding: 8px 14px 12px; background: #FBF8F3; font-size: 11px; line-height: 1.45; color: #5F6662">Sakina gives general answers about Shura. It isn’t a therapist and can’t give medical advice. In an emergency, call your local emergency number.</p>
+    </section>
+  </sc-if>
+  <button type="button" onClick="{{skToggle}}" aria-expanded="{{skExp}}" aria-label="Ask Sakina, Shura’s helper" style="display: flex; align-items: center; gap: 10px; padding: 12px 18px 12px 12px; border-radius: 999px; border: 0; background: #1E2522; color: #F4EFE8; font-size: 15px; font-weight: 600; box-shadow: 0 10px 28px rgba(20,30,25,.3); cursor: pointer">
+    <span aria-hidden="true" style="width: 32px; height: 32px; border-radius: 50%; background: #2F5D50; display: flex; align-items: center; justify-content: center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#EDB766" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"></path></svg></span>
+    Ask Sakina
+  </button>
+</div>
+<!-- sakina:end -->
 </div>
 </template>
 <script type="text/plain" id="dc-logic">
+// sakina:start
+// ---- Sakina: quick-answer assistant (built-in answers, no network) ----
+function sakinaVals(c) {
+  const S = c.state || {};
+  const sk = S.sk || { open: false, draft: '', msgs: [] };
+  const set = (patch) => c.setState({ sk: Object.assign({}, sk, patch) });
+  let cur = 'USD', loc = 'en-US';
+  try { loc = navigator.language || 'en-US'; } catch (e) {}
+  try {
+    const z = Intl.DateTimeFormat().resolvedOptions().timeZone || '';
+    const ZC = { 'Asia/Kolkata': 'INR', 'Asia/Calcutta': 'INR', 'Europe/London': 'GBP', 'Asia/Dubai': 'AED', 'Asia/Riyadh': 'SAR', 'Asia/Qatar': 'QAR', 'Asia/Karachi': 'PKR', 'Asia/Dhaka': 'BDT', 'Asia/Kuala_Lumpur': 'MYR', 'Asia/Singapore': 'SGD', 'Asia/Jakarta': 'IDR', 'Europe/Istanbul': 'TRY', 'Africa/Johannesburg': 'ZAR', 'Pacific/Auckland': 'NZD', 'America/Toronto': 'CAD', 'America/Vancouver': 'CAD' };
+    cur = ZC[z] || (z.indexOf('Australia/') === 0 ? 'AUD' : z.indexOf('America/') === 0 ? 'USD' : /^Europe\/(Paris|Berlin|Amsterdam|Madrid|Rome|Brussels|Vienna|Helsinki|Lisbon|Dublin)$/.test(z) ? 'EUR' : 'USD');
+  } catch (e) {}
+  const RATE = { INR: 1, USD: 0.0118, GBP: 0.0093, EUR: 0.0108, CAD: 0.0165, AUD: 0.018, NZD: 0.02, AED: 0.0433, SAR: 0.0442, QAR: 0.0429, MYR: 0.052, SGD: 0.0156, PKR: 3.3, BDT: 1.42, ZAR: 0.21, TRY: 0.48, IDR: 190 };
+  const money = (inr) => { const v = inr * RATE[cur]; const r = v >= 1000 ? Math.round(v / 50) * 50 : v >= 100 ? Math.round(v / 5) * 5 : Math.round(v); try { return new Intl.NumberFormat(loc, { style: 'currency', currency: cur, maximumFractionDigits: 0 }).format(r); } catch (e) { return cur + ' ' + r; } };
+  const CRISIS = { a: 'I’m really glad you reached out. If you might act on these thoughts or you’re in danger, please call your local emergency number now, or contact a free helpline for your country. You don’t have to go through this alone, and talking to someone right now can help.', l: [['Crisis helplines', 'help.html'], ['Grounding exercise', 'calm-corner.html']], crisis: true };
+  const KB = [
+    { k: /suicid|kill (my|me)|end (my|it all)|want to die|don.?t want to (live|be here)|self.?harm|hurt(ing)? myself|harm(ing)? myself|cut(ting)? myself|overdose|no reason to live/, r: CRISIS },
+    { k: /emergenc|urgent|crisis|helpline|hotline|help now|not safe|unsafe|in danger|abuse/, r: { a: 'If you or someone else is in danger, please call your local emergency number now. For free, confidential support any time, our Help page lists helplines for several countries. Shura is not an emergency service, but we are here for you when you’re ready.', l: [['Crisis helplines', 'help.html'], ['Grounding exercise', 'calm-corner.html']], crisis: true } },
+    { k: /^(hi|hello|hey|salaam|salam|assalam|as.?salamu|asalam)/, r: { a: 'Wa ʿalaykum as-salām. I’m Sakina, Shura’s helper. I can answer quick questions about sessions, prices, booking, privacy and more. What would you like to know?' } },
+    { k: /price|\bcosts?\b|\bfees?\b|how much|charge|expensive|afford|\bfree\b/, r: { a: 'Your first session is free. After that, sessions are usually ' + money(800) + ' – ' + money(2000) + ', depending on the therapist. Each profile shows the exact price in your currency before you book.', l: [['See therapists', 'therapists.html'], ['Services', 'services.html']] } },
+    { k: /\bpay|\bcard\b|\bupi\b|wallet|refund|money back/, r: { a: 'You pay once per session, with no subscriptions or hidden charges, by card or a local payment method through our secure checkout. Cancel at least 4 hours before for a full refund (5–7 business days). If your therapist cancels, you always get a full refund.', l: [['Cancellations & refunds', 'help.html']] } },
+    { k: /my (next |upcoming )?(session|appointment|booking)s?\b|upcoming|join (my )?(call|session)|session link|my therapist/, r: { a: 'Your upcoming sessions, the join link and messages with your therapist are all in My space. The join button opens 10 minutes before your session.', l: [['Open My space', 'my-space.html']] } },
+    { k: /cancel|reschedul|change (my )?(session|time|booking)|miss/, r: { a: 'You can cancel or reschedule from My space. Cancel at least 4 hours before your session for a full refund. Cancelling later, or not joining, isn’t refunded, and a late-cancelled free session counts as used.', l: [['My space', 'my-space.html'], ['Full policy', 'help.html']] } },
+    { k: /\bbook|appointment|\bschedul|\bslots?\b|\bget started|\bstart\b|\bbegin|sign ?up|register|join a session/, r: { a: 'Booking takes about two minutes: choose a therapist, pick an open slot (shown in your local time), and confirm. Your first session is free.', l: [['Get started', 'get-started.html'], ['Book a session', 'book-a-session.html']] } },
+    { k: /privat|privac|confidential|secret|data|safe|secure|who (can )?see|anonym|bank statement/, r: { a: 'Your sessions and notes are private and encrypted. Only your therapist can read your notes, we never sell your data, and you can download or delete it any time. Bank statements and emails use a neutral name.', l: [['Privacy details', 'help.html']] } },
+    { k: /\b(sisters?|brothers?|female|male|wom[ae]n|m[ae]n|gender|lady|gents?)\b/, r: { a: 'Yes, you can choose to talk with a sister or a brother. Use the filter on the Therapists page, or set it during onboarding so your matches fit.', l: [['Find a therapist', 'therapists.html']] } },
+    { k: /language|arabic|urdu|hindi|bengali|malay|turkish|french|somali|tamil/, r: { a: 'Our therapists offer sessions in several languages, including English, Arabic, Urdu, Hindi and more. Filter by language on the Therapists page.', l: [['Filter by language', 'therapists.html']] } },
+    { k: /become a therapist|join as|i am a therapist|i.?m a therapist|apply|work (with|for) (you|shura)|career|partner/, r: { a: 'We’d love to hear from you. Licensed therapists can apply on our For therapists page. You set your own consulting hours and we handle bookings and payments.', l: [['For therapists', 'for-therapists.html']] } },
+    { k: /therapist|counsel|psycholog|choose|match|qualif|licen|who are/, r: { a: 'All Shura therapists are licensed and verified. You can browse profiles, filter by concern, language, gender, price and time, and pick whoever feels right. We also suggest matches from your onboarding answers.', l: [['Browse therapists', 'therapists.html']] } },
+    { k: /islam|faith|quran|qur.an|hadith|deen|spiritual|religio|dua|prayer|salah/, r: { a: 'You choose how much faith is part of your care: faith-integrated (your therapist may draw on Qur’an and Hadith), faith-aware (respects your values without actively bringing faith in), or no preference. Therapy stays evidence-based either way.', l: [['Our approach', 'about.html']] } },
+    { k: /video|audio|online|call|chat|how (are|do) sessions|zoom|in.?person/, r: { a: 'Sessions are online by secure video or audio call, so you can join from anywhere. Sessions are 50 minutes. You can also message your therapist between sessions in My space.', l: [['Services', 'services.html']] } },
+    { k: /under ?18|\bteen|\bchild|\bkids?\b|\bparent|\bminor|guardian|\bson\b|daughter/, r: { a: 'Under-18s are welcome. A parent or guardian gives consent first. They see bookings and payments, but not what is said in sessions unless there is a serious safety risk.', l: [['Get started', 'get-started.html']] } },
+    { k: /anxi|panic|stress|breath|\bcalm|overwhelm|can.?t sleep|worr|\bsad\b|lonely|depress/, r: { a: 'I’m sorry it feels heavy right now. The Calm Corner has short exercises that can help in the moment: guided breathing, 5-4-3-2-1 grounding, a worry sorter and a tasbih counter. If this keeps coming back, talking with a therapist can really help.', l: [['Open Calm Corner', 'calm-corner.html'], ['Find a therapist', 'therapists.html']] } },
+    { k: /\bverses?\b|\bayah|\bayat|\bhub\b|article|podcast|\breading\b/, r: { a: 'Shura Hub has Qur’an verses with short reflections, grouped by topic: patience, anxiety, forgiveness, strength and more.', l: [['Open Shura Hub', 'shura-hub.html']] } },
+    { k: /contact|email|human|person|support team|talk to (someone|a person)|complain|grievance/, r: { a: 'You can reach our team at connect@shura.health. For privacy requests, our grievance officer is listed on the Help page.', l: [['Help & support', 'help.html']] } },
+    { k: /what is shura|about (you|shura|us)|who (are|runs)|founder|mission/, r: { a: 'Shura is an online mental-health platform where faith meets healing. It connects you with licensed Muslim therapists, and was founded by Asma Fathima.', l: [['About us', 'about.html']] } },
+    { k: /thank|jazak|shukran|\bbye\b/, r: { a: 'Wa iyyākum. Take care of yourself. I’m here whenever you have another question.' } }
+  ];
+  const FALLBACK = { a: 'I’m not sure about that one yet. I can help with prices, booking, cancellations, privacy, choosing a therapist and Calm Corner exercises. For anything else, our team is at connect@shura.health. I can’t give medical or clinical advice; a therapist is the right person for that.', l: [['Help & FAQ', 'help.html']] };
+  const answer = (q) => { const t = q.toLowerCase(); for (const e of KB) if (e.k.test(t)) return e.r; return FALLBACK; };
+  const ask = (q) => {
+    q = (q || '').trim(); if (!q) return;
+    const r = answer(q);
+    set({ open: true, draft: '', msgs: sk.msgs.concat([{ me: true, a: q }, r]) });
+    setTimeout(() => { try { const b = document.getElementById('sk-log'); if (b) b.scrollTop = b.scrollHeight; } catch (e) {} }, 30);
+  };
+  const QUICK = ['How much does it cost?', 'How do I book?', 'Is it private?', 'Cancel or reschedule', 'Choose a sister or brother', 'I need help now'];
+  const msgs = [{ me: false, a: 'As-salāmu ʿalaykum, I’m Sakina. Ask me anything about Shura, or tap a question below.' }].concat(sk.msgs).map(m => ({
+    a: m.a, who: m.me ? 'You' : 'Sakina',
+    align: m.me ? 'flex-end' : 'flex-start', bg: m.me ? '#2F5D50' : (m.crisis ? '#FBE3DC' : '#FFFFFF'), ink: m.me ? '#FFFFFF' : '#1F2522', bd: m.me ? '#2F5D50' : (m.crisis ? '#E98A74' : '#E2D9CA'),
+    links: (m.l || []).map(([t, h]) => ({ t, h })), hasLinks: !!(m.l && m.l.length)
+  }));
+  return {
+    skOpen: !!sk.open, skClosed: !sk.open, skMsgs: msgs, skDraft: sk.draft,
+    skQuick: QUICK.map(q => ({ q, go: () => ask(q) })),
+    skToggle: () => set({ open: !sk.open }), skClose: () => set({ open: false }),
+    skType: (e) => set({ draft: e && e.target ? e.target.value : '' }),
+    skKey: (e) => { if (e && e.key === 'Enter') { e.preventDefault(); ask(e.target.value); } },
+    skSend: () => ask(sk.draft), skExp: sk.open ? 'true' : 'false'
+  };
+}
+// sakina:end
 class Component extends DCLogic {
   constructor(p) { super(p); this.state = { skin: (() => { try { return localStorage.getItem('shura.skin'); } catch (e) { return null; } })(), mood: 'anxious', concern: 'Anxiety', svc: 0, faq: 0, f: {}, fopen: null, game: 'breathe', mBefore: 6, mAfter: 6, bOn: false, bPhase: 0, bCount: 0, bDone: false, popped: [], lText: '', lDone: false, sText: '', mine: [], allah: [], grStep: 0, grN: 0, tCount: 0, tRound: 0, hubTab: 'verses', hubTopic: 'All', hubN: 9, hubOpen: null, menu: false }; }
   renderVals() {
@@ -384,6 +477,9 @@ class Component extends DCLogic {
   componentDidMount() { this._onStore = (e) => { if (e.key === 'shura.skin' && (e.newValue === 'light' || e.newValue === 'dark')) this.setState({ skin: e.newValue }); }; try { window.addEventListener('storage', this._onStore); } catch (e) {} }
   componentWillUnmount() { if (this._bt) clearInterval(this._bt); try { window.removeEventListener('storage', this._onStore); } catch (e) {} }
 }
+// sakina:start
+{ const __rv = Component.prototype.renderVals; Component.prototype.renderVals = function () { return Object.assign(__rv.call(this), sakinaVals(this)); }; }
+// sakina:end
 </script>
 </body>
 </html>

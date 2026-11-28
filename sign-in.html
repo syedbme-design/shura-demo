@@ -82,8 +82,7 @@ input,select{font:inherit}
         <div style="display: flex; flex-direction: column; gap: 10px; padding: 16px; border-radius: 16px; background: #FFFFFF">
           <label style="display: flex; gap: 10px; font-size: 14px; line-height: 1.5"><input type="checkbox" style="width: 18px; height: 18px; margin-top: 2px; accent-color: #2F5D50"><span><strong>Privacy notice (required).</strong> I have read how Shura uses my data: encrypted, protected and never sold. <a href="help.html">Read it</a></span></label>
           <label style="display: flex; gap: 10px; font-size: 14px; line-height: 1.5"><input type="checkbox" style="width: 18px; height: 18px; margin-top: 2px; accent-color: #2F5D50"><span><strong>Online therapy consent (required).</strong> I understand sessions are online, Shura is not an emergency service, and my therapist may act if my safety is at risk. <a href="help.html">Read it</a></span></label>
-          <label style="display: flex; gap: 10px; font-size: 14px; line-height: 1.5"><input type="checkbox" style="width: 18px; height: 18px; margin-top: 2px; accent-color: #2F5D50"><span>Send me gentle reminders and updates (optional; you can switch this off any time).</span></label>
-        </div>
+                  </div>
         <button type="button" onClick="{{afterAbout}}" style="padding: 15px; border-radius: 14px; border: 0; background: #1E2522; color: #FFFFFF; font-size: 16px; font-weight: 600">Continue</button>
       </section>
     </sc-if>
@@ -105,25 +104,113 @@ input,select{font:inherit}
       </section>
     </sc-if>
 
-    <sc-if value="{{is.prefs}}" hint-placeholder-val="{{ false }}">
-      <section style="display: flex; flex-direction: column; gap: 16px">
-        <h1 style="margin: 0; font-family: Lora, serif; font-size: 32px; font-weight: 600">What would help you most?</h1>
-        <span style="font-size: 14px; font-weight: 600">I’d prefer to talk with</span>
-        <div style="display: flex; gap: 10px; flex-wrap: wrap"><sc-for list="{{pref}}" as="p" hint-placeholder-count="3"><button type="button" onClick="{{p.pick}}" aria-pressed="{{p.on}}" style="padding: 11px 18px; border-radius: 999px; border: 1px solid {{p.border}}; background: {{p.bg}}; color: {{p.ink}}; font-size: 15px; font-weight: 600">{{p.t}}</button></sc-for></div>
-        <span style="font-size: 14px; font-weight: 600">Things on my mind</span>
-        <div style="display: flex; gap: 8px; flex-wrap: wrap"><sc-for list="{{topics}}" as="tp" hint-placeholder-count="8"><span style="padding: 9px 14px; border-radius: 999px; border: 1px solid #D3C9B8; background: #FFFFFF; font-size: 14px">{{tp}}</span></sc-for></div>
-        <label for="lg" style="font-size: 14px; font-weight: 600">Language</label>
-        <select id="lg" style="padding: 14px 16px; border-radius: 14px; border: 1px solid #D3C9B8; background: #FFFFFF; font-size: 16px"><option>English</option><option>Arabic</option><option>Urdu</option><option>Hindi</option><option>Bengali</option><option>Malay</option><option>Turkish</option><option>French</option><option>Somali</option></select>
-        <button type="button" onClick="{{next}}" style="padding: 15px; border-radius: 14px; border: 0; background: #1E2522; color: #FFFFFF; font-size: 16px; font-weight: 600">See my matches</button>
+    <sc-if value="{{is.concerns}}" hint-placeholder-val="{{ false }}">
+      <section style="display: flex; flex-direction: column; gap: 14px">
+        <span style="font-size: 12px; font-weight: 700; letter-spacing: .8px; text-transform: uppercase; color: #2F5D50">{{stepLabel}}</span>
+        <h1 style="margin: 0; font-family: Lora, serif; font-size: 32px; font-weight: 600">What brings you to Shura?</h1>
+        <p style="margin: 0 0 4px; font-size: 15px; line-height: 1.6; color: #3E4642">Choose as many as you like. This helps us suggest the right therapist. Only you and your therapist will see it.</p>
+        <span style="font-size: 15px; font-weight: 600">Things on my mind</span>
+        <div role="group" style="display: flex; gap: 8px; flex-wrap: wrap"><sc-for list="{{topics}}" as="c" hint-placeholder-count="6"><button type="button" onClick="{{c.pick}}" aria-pressed="{{c.on}}" style="padding: 10px 16px; border-radius: 999px; border: 1px solid {{c.border}}; background: {{c.bg}}; color: {{c.ink}}; font-size: 14px; font-weight: 600">{{c.mark}}{{c.t}}</button></sc-for></div>
+        <label for="oth" style="font-size: 15px; font-weight: 600">Something else? <span style="font-weight: 400; color: #5F6662">(optional)</span></label>
+        <input id="oth" type="text" value="{{other}}" onInput="{{setOther}}" placeholder="In a few words" style="padding: 14px 16px; border-radius: 14px; border: 1px solid #D3C9B8; background: #FFFFFF; font-size: 16px">
+        <span style="font-size: 15px; font-weight: 600">Have you spoken with a therapist or counsellor before?</span>
+        <div role="group" style="display: flex; gap: 8px; flex-wrap: wrap"><sc-for list="{{before}}" as="c" hint-placeholder-count="6"><button type="button" onClick="{{c.pick}}" aria-pressed="{{c.on}}" style="padding: 10px 16px; border-radius: 999px; border: 1px solid {{c.border}}; background: {{c.bg}}; color: {{c.ink}}; font-size: 14px; font-weight: 600">{{c.mark}}{{c.t}}</button></sc-for></div>
+        <label for="hope" style="font-size: 15px; font-weight: 600">What would you like to feel or change? <span style="font-weight: 400; color: #5F6662">(optional)</span></label>
+        <textarea id="hope" rows="2" value="{{hope}}" onInput="{{setHope}}" placeholder="For example: sleep better, argue less at home, feel closer to Allah" style="padding: 14px 16px; border-radius: 14px; border: 1px solid #D3C9B8; background: #FFFFFF; font-size: 16px; font-family: inherit; resize: vertical"></textarea>
+        <div style="display: flex; gap: 10px; align-items: center">
+          <button type="button" onClick="{{back}}" style="padding: 15px 20px; border-radius: 14px; border: 1px solid #D3C9B8; background: #FFFFFF; color: #1F2522; font-size: 16px; font-weight: 600">Back</button>
+          <button type="button" onClick="{{next}}" style="flex: 1; padding: 15px; border-radius: 14px; border: 0; background: #1E2522; color: #FFFFFF; font-size: 16px; font-weight: 600">Continue</button>
+        </div>
       </section>
     </sc-if>
-
-    <sc-if value="{{is.done}}" hint-placeholder-val="{{ false }}">
+<sc-if value="{{is.approach}}" hint-placeholder-val="{{ false }}">
+      <section style="display: flex; flex-direction: column; gap: 14px">
+        <span style="font-size: 12px; font-weight: 700; letter-spacing: .8px; text-transform: uppercase; color: #2F5D50">{{stepLabel}}</span>
+        <h1 style="margin: 0; font-family: Lora, serif; font-size: 32px; font-weight: 600">Islamic approach preference</h1>
+        <p style="margin: 0 0 4px; font-size: 15px; line-height: 1.6; color: #3E4642">How would you like faith to be part of your sessions? You can change this later.</p>
+        <div role="radiogroup" aria-label="Islamic approach preference" style="display: flex; flex-direction: column; gap: 12px">
+          <sc-for list="{{approaches}}" as="a" hint-placeholder-count="3"><button type="button" role="radio" onClick="{{a.pick}}" aria-checked="{{a.on}}" style="display: flex; gap: 14px; align-items: flex-start; text-align: left; padding: 18px 20px; border-radius: 18px; border: 2px solid {{a.border}}; background: {{a.bg}}; color: #1F2522; font: inherit; cursor: pointer">
+            <span aria-hidden="true" style="flex: none; width: 20px; height: 20px; margin-top: 2px; border-radius: 50%; border: 2px solid {{a.border}}; box-sizing: border-box; display: flex; align-items: center; justify-content: center"><span style="width: 10px; height: 10px; border-radius: 50%; background: {{a.dot}}"></span></span>
+            <span style="display: flex; flex-direction: column; gap: 4px"><span style="font-size: 16px; font-weight: 700">{{a.t}}</span><span style="font-size: 14px; line-height: 1.55; color: #3E4642">{{a.d}}</span></span>
+          </button></sc-for>
+        </div>
+        <div style="display: flex; gap: 10px; align-items: center">
+          <button type="button" onClick="{{back}}" style="padding: 15px 20px; border-radius: 14px; border: 1px solid #D3C9B8; background: #FFFFFF; color: #1F2522; font-size: 16px; font-weight: 600">Back</button>
+          <button type="button" onClick="{{next}}" style="flex: 1; padding: 15px; border-radius: 14px; border: 0; background: #1E2522; color: #FFFFFF; font-size: 16px; font-weight: 600">Continue</button>
+        </div>
+      </section>
+    </sc-if>
+<sc-if value="{{is.match}}" hint-placeholder-val="{{ false }}">
+      <section style="display: flex; flex-direction: column; gap: 14px">
+        <span style="font-size: 12px; font-weight: 700; letter-spacing: .8px; text-transform: uppercase; color: #2F5D50">{{stepLabel}}</span>
+        <h1 style="margin: 0; font-family: Lora, serif; font-size: 32px; font-weight: 600">Your therapist</h1>
+        <p style="margin: 0 0 4px; font-size: 15px; line-height: 1.6; color: #3E4642">Tell us who you’d feel most comfortable with.</p>
+        <span style="font-size: 15px; font-weight: 600">I’d prefer to talk with</span>
+        <div role="group" style="display: flex; gap: 8px; flex-wrap: wrap"><sc-for list="{{pref}}" as="c" hint-placeholder-count="6"><button type="button" onClick="{{c.pick}}" aria-pressed="{{c.on}}" style="padding: 10px 16px; border-radius: 999px; border: 1px solid {{c.border}}; background: {{c.bg}}; color: {{c.ink}}; font-size: 14px; font-weight: 600">{{c.mark}}{{c.t}}</button></sc-for></div>
+        <span style="font-size: 15px; font-weight: 600">Languages I’m comfortable in</span>
+        <span style="font-size: 13px; color: #5F6662; margin-top: -8px">Choose one or more.</span>
+        <div role="group" style="display: flex; gap: 8px; flex-wrap: wrap"><sc-for list="{{langs}}" as="c" hint-placeholder-count="6"><button type="button" onClick="{{c.pick}}" aria-pressed="{{c.on}}" style="padding: 10px 16px; border-radius: 999px; border: 1px solid {{c.border}}; background: {{c.bg}}; color: {{c.ink}}; font-size: 14px; font-weight: 600">{{c.mark}}{{c.t}}</button></sc-for></div>
+        <span style="font-size: 15px; font-weight: 600">How I’d like to meet</span>
+        <div role="group" style="display: flex; gap: 8px; flex-wrap: wrap"><sc-for list="{{modes}}" as="c" hint-placeholder-count="6"><button type="button" onClick="{{c.pick}}" aria-pressed="{{c.on}}" style="padding: 10px 16px; border-radius: 999px; border: 1px solid {{c.border}}; background: {{c.bg}}; color: {{c.ink}}; font-size: 14px; font-weight: 600">{{c.mark}}{{c.t}}</button></sc-for></div>
+        <div style="display: flex; gap: 10px; align-items: center">
+          <button type="button" onClick="{{back}}" style="padding: 15px 20px; border-radius: 14px; border: 1px solid #D3C9B8; background: #FFFFFF; color: #1F2522; font-size: 16px; font-weight: 600">Back</button>
+          <button type="button" onClick="{{next}}" style="flex: 1; padding: 15px; border-radius: 14px; border: 0; background: #1E2522; color: #FFFFFF; font-size: 16px; font-weight: 600">Continue</button>
+        </div>
+      </section>
+    </sc-if>
+<sc-if value="{{is.schedule}}" hint-placeholder-val="{{ false }}">
+      <section style="display: flex; flex-direction: column; gap: 14px">
+        <span style="font-size: 12px; font-weight: 700; letter-spacing: .8px; text-transform: uppercase; color: #2F5D50">{{stepLabel}}</span>
+        <h1 style="margin: 0; font-family: Lora, serif; font-size: 32px; font-weight: 600">When suits you?</h1>
+        <p style="margin: 0 0 4px; font-size: 15px; line-height: 1.6; color: #3E4642">We’ll show therapists with open slots at these times first. Times are in your local time zone ({{zone}}).</p>
+        <span style="font-size: 15px; font-weight: 600">Days</span>
+        <div role="group" style="display: flex; gap: 8px; flex-wrap: wrap"><sc-for list="{{days}}" as="c" hint-placeholder-count="6"><button type="button" onClick="{{c.pick}}" aria-pressed="{{c.on}}" style="padding: 10px 16px; border-radius: 999px; border: 1px solid {{c.border}}; background: {{c.bg}}; color: {{c.ink}}; font-size: 14px; font-weight: 600">{{c.mark}}{{c.t}}</button></sc-for></div>
+        <span style="font-size: 15px; font-weight: 600">Time of day</span>
+        <span style="font-size: 13px; color: #5F6662; margin-top: -8px">Choose one or more.</span>
+        <div role="group" style="display: flex; gap: 8px; flex-wrap: wrap"><sc-for list="{{times}}" as="c" hint-placeholder-count="6"><button type="button" onClick="{{c.pick}}" aria-pressed="{{c.on}}" style="padding: 10px 16px; border-radius: 999px; border: 1px solid {{c.border}}; background: {{c.bg}}; color: {{c.ink}}; font-size: 14px; font-weight: 600">{{c.mark}}{{c.t}}</button></sc-for></div>
+        <div style="display: flex; gap: 10px; align-items: center">
+          <button type="button" onClick="{{back}}" style="padding: 15px 20px; border-radius: 14px; border: 1px solid #D3C9B8; background: #FFFFFF; color: #1F2522; font-size: 16px; font-weight: 600">Back</button>
+          <button type="button" onClick="{{next}}" style="flex: 1; padding: 15px; border-radius: 14px; border: 0; background: #1E2522; color: #FFFFFF; font-size: 16px; font-weight: 600">Continue</button>
+        </div>
+      </section>
+    </sc-if>
+<sc-if value="{{is.safety}}" hint-placeholder-val="{{ false }}">
+      <section style="display: flex; flex-direction: column; gap: 14px">
+        <span style="font-size: 12px; font-weight: 700; letter-spacing: .8px; text-transform: uppercase; color: #2F5D50">{{stepLabel}}</span>
+        <h1 style="margin: 0; font-family: Lora, serif; font-size: 32px; font-weight: 600">Staying safe and in touch</h1>
+        <p style="margin: 0 0 4px; font-size: 15px; line-height: 1.6; color: #3E4642">Both are optional, and you can change them any time in your settings.</p>
+        <div style="display: flex; flex-direction: column; gap: 10px; padding: 18px; border-radius: 16px; background: #FFFFFF">
+          <span style="font-size: 15px; font-weight: 600">Emergency contact <span style="font-weight: 400; color: #5F6662">(optional)</span></span>
+          <span style="font-size: 13px; line-height: 1.55; color: #5F6662">Someone we may contact only if your therapist believes your life is at serious risk. They are never told about your sessions otherwise.</span>
+          <label for="ecn" style="font-size: 14px; font-weight: 600">Their name</label>
+          <input id="ecn" type="text" value="{{ecName}}" onInput="{{setEcName}}" style="padding: 14px 16px; border-radius: 14px; border: 1px solid #D3C9B8; background: #FFFFFF; font-size: 16px">
+          <label for="ecr" style="font-size: 14px; font-weight: 600">Relationship</label>
+          <input id="ecr" type="text" placeholder="For example: sister, husband, friend" style="padding: 14px 16px; border-radius: 14px; border: 1px solid #D3C9B8; background: #FFFFFF; font-size: 16px">
+          <label for="ecp" style="font-size: 14px; font-weight: 600">Phone number</label>
+          <input id="ecp" type="tel" autocomplete="off" placeholder="With country code" style="padding: 14px 16px; border-radius: 14px; border: 1px solid #D3C9B8; background: #FFFFFF; font-size: 16px">
+        </div>
+        <span style="font-size: 15px; font-weight: 600">Session reminders</span>
+        <span style="font-size: 13px; color: #5F6662; margin-top: -8px">How should we remind you before a session?</span>
+        <div role="group" style="display: flex; gap: 8px; flex-wrap: wrap"><sc-for list="{{reminders}}" as="c" hint-placeholder-count="6"><button type="button" onClick="{{c.pick}}" aria-pressed="{{c.on}}" style="padding: 10px 16px; border-radius: 999px; border: 1px solid {{c.border}}; background: {{c.bg}}; color: {{c.ink}}; font-size: 14px; font-weight: 600">{{c.mark}}{{c.t}}</button></sc-for></div>
+        <div style="display: flex; gap: 10px; align-items: center">
+          <button type="button" onClick="{{back}}" style="padding: 15px 20px; border-radius: 14px; border: 1px solid #D3C9B8; background: #FFFFFF; color: #1F2522; font-size: 16px; font-weight: 600">Back</button>
+          <button type="button" onClick="{{next}}" style="flex: 1; padding: 15px; border-radius: 14px; border: 0; background: #1E2522; color: #FFFFFF; font-size: 16px; font-weight: 600">See my summary</button>
+        </div>
+      </section>
+    </sc-if>
+<sc-if value="{{is.done}}" hint-placeholder-val="{{ false }}">
       <section style="display: flex; flex-direction: column; gap: 16px; align-items: flex-start">
         <h1 style="margin: 0; font-family: Lora, serif; font-size: 34px; font-weight: 600">{{doneTitle}}</h1>
         <p style="margin: 0; font-size: 16px; line-height: 1.6; color: #3E4642">{{doneText}}</p>
-        <a href="book-a-session.html" style="padding: 15px 24px; border-radius: 999px; background: #1E2522; color: #FFFFFF; font-size: 16px; font-weight: 600; text-decoration: none">{{doneCta}}</a>
-        <button type="button" onClick="{{restart}}" style="border: 0; background: transparent; color: #2F5D50; font-size: 14px; font-weight: 600; padding: 0">Start this demo again</button>
+        <dl style="margin: 0; width: 100%; box-sizing: border-box; padding: 18px 20px; border-radius: 18px; background: #FFFFFF; display: grid; grid-template-columns: minmax(120px, auto) 1fr; gap: 10px 18px; font-size: 14px; line-height: 1.5">
+          <sc-for list="{{summary}}" as="r" hint-placeholder-count="7"><dt style="font-weight: 600; color: #5F6662">{{r.k}}</dt><dd style="margin: 0; color: #1F2522">{{r.v}}</dd></sc-for>
+        </dl>
+        <span style="font-size: 13px; color: #5F6662">You can change any of this later in My space → Settings.</span>
+        <div style="display: flex; gap: 12px; flex-wrap: wrap; align-items: center">
+          <a href="{{doneHref}}" style="padding: 15px 24px; border-radius: 999px; background: #1E2522; color: #FFFFFF; font-size: 16px; font-weight: 600; text-decoration: none">{{doneCta}}</a>
+          <button type="button" onClick="{{back}}" style="border: 0; background: transparent; color: #2F5D50; font-size: 14px; font-weight: 600; padding: 0">Edit my answers</button>
+          <button type="button" onClick="{{restart}}" style="border: 0; background: transparent; color: #2F5D50; font-size: 14px; font-weight: 600; padding: 0">Start this demo again</button>
+        </div>
       </section>
     </sc-if>
 
@@ -137,35 +224,172 @@ input,select{font:inherit}
     <span style="display: flex; flex-direction: column; gap: 2px; font-size: 13px"><span>connect@shura.health</span><span>© 2026 Shura. All rights reserved.</span></span>
   </div>
 </footer>
+<!-- sakina:start -->
+<!-- Sakina assistant -->
+<div class="sakina" style="position: fixed; right: 20px; bottom: 20px; z-index: 80; display: flex; flex-direction: column; align-items: flex-end; gap: 12px; font-family: Inter, system-ui, sans-serif; max-width: calc(100vw - 40px)">
+  <sc-if value="{{skOpen}}" hint-placeholder-val="{{ false }}">
+    <section role="dialog" aria-label="Sakina, Shura’s helper" style="width: 370px; max-width: 100%; height: min(560px, calc(100vh - 120px)); display: flex; flex-direction: column; border-radius: 22px; overflow: hidden; background: #F4EFE8; color: #1F2522; box-shadow: 0 18px 50px rgba(20,30,25,.28); border: 1px solid #E2D9CA">
+      <div style="display: flex; align-items: center; gap: 12px; padding: 14px 16px; background: #1E2522; color: #F4EFE8">
+        <span aria-hidden="true" style="width: 38px; height: 38px; border-radius: 50%; background: #2F5D50; display: flex; align-items: center; justify-content: center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#EDB766" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"></path><path d="M17 3.5l.6 1.6 1.6.6-1.6.6-.6 1.6-.6-1.6-1.6-.6 1.6-.6z"></path></svg></span>
+        <span style="display: flex; flex-direction: column; flex: 1; min-width: 0"><span style="font-family: Lora, serif; font-size: 17px; font-weight: 600">Sakina</span><span style="font-size: 12px; opacity: .8">Quick answers about Shura</span></span>
+        <button type="button" onClick="{{skClose}}" aria-label="Close Sakina" style="width: 34px; height: 34px; border-radius: 50%; border: 0; background: rgba(255,255,255,.12); color: #F4EFE8; font-size: 18px; line-height: 1; cursor: pointer">×</button>
+      </div>
+      <div id="sk-log" role="log" aria-live="polite" style="flex: 1; overflow-y: auto; padding: 16px; display: flex; flex-direction: column; gap: 10px">
+        <sc-for list="{{skMsgs}}" as="m" hint-placeholder-count="2"><div style="align-self: {{m.align}}; max-width: 86%; display: flex; flex-direction: column; gap: 8px; padding: 11px 14px; border-radius: 16px; border: 1px solid {{m.bd}}; background: {{m.bg}}; color: {{m.ink}}; font-size: 14px; line-height: 1.55"><span class="skwho" style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">{{m.who}}:</span><span>{{m.a}}</span><sc-if value="{{m.hasLinks}}" hint-placeholder-val="{{ false }}"><span style="display: flex; flex-wrap: wrap; gap: 6px"><sc-for list="{{m.links}}" as="lk" hint-placeholder-count="2"><a href="{{lk.h}}" style="padding: 6px 12px; border-radius: 999px; background: #EAF1EC; color: #2F5D50; font-size: 13px; font-weight: 600; text-decoration: none">{{lk.t}} →</a></sc-for></span></sc-if></div></sc-for>
+      </div>
+      <div style="display: flex; gap: 6px; overflow-x: auto; padding: 0 16px 10px">
+        <sc-for list="{{skQuick}}" as="qk" hint-placeholder-count="4"><button type="button" onClick="{{qk.go}}" style="flex: none; padding: 7px 12px; border-radius: 999px; border: 1px solid #D3C9B8; background: #FFFFFF; color: #1F2522; font-size: 13px; font-weight: 500; white-space: nowrap; cursor: pointer">{{qk.q}}</button></sc-for>
+      </div>
+      <div style="display: flex; gap: 8px; padding: 10px 12px; border-top: 1px solid #E2D9CA; background: #FBF8F3">
+        <label for="sk-in" style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">Ask Sakina a question</label>
+        <input id="sk-in" type="text" autocomplete="off" value="{{skDraft}}" onInput="{{skType}}" onKeyDown="{{skKey}}" placeholder="Type a question…" style="flex: 1; min-width: 0; padding: 11px 14px; border-radius: 999px; border: 1px solid #D3C9B8; background: #FFFFFF; color: #1F2522; font-size: 15px">
+        <button type="button" onClick="{{skSend}}" style="padding: 0 16px; border-radius: 999px; border: 0; background: #1E2522; color: #FFFFFF; font-size: 14px; font-weight: 600; cursor: pointer">Send</button>
+      </div>
+      <p style="margin: 0; padding: 8px 14px 12px; background: #FBF8F3; font-size: 11px; line-height: 1.45; color: #5F6662">Sakina gives general answers about Shura. It isn’t a therapist and can’t give medical advice. In an emergency, call your local emergency number.</p>
+    </section>
+  </sc-if>
+  <button type="button" onClick="{{skToggle}}" aria-expanded="{{skExp}}" aria-label="Ask Sakina, Shura’s helper" style="display: flex; align-items: center; gap: 10px; padding: 12px 18px 12px 12px; border-radius: 999px; border: 0; background: #1E2522; color: #F4EFE8; font-size: 15px; font-weight: 600; box-shadow: 0 10px 28px rgba(20,30,25,.3); cursor: pointer">
+    <span aria-hidden="true" style="width: 32px; height: 32px; border-radius: 50%; background: #2F5D50; display: flex; align-items: center; justify-content: center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#EDB766" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"></path></svg></span>
+    Ask Sakina
+  </button>
+</div>
+<!-- sakina:end -->
 </div>
 </template>
 <script type="text/plain" id="dc-logic">
+// sakina:start
+// ---- Sakina: quick-answer assistant (built-in answers, no network) ----
+function sakinaVals(c) {
+  const S = c.state || {};
+  const sk = S.sk || { open: false, draft: '', msgs: [] };
+  const set = (patch) => c.setState({ sk: Object.assign({}, sk, patch) });
+  let cur = 'USD', loc = 'en-US';
+  try { loc = navigator.language || 'en-US'; } catch (e) {}
+  try {
+    const z = Intl.DateTimeFormat().resolvedOptions().timeZone || '';
+    const ZC = { 'Asia/Kolkata': 'INR', 'Asia/Calcutta': 'INR', 'Europe/London': 'GBP', 'Asia/Dubai': 'AED', 'Asia/Riyadh': 'SAR', 'Asia/Qatar': 'QAR', 'Asia/Karachi': 'PKR', 'Asia/Dhaka': 'BDT', 'Asia/Kuala_Lumpur': 'MYR', 'Asia/Singapore': 'SGD', 'Asia/Jakarta': 'IDR', 'Europe/Istanbul': 'TRY', 'Africa/Johannesburg': 'ZAR', 'Pacific/Auckland': 'NZD', 'America/Toronto': 'CAD', 'America/Vancouver': 'CAD' };
+    cur = ZC[z] || (z.indexOf('Australia/') === 0 ? 'AUD' : z.indexOf('America/') === 0 ? 'USD' : /^Europe\/(Paris|Berlin|Amsterdam|Madrid|Rome|Brussels|Vienna|Helsinki|Lisbon|Dublin)$/.test(z) ? 'EUR' : 'USD');
+  } catch (e) {}
+  const RATE = { INR: 1, USD: 0.0118, GBP: 0.0093, EUR: 0.0108, CAD: 0.0165, AUD: 0.018, NZD: 0.02, AED: 0.0433, SAR: 0.0442, QAR: 0.0429, MYR: 0.052, SGD: 0.0156, PKR: 3.3, BDT: 1.42, ZAR: 0.21, TRY: 0.48, IDR: 190 };
+  const money = (inr) => { const v = inr * RATE[cur]; const r = v >= 1000 ? Math.round(v / 50) * 50 : v >= 100 ? Math.round(v / 5) * 5 : Math.round(v); try { return new Intl.NumberFormat(loc, { style: 'currency', currency: cur, maximumFractionDigits: 0 }).format(r); } catch (e) { return cur + ' ' + r; } };
+  const CRISIS = { a: 'I’m really glad you reached out. If you might act on these thoughts or you’re in danger, please call your local emergency number now, or contact a free helpline for your country. You don’t have to go through this alone, and talking to someone right now can help.', l: [['Crisis helplines', 'help.html'], ['Grounding exercise', 'calm-corner.html']], crisis: true };
+  const KB = [
+    { k: /suicid|kill (my|me)|end (my|it all)|want to die|don.?t want to (live|be here)|self.?harm|hurt(ing)? myself|harm(ing)? myself|cut(ting)? myself|overdose|no reason to live/, r: CRISIS },
+    { k: /emergenc|urgent|crisis|helpline|hotline|help now|not safe|unsafe|in danger|abuse/, r: { a: 'If you or someone else is in danger, please call your local emergency number now. For free, confidential support any time, our Help page lists helplines for several countries. Shura is not an emergency service, but we are here for you when you’re ready.', l: [['Crisis helplines', 'help.html'], ['Grounding exercise', 'calm-corner.html']], crisis: true } },
+    { k: /^(hi|hello|hey|salaam|salam|assalam|as.?salamu|asalam)/, r: { a: 'Wa ʿalaykum as-salām. I’m Sakina, Shura’s helper. I can answer quick questions about sessions, prices, booking, privacy and more. What would you like to know?' } },
+    { k: /price|\bcosts?\b|\bfees?\b|how much|charge|expensive|afford|\bfree\b/, r: { a: 'Your first session is free. After that, sessions are usually ' + money(800) + ' – ' + money(2000) + ', depending on the therapist. Each profile shows the exact price in your currency before you book.', l: [['See therapists', 'therapists.html'], ['Services', 'services.html']] } },
+    { k: /\bpay|\bcard\b|\bupi\b|wallet|refund|money back/, r: { a: 'You pay once per session, with no subscriptions or hidden charges, by card or a local payment method through our secure checkout. Cancel at least 4 hours before for a full refund (5–7 business days). If your therapist cancels, you always get a full refund.', l: [['Cancellations & refunds', 'help.html']] } },
+    { k: /my (next |upcoming )?(session|appointment|booking)s?\b|upcoming|join (my )?(call|session)|session link|my therapist/, r: { a: 'Your upcoming sessions, the join link and messages with your therapist are all in My space. The join button opens 10 minutes before your session.', l: [['Open My space', 'my-space.html']] } },
+    { k: /cancel|reschedul|change (my )?(session|time|booking)|miss/, r: { a: 'You can cancel or reschedule from My space. Cancel at least 4 hours before your session for a full refund. Cancelling later, or not joining, isn’t refunded, and a late-cancelled free session counts as used.', l: [['My space', 'my-space.html'], ['Full policy', 'help.html']] } },
+    { k: /\bbook|appointment|\bschedul|\bslots?\b|\bget started|\bstart\b|\bbegin|sign ?up|register|join a session/, r: { a: 'Booking takes about two minutes: choose a therapist, pick an open slot (shown in your local time), and confirm. Your first session is free.', l: [['Get started', 'get-started.html'], ['Book a session', 'book-a-session.html']] } },
+    { k: /privat|privac|confidential|secret|data|safe|secure|who (can )?see|anonym|bank statement/, r: { a: 'Your sessions and notes are private and encrypted. Only your therapist can read your notes, we never sell your data, and you can download or delete it any time. Bank statements and emails use a neutral name.', l: [['Privacy details', 'help.html']] } },
+    { k: /\b(sisters?|brothers?|female|male|wom[ae]n|m[ae]n|gender|lady|gents?)\b/, r: { a: 'Yes, you can choose to talk with a sister or a brother. Use the filter on the Therapists page, or set it during onboarding so your matches fit.', l: [['Find a therapist', 'therapists.html']] } },
+    { k: /language|arabic|urdu|hindi|bengali|malay|turkish|french|somali|tamil/, r: { a: 'Our therapists offer sessions in several languages, including English, Arabic, Urdu, Hindi and more. Filter by language on the Therapists page.', l: [['Filter by language', 'therapists.html']] } },
+    { k: /become a therapist|join as|i am a therapist|i.?m a therapist|apply|work (with|for) (you|shura)|career|partner/, r: { a: 'We’d love to hear from you. Licensed therapists can apply on our For therapists page. You set your own consulting hours and we handle bookings and payments.', l: [['For therapists', 'for-therapists.html']] } },
+    { k: /therapist|counsel|psycholog|choose|match|qualif|licen|who are/, r: { a: 'All Shura therapists are licensed and verified. You can browse profiles, filter by concern, language, gender, price and time, and pick whoever feels right. We also suggest matches from your onboarding answers.', l: [['Browse therapists', 'therapists.html']] } },
+    { k: /islam|faith|quran|qur.an|hadith|deen|spiritual|religio|dua|prayer|salah/, r: { a: 'You choose how much faith is part of your care: faith-integrated (your therapist may draw on Qur’an and Hadith), faith-aware (respects your values without actively bringing faith in), or no preference. Therapy stays evidence-based either way.', l: [['Our approach', 'about.html']] } },
+    { k: /video|audio|online|call|chat|how (are|do) sessions|zoom|in.?person/, r: { a: 'Sessions are online by secure video or audio call, so you can join from anywhere. Sessions are 50 minutes. You can also message your therapist between sessions in My space.', l: [['Services', 'services.html']] } },
+    { k: /under ?18|\bteen|\bchild|\bkids?\b|\bparent|\bminor|guardian|\bson\b|daughter/, r: { a: 'Under-18s are welcome. A parent or guardian gives consent first. They see bookings and payments, but not what is said in sessions unless there is a serious safety risk.', l: [['Get started', 'get-started.html']] } },
+    { k: /anxi|panic|stress|breath|\bcalm|overwhelm|can.?t sleep|worr|\bsad\b|lonely|depress/, r: { a: 'I’m sorry it feels heavy right now. The Calm Corner has short exercises that can help in the moment: guided breathing, 5-4-3-2-1 grounding, a worry sorter and a tasbih counter. If this keeps coming back, talking with a therapist can really help.', l: [['Open Calm Corner', 'calm-corner.html'], ['Find a therapist', 'therapists.html']] } },
+    { k: /\bverses?\b|\bayah|\bayat|\bhub\b|article|podcast|\breading\b/, r: { a: 'Shura Hub has Qur’an verses with short reflections, grouped by topic: patience, anxiety, forgiveness, strength and more.', l: [['Open Shura Hub', 'shura-hub.html']] } },
+    { k: /contact|email|human|person|support team|talk to (someone|a person)|complain|grievance/, r: { a: 'You can reach our team at connect@shura.health. For privacy requests, our grievance officer is listed on the Help page.', l: [['Help & support', 'help.html']] } },
+    { k: /what is shura|about (you|shura|us)|who (are|runs)|founder|mission/, r: { a: 'Shura is an online mental-health platform where faith meets healing. It connects you with licensed Muslim therapists, and was founded by Asma Fathima.', l: [['About us', 'about.html']] } },
+    { k: /thank|jazak|shukran|\bbye\b/, r: { a: 'Wa iyyākum. Take care of yourself. I’m here whenever you have another question.' } }
+  ];
+  const FALLBACK = { a: 'I’m not sure about that one yet. I can help with prices, booking, cancellations, privacy, choosing a therapist and Calm Corner exercises. For anything else, our team is at connect@shura.health. I can’t give medical or clinical advice; a therapist is the right person for that.', l: [['Help & FAQ', 'help.html']] };
+  const answer = (q) => { const t = q.toLowerCase(); for (const e of KB) if (e.k.test(t)) return e.r; return FALLBACK; };
+  const ask = (q) => {
+    q = (q || '').trim(); if (!q) return;
+    const r = answer(q);
+    set({ open: true, draft: '', msgs: sk.msgs.concat([{ me: true, a: q }, r]) });
+    setTimeout(() => { try { const b = document.getElementById('sk-log'); if (b) b.scrollTop = b.scrollHeight; } catch (e) {} }, 30);
+  };
+  const QUICK = ['How much does it cost?', 'How do I book?', 'Is it private?', 'Cancel or reschedule', 'Choose a sister or brother', 'I need help now'];
+  const msgs = [{ me: false, a: 'As-salāmu ʿalaykum, I’m Sakina. Ask me anything about Shura, or tap a question below.' }].concat(sk.msgs).map(m => ({
+    a: m.a, who: m.me ? 'You' : 'Sakina',
+    align: m.me ? 'flex-end' : 'flex-start', bg: m.me ? '#2F5D50' : (m.crisis ? '#FBE3DC' : '#FFFFFF'), ink: m.me ? '#FFFFFF' : '#1F2522', bd: m.me ? '#2F5D50' : (m.crisis ? '#E98A74' : '#E2D9CA'),
+    links: (m.l || []).map(([t, h]) => ({ t, h })), hasLinks: !!(m.l && m.l.length)
+  }));
+  return {
+    skOpen: !!sk.open, skClosed: !sk.open, skMsgs: msgs, skDraft: sk.draft,
+    skQuick: QUICK.map(q => ({ q, go: () => ask(q) })),
+    skToggle: () => set({ open: !sk.open }), skClose: () => set({ open: false }),
+    skType: (e) => set({ draft: e && e.target ? e.target.value : '' }),
+    skKey: (e) => { if (e && e.key === 'Enter') { e.preventDefault(); ask(e.target.value); } },
+    skSend: () => ask(sk.draft), skExp: sk.open ? 'true' : 'false'
+  };
+}
+// sakina:end
 class Component extends DCLogic {
-  constructor(p) { super(p); this.state = { step: 0, teen: false, pref: 'Sister' }; }
+  constructor(p) {
+    super(p);
+    this.state = { step: 0, teen: false, topics: [], other: '', before: '', hope: '', approach: 'Faith-integrated therapy', pref: 'No preference', langs: ['English'], modes: ['Video'], days: [], times: [], ecName: '', reminders: ['Email'] };
+  }
   renderVals() {
-    const adultFlow = ['signin', 'code', 'about', 'prefs', 'done'];
-    const teenFlow = ['signin', 'code', 'about', 'parent', 'prefs', 'done'];
-    const flow = this.state.teen ? teenFlow : adultFlow;
-    const cur = flow[Math.min(this.state.step, flow.length - 1)];
-    const is = {}; ['signin', 'code', 'about', 'parent', 'prefs', 'done'].forEach(k => { is[k] = cur === k; });
-    const dots = flow.slice(0, -1).map((k, i) => ({ label: 'Step ' + (i + 1) + (i < this.state.step ? ' done' : ''), bg: i <= this.state.step ? '#2F5D50' : '#D9D0C1' }));
-    const next = () => this.setState({ step: this.state.step + 1 });
-    const pref = ['Sister', 'Brother', 'No preference'].map(t => { const on = this.state.pref === t; return { t, on: on ? 'true' : 'false', bg: on ? '#1E2522' : '#FFFFFF', ink: on ? '#FFFFFF' : '#1F2522', border: on ? '#1E2522' : '#D3C9B8', pick: () => this.setState({ pref: t }) }; });
-    const T = this.state.teen;
+    const S = this.state, T = S.teen;
+    const flow = T ? ['signin', 'code', 'about', 'parent', 'concerns', 'approach', 'match', 'schedule', 'safety', 'done']
+                   : ['signin', 'code', 'about', 'concerns', 'approach', 'match', 'schedule', 'safety', 'done'];
+    const step = Math.min(S.step, flow.length - 1), cur = flow[step];
+    const is = {}; ['signin', 'code', 'about', 'parent', 'concerns', 'approach', 'match', 'schedule', 'safety', 'done'].forEach(k => { is[k] = cur === k; });
+    const dots = flow.slice(0, -1).map((k, i) => ({ label: 'Step ' + (i + 1) + (i < step ? ' done' : ''), bg: i <= step ? '#2F5D50' : '#D9D0C1' }));
+    const go = n => { this.setState({ step: n }); try { window.scrollTo(0, 0); } catch (e) {} };
+    const next = () => go(step + 1), back = () => go(Math.max(0, step - 1));
+    const prefFirst = flow.indexOf('concerns');
+    const stepLabel = 'Your preferences · ' + (step - prefFirst + 1) + ' of 5';
+    const look = on => ({ on: on ? 'true' : 'false', bg: on ? '#1E2522' : '#FFFFFF', ink: on ? '#FFFFFF' : '#1F2522', border: on ? '#1E2522' : '#D3C9B8' });
+    const multi = (key, list) => list.map(t => { const on = S[key].includes(t); return Object.assign({ t, mark: on ? '✓ ' : '', pick: () => this.setState({ [key]: on ? S[key].filter(x => x !== t) : S[key].concat(t) }) }, look(on)); });
+    const single = (key, list) => list.map(t => { const on = S[key] === t; return Object.assign({ t, mark: '', pick: () => this.setState({ [key]: t }) }, look(on)); });
+    const APPROACH = [
+      ['Faith-integrated therapy', 'Your therapist may actively incorporate Islamic teachings, Quran, and Hadith into sessions.'],
+      ['Faith-aware therapy', 'Your therapist understands Islam and is sensitive to your values without actively integrating faith.'],
+      ['No preference', 'Focus on evidence-based therapy approaches without a specific integration preference.']
+    ];
+    const approaches = APPROACH.map(([t, d]) => { const on = S.approach === t; return { t, d, on: on ? 'true' : 'false', border: on ? '#2F5D50' : '#D3C9B8', bg: on ? '#EAF1EC' : '#FFFFFF', dot: on ? '#2F5D50' : 'transparent', pick: () => this.setState({ approach: t }) }; });
+    let zone = 'your time zone';
+    try { zone = Intl.DateTimeFormat().resolvedOptions().timeZone.replace(/_/g, ' '); } catch (e) {}
+    const list = (a, none) => a.length ? a.join(', ') : none;
+    const concernsTxt = list(S.topics.concat(S.other.trim() ? [S.other.trim()] : []), 'Not shared yet');
+    const summary = [
+      { k: 'On my mind', v: concernsTxt },
+      { k: 'Therapy before', v: S.before || 'Not shared' },
+      { k: 'Faith in sessions', v: S.approach },
+      { k: 'Therapist', v: S.pref },
+      { k: 'Languages', v: list(S.langs, 'Any') },
+      { k: 'Meeting by', v: list(S.modes, 'Any') },
+      { k: 'Days', v: list(S.days, 'Any day') },
+      { k: 'Times', v: list(S.times, 'Any time') },
+      { k: 'Emergency contact', v: S.ecName.trim() ? S.ecName.trim() : 'Not added' },
+      { k: 'Reminders', v: list(S.reminders, 'None') }
+    ];
+    if (S.hope.trim()) summary.splice(2, 0, { k: 'Hoping to', v: S.hope.trim() });
+    const val = e => (e && e.target ? e.target.value : '');
     return {
-      is, dots, next, pref,
+      is, dots, next, back, stepLabel, zone, approaches, summary,
       codeBoxes: ['Digit 1', 'Digit 2', 'Digit 3', 'Digit 4', 'Digit 5', 'Digit 6'],
-      topics: ['Anxiety', 'Low mood', 'Stress', 'Family', 'Marriage', 'Grief', 'Faith & doubts', 'School or college'],
+      topics: multi('topics', ['Anxiety', 'Low mood', 'Stress', 'Family', 'Marriage', 'Grief', 'Faith & doubts', 'Trauma', 'Anger', 'Sleep', 'Self-esteem', 'Loneliness', 'Work', 'School or college', 'Parenting']),
+      before: single('before', ['Yes', 'No', 'I’d rather not say']),
+      pref: single('pref', ['Sister', 'Brother', 'No preference']),
+      langs: multi('langs', ['English', 'Arabic', 'Urdu', 'Hindi', 'Bengali', 'Malay', 'Indonesian', 'Turkish', 'French', 'Somali', 'Tamil']),
+      modes: multi('modes', ['Video', 'Audio only', 'Chat']),
+      days: multi('days', ['Weekdays', 'Weekends']),
+      times: multi('times', ['Morning', 'Afternoon', 'Evening', 'After Maghrib', 'Late night']),
+      reminders: multi('reminders', ['Email', 'SMS', 'WhatsApp']),
+      other: S.other, hope: S.hope, ecName: S.ecName,
+      setOther: e => this.setState({ other: val(e) }), setHope: e => this.setState({ hope: val(e) }), setEcName: e => this.setState({ ecName: val(e) }),
       setAdult: () => this.setState({ teen: false }), setTeen: () => this.setState({ teen: true }),
       adultOn: T ? 'false' : 'true', teenOn: T ? 'true' : 'false', adultRing: T ? '#D3C9B8' : '#2F5D50', teenRing: T ? '#2F5D50' : '#D3C9B8',
       afterAbout: next,
       doneTitle: T ? 'Request sent to your parent' : 'You’re all set',
-      doneText: T ? 'As soon as your parent confirms, we’ll show you therapists who match what you shared. Meanwhile, the Calm Corner is open to you.' : 'We found therapists who match what you shared. Your first session with any of them is free.',
+      doneText: T ? 'As soon as your parent confirms, we’ll show you therapists who match what you shared. Here is what you told us.' : 'Here is what you told us. We’ll use it to suggest therapists who fit, and your first session with any of them is free.',
       doneCta: T ? 'Explore therapists' : 'See my matches',
-      restart: () => this.setState({ step: 0, teen: false })
+      doneHref: 'therapists.html',
+      restart: () => this.setState({ step: 0, teen: false, topics: [], other: '', before: '', hope: '', approach: 'Faith-integrated therapy', pref: 'No preference', langs: ['English'], modes: ['Video'], days: [], times: [], ecName: '', reminders: ['Email'] })
     };
   }
 }
+// sakina:start
+{ const __rv = Component.prototype.renderVals; Component.prototype.renderVals = function () { return Object.assign(__rv.call(this), sakinaVals(this)); }; }
+// sakina:end
 </script>
 </body>
 </html>
