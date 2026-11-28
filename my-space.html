@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shura — Client dashboard</title>
+<meta name="description" content="Shura: faith-centred online therapy with qualified Muslim therapists. Design demo with sample content.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="assets/img/icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Lora:wght@600&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#2F5D50}
+button{font:inherit;cursor:pointer}
+button:disabled{cursor:not-allowed;opacity:.45}
+textarea{font:inherit}
+</style>
+<style>.demo-bar{position:sticky;top:0;z-index:50;background:#1E2522;color:#F3EEE4;font:500 13px/1.4 Inter,system-ui,sans-serif;text-align:center;padding:7px 12px}</style>
+<script src="assets/dc-lite.js" defer></script>
+</head>
+<body>
+<div class="demo-bar" role="note">Design demo · sample content · sign-in, booking and payments are not live</div>
+<div id="dc-root"></div>
+<template id="dc">
+
+<div style="min-height: 100vh; display: flex; flex-direction: column; background: #F4EFE8">
+<div style="flex: 1 0 auto; background: #F4EFE8; color: #1F2522; font-family: Inter, system-ui, sans-serif; display: flex; flex-wrap: wrap">
+  <nav aria-label="My space" style="flex: 1 1 220px; max-width: 250px; padding: 24px 16px; background: #FFFFFF; display: flex; flex-direction: column; gap: 6px; border-right: 1px solid #ECE4D7">
+    <a href="index.html" style="display: flex; align-items: center; gap: 10px; padding: 0 8px 18px; text-decoration: none; color: #1F2522"><span style="display: inline-flex; flex-direction: column; align-items: center; gap: 2px"><img src="assets/img/logo-mark.png" alt="Shura" width="52" height="35" style="display: block; width: 52px; height: 35px"><span aria-hidden="true" style="font-family: Lora, serif; font-size: 11px; font-weight: 600; letter-spacing: 4px; padding-left: 4px; color: #1F2522">SHURA</span></span></a>
+    <sc-for list="{{nav}}" as="n" hint-placeholder-count="7"><a href="{{n.href}}" style="padding: 11px 12px; border-radius: 12px; text-decoration: none; font-size: 15px; font-weight: 600; background: {{n.bg}}; color: {{n.ink}}">{{n.t}}</a></sc-for>
+    <span style="margin-top: auto; padding: 12px; border-radius: 12px; background: #F7DECF; font-size: 12px; line-height: 1.5">In crisis? Call your local emergency number, or <a href="help.html" style="text-decoration: underline">find a helpline</a></span>
+  </nav>
+
+  <main style="flex: 999 1 640px; min-width: 0; padding: 28px 32px 48px; display: flex; flex-direction: column; gap: 20px">
+    <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px">
+      <h1 style="margin: 0; font-family: Lora, serif; font-size: 32px; font-weight: 600">Assalāmu ʿalaykum, Aisha</h1>
+      <a href="book-a-session.html" style="padding: 12px 20px; border-radius: 999px; background: #1E2522; color: #FFFFFF; font-size: 15px; font-weight: 600; text-decoration: none">Book a session</a>
+    </div>
+
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px">
+      <section style="padding: 22px; border-radius: 24px; background: #DCE8DF; display: flex; flex-direction: column; gap: 10px">
+        <span style="font-size: 12px; font-weight: 700; letter-spacing: .6px; text-transform: uppercase; color: #2F5D50">Next session</span>
+        <strong style="font-size: 20px">Tue 1 Dec · 10:00</strong>
+        <span style="font-size: 14px; color: #3E4642">With Touseef · 50 minutes · first session (free)</span>
+        <div style="display: flex; gap: 8px; flex-wrap: wrap"><button type="button" disabled style="padding: 10px 16px; border-radius: 999px; border: 0; background: #1E2522; color: #FFFFFF; font-size: 14px; font-weight: 600">Join (opens 10 min before)</button><button type="button" style="padding: 10px 16px; border-radius: 999px; border: 1px solid #A9C3B4; background: transparent; font-size: 14px; font-weight: 600">Reschedule or cancel</button></div>
+        <span style="font-size: 12px; color: #3E4642">Free cancellation until Tue 06:00 (4 hours before).</span>
+      </section>
+      <section style="padding: 22px; border-radius: 24px; background: #FFFFFF; display: flex; flex-direction: column; gap: 10px">
+        <span style="font-size: 12px; font-weight: 700; letter-spacing: .6px; text-transform: uppercase; color: #2F5D50">How is your heart today?</span>
+        <div style="display: flex; gap: 8px; flex-wrap: wrap"><sc-for list="{{moods}}" as="m" hint-placeholder-count="5"><span style="padding: 8px 12px; border-radius: 999px; background: {{m.bg}}; font-size: 13px; font-weight: 600">{{m.t}}</span></sc-for></div>
+        <span style="font-size: 13px; color: #5F6662">Your check-ins are private. Your therapist sees them only if you choose to share.</span>
+      </section>
+      <section style="padding: 22px; border-radius: 24px; background: #FFFFFF; display: flex; gap: 14px; align-items: center">
+        <img src="assets/img/empty-a.webp" alt="" width="96" height="96" style="width: 96px; height: 96px; object-fit: cover; border-radius: 18px">
+        <span style="display: flex; flex-direction: column; gap: 4px"><strong style="font-size: 16px">No past sessions yet</strong><span style="font-size: 13px; line-height: 1.5; color: #5F6662">Your history and receipts will appear here after your first session.</span></span>
+      </section>
+    </div>
+
+    <section aria-label="Messages with Touseef" style="padding: 22px; border-radius: 24px; background: #FFFFFF; box-shadow: 0 1px 2px rgba(40,30,10,.04), 0 10px 28px rgba(40,30,10,.07); display: flex; flex-direction: column; gap: 14px">
+      <div style="display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; align-items: center">
+        <strong style="font-size: 18px">Messages with Touseef</strong>
+        <span style="font-size: 12px; font-weight: 600; color: #2F5D50">Private · personal details are blocked · no files</span>
+      </div>
+      <ol style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 10px; max-height: 300px; overflow-y: auto">
+        <sc-for list="{{msgs}}" as="m" hint-placeholder-count="3">
+          <li style="align-self: {{m.side}}; max-width: 72%; padding: 11px 14px; border-radius: 16px; background: {{m.bg}}; color: {{m.ink}}; font-size: 15px; line-height: 1.5">{{m.text}}<span style="display: block; margin-top: 4px; font-size: 11px; opacity: .7">{{m.meta}}</span></li>
+        </sc-for>
+      </ol>
+      <sc-if value="{{crisis}}" hint-placeholder-val="{{ false }}">
+        <div role="alert" style="padding: 14px 16px; border-radius: 14px; background: #F7DECF; font-size: 14px; line-height: 1.55; color: #5A2A1E"><strong>You don’t have to carry this alone.</strong> If you might act on these thoughts, call your local emergency number now, or a free crisis line (<a href="help.html" style="text-decoration: underline">helplines by country</a>). Your therapist has been notified to check in with you.</div>
+      </sc-if>
+      <sc-if value="{{blocked}}" hint-placeholder-val="{{ false }}">
+        <div role="status" style="padding: 12px 14px; border-radius: 14px; background: #F3E6CF; font-size: 14px; line-height: 1.5; color: #5A4310"><strong>This can’t be sent.</strong> It looks like it contains {{blockReason}}. To keep everyone safe, contact details stay off Shura chats. Please remove it to send.</div>
+      </sc-if>
+      <label for="msg" style="font-size: 13px; font-weight: 600; color: #5F6662">Write a message</label>
+      <div style="display: flex; gap: 10px; align-items: flex-end">
+        <textarea id="msg" rows="2" value="{{draft}}" onInput="{{onType}}" placeholder="Type a message…" style="flex: 1; min-width: 0; padding: 12px 14px; border-radius: 14px; border: 1px solid {{inputBorder}}; background: #FAF7F2; font-size: 15px; resize: vertical"></textarea>
+        <button type="button" disabled="{{cantSend}}" onClick="{{send}}" style="padding: 13px 20px; border-radius: 14px; border: 0; background: #2F5D50; color: #FFFFFF; font-size: 15px; font-weight: 600">Send</button>
+      </div>
+    </section>
+
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px">
+      <section style="padding: 22px; border-radius: 24px; background: #FFFFFF; display: flex; flex-direction: column; gap: 10px">
+        <strong style="font-size: 17px">Receipts</strong>
+        <span style="font-size: 14px; color: #5F6662">Downloadable PDF receipts appear here after each paid session.</span>
+      </section>
+      <section style="padding: 22px; border-radius: 24px; background: #FFFFFF; display: flex; flex-direction: column; gap: 10px">
+        <strong style="font-size: 17px">My data</strong>
+        <span style="font-size: 14px; line-height: 1.5; color: #5F6662">Your data is encrypted and never sold. You’re in control.</span>
+        <div style="display: flex; gap: 8px; flex-wrap: wrap"><button type="button" style="padding: 10px 14px; border-radius: 999px; border: 1px solid #D3C9B8; background: #FFFFFF; font-size: 14px; font-weight: 600">Download my data</button><button type="button" style="padding: 10px 14px; border-radius: 999px; border: 1px solid #D3C9B8; background: #FFFFFF; font-size: 14px; font-weight: 600">Manage consents</button><button type="button" style="padding: 10px 14px; border-radius: 999px; border: 1px solid #E8B4A6; background: #FFFFFF; color: #9B3B2A; font-size: 14px; font-weight: 600">Delete my account</button></div>
+        <span style="font-size: 12px; color: #5F6662">Questions or complaints? Write to our grievance officer from Settings.</span>
+      </section>
+    </div>
+  </main>
+</div>
+<footer style="border-top: 1px solid #E2D9CA; background: #FBF8F3; color: #3E4642; font-family: Inter, system-ui, sans-serif">
+  <div style="max-width: 1240px; margin: 0 auto; padding: 24px 28px 28px; display: flex; flex-wrap: wrap; gap: 16px 32px; align-items: center; justify-content: space-between; font-size: 14px">
+    <a href="index.html" aria-label="Shura home" style="color: #1F2522; text-decoration: none"><span style="display: inline-flex; flex-direction: column; align-items: center; gap: 2px"><img src="assets/img/logo-mark.png" alt="" width="44" height="30" style="display: block; width: 44px; height: 30px"><span aria-hidden="true" style="font-family: Lora, serif; font-size: 10px; font-weight: 600; letter-spacing: 4px; padding-left: 4px">SHURA</span></span></a>
+    <nav aria-label="Footer" style="display: flex; flex-wrap: wrap; gap: 8px 22px"><a href="help.html" style="color: #3E4642">Help &amp; FAQ</a><a href="help.html" style="color: #3E4642">Privacy &amp; grievance</a><a href="help.html" style="color: #3E4642">Terms</a><a href="help.html" style="color: #3E4642">Cancellations &amp; refunds</a><a href="help.html" style="color: #3E4642">Crisis help</a></nav>
+    <span style="display: flex; flex-direction: column; gap: 2px; font-size: 13px"><span>connect@shura.health</span><span>© 2026 Shura. All rights reserved.</span></span>
+  </div>
+</footer>
+</div>
+</template>
+<script type="text/plain" id="dc-logic">
+class Component extends DCLogic {
+  constructor(p) {
+    super(p);
+    this.state = { draft: '', sent: [
+      { me: false, text: 'Assalāmu ʿalaykum Aisha, looking forward to our session on Tuesday. Is there anything you’d like me to know beforehand?', meta: 'Touseef · Sat 18:02' },
+      { me: true, text: 'Wa ʿalaykum as-salām. I’ve been anxious about exams and not sleeping well.', meta: 'You · Sat 18:20' }
+    ] };
+  }
+  check(t) {
+    const words = (t.toLowerCase().match(/\b(zero|one|two|three|four|five|six|seven|eight|nine|oh)\b/g) || []).length;
+    const rules = [
+      [/(\+?\d[\d\s\-().]{8,}\d)/, 'a phone number'],
+      [/[^\s@]+@[^\s@]+\.[a-z]{2,}/i, 'an email address'],
+      [/\b(at|@)\s*(gmail|yahoo|outlook|hotmail|rediff)\b/i, 'an email address'],
+      [/\b[\w.\-]{2,}@(ok\w+|ybl|paytm|upi|apl|ibl|axl)\b/i, 'a UPI ID'],
+      [/(https?:\/\/|www\.|\b[a-z0-9-]+\.(com|in|net|org|me|ly|io)\b)/i, 'a link'],
+      [/(^|\s)@[a-z0-9_.]{3,}|\b(insta|instagram|whatsapp|telegram|snapchat|facebook|twitter)\b/i, 'a social media handle'],
+      [/\b(house|flat|street|road|nagar|colony)\s*(no\.?|number)?\s*\d+/i, 'an address']
+    ];
+    if (words >= 6) return 'a phone number';
+    for (const [re, why] of rules) if (re.test(t)) return why;
+    return '';
+  }
+  renderVals() {
+    const d = this.state.draft;
+    const why = this.check(d);
+    const crisisRe = /\b(kill myself|suicide|end it all|end my life|want to die|self[- ]harm|hurt myself)\b/i;
+    const crisis = crisisRe.test(d) || this.state.sent.some(m => m.me && crisisRe.test(m.text));
+    const NAVTO = { 'My sessions': 'book-a-session.html', 'Calm Corner': 'calm-corner.html' };
+    const nav = ['Home', 'My sessions', 'Messages', 'Calm Corner', 'Receipts', 'My data', 'Settings'].map((t, i) => ({ t, href: NAVTO[t] || 'my-space.html', bg: i === 0 ? '#DCE8DF' : 'transparent', ink: i === 0 ? '#2F5D50' : '#3E4642' }));
+    const moods = [['Grateful', '#F3E6CF'], ['Calm', '#DCE8DF'], ['Anxious', '#F7DECF'], ['Sad', '#DAE6F4'], ['Overwhelmed', '#E6E0F3']].map(m => ({ t: m[0], bg: m[1] }));
+    const msgs = this.state.sent.map(m => ({ text: m.text, meta: m.meta, side: m.me ? 'flex-end' : 'flex-start', bg: m.me ? '#2F5D50' : '#F1ECE3', ink: m.me ? '#FFFFFF' : '#1F2522' }));
+    return {
+      nav, moods, msgs, draft: d, crisis, blocked: !!why, blockReason: why,
+      inputBorder: why ? '#C9964A' : '#D3C9B8', cantSend: !!why || !d.trim(),
+      onType: (e) => this.setState({ draft: e.target.value }),
+      send: () => { if (why || !d.trim()) return; this.setState({ sent: this.state.sent.concat([{ me: true, text: d.trim(), meta: 'You · now' }]), draft: '' }); }
+    };
+  }
+}
+</script>
+</body>
+</html>

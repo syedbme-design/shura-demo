@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shura — Book a session</title>
+<meta name="description" content="Shura: faith-centred online therapy with qualified Muslim therapists. Design demo with sample content.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="assets/img/icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri+Quran&amp;family=Inter:wght@400;500;600;700&amp;family=Lora:ital,wght@0,600;1,500&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#2F5D50}
+button{font:inherit;cursor:pointer}
+button:disabled{cursor:not-allowed}
+.ar{font-family:"Amiri Quran",serif;direction:rtl}
+</style>
+<style>.demo-bar{position:sticky;top:0;z-index:50;background:#1E2522;color:#F3EEE4;font:500 13px/1.4 Inter,system-ui,sans-serif;text-align:center;padding:7px 12px}</style>
+<script src="assets/dc-lite.js" defer></script>
+</head>
+<body>
+<div class="demo-bar" role="note">Design demo · sample content · sign-in, booking and payments are not live</div>
+<div id="dc-root"></div>
+<template id="dc">
+
+<div style="min-height: 100vh; display: flex; flex-direction: column; background: #F4EFE8">
+<div style="flex: 1 0 auto; background: #F4EFE8; color: #1F2522; font-family: Inter, system-ui, sans-serif">
+  <header style="max-width: 1200px; margin: 0 auto; padding: 20px 28px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px">
+    <a href="index.html" style="display: flex; align-items: center; gap: 10px; text-decoration: none; color: #1F2522"><span style="display: inline-flex; flex-direction: column; align-items: center; gap: 2px"><img src="assets/img/logo-mark.png" alt="Shura" width="52" height="35" style="display: block; width: 52px; height: 35px"><span aria-hidden="true" style="font-family: Lora, serif; font-size: 11px; font-weight: 600; letter-spacing: 4px; padding-left: 4px; color: #1F2522">SHURA</span></span></a>
+    <span style="padding: 6px 12px; border-radius: 8px; background: #F7DECF; color: #7A3A28; font-size: 12px; font-weight: 700">Payments in test mode until the company is registered</span>
+  </header>
+
+  <div style="max-width: 1200px; margin: 0 auto; padding: 8px 28px 56px; display: flex; flex-wrap: wrap; gap: 24px; align-items: flex-start">
+    <aside style="flex: 1 1 300px; max-width: 380px; padding: 22px; border-radius: 26px; background: #FFFFFF; box-shadow: 0 1px 2px rgba(40,30,10,.04), 0 10px 28px rgba(40,30,10,.07); display: flex; flex-direction: column; gap: 14px">
+      <img src="assets/img/therapist-brother.webp" alt="Placeholder portrait of the therapist" style="width: 100%; height: 220px; object-fit: cover; object-position: center 20%; border-radius: 20px">
+      <div style="display: flex; flex-direction: column; gap: 4px"><h2 style="margin: 0; font-size: 22px; font-weight: 700">Touseef</h2><span style="font-size: 14px; color: #5F6662">Licensed therapist · Online</span></div>
+      <p style="margin: 0; font-size: 14px; line-height: 1.6; color: #3E4642">Supports clients with CBT through faith-centered care.</p>
+      <div style="display: flex; flex-wrap: wrap; gap: 6px"><span style="padding: 5px 10px; border-radius: 999px; background: #E4EDE6; font-size: 12px; font-weight: 600">CBT</span><span style="padding: 5px 10px; border-radius: 999px; background: #E4EDE6; font-size: 12px; font-weight: 600">English</span><span style="padding: 5px 10px; border-radius: 999px; background: #E4EDE6; font-size: 12px; font-weight: 600">50-minute sessions</span></div>
+      <div style="padding: 14px; border-radius: 16px; background: #FAF7F2; display: flex; justify-content: space-between; font-size: 15px"><span>Session fee</span><strong>{{fee}}</strong></div>
+    </aside>
+
+    <main style="flex: 999 1 560px; min-width: 0; padding: 28px; border-radius: 26px; background: #FFFFFF; box-shadow: 0 1px 2px rgba(40,30,10,.04), 0 10px 28px rgba(40,30,10,.07); display: flex; flex-direction: column; gap: 20px">
+      <ol style="margin: 0; padding: 0; list-style: none; display: flex; gap: 8px; flex-wrap: wrap">
+        <sc-for list="{{steps}}" as="s" hint-placeholder-count="3"><li style="padding: 8px 14px; border-radius: 999px; font-size: 13px; font-weight: 700; background: {{s.bg}}; color: {{s.ink}}">{{s.t}}</li></sc-for>
+      </ol>
+
+      <sc-if value="{{is.time}}" hint-placeholder-val="{{ true }}">
+        <section style="display: flex; flex-direction: column; gap: 16px">
+          <h1 style="margin: 0; font-family: Lora, serif; font-size: 30px; font-weight: 600">Choose a time</h1>
+          <div style="display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 8px">
+            <sc-for list="{{days}}" as="d" hint-placeholder-count="7"><button type="button" onClick="{{d.pick}}" aria-pressed="{{d.on}}" style="padding: 12px 4px; border-radius: 16px; border: 2px solid {{d.ring}}; background: {{d.bg}}; color: {{d.ink}}; display: flex; flex-direction: column; align-items: center; gap: 2px"><span style="font-size: 12px; font-weight: 600; opacity: .8">{{d.dow}}</span><strong style="font-size: 20px">{{d.n}}</strong></button></sc-for>
+          </div>
+          <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(118px, 1fr)); gap: 10px">
+            <sc-for list="{{slots}}" as="s" hint-placeholder-count="10">
+              <button type="button" disabled="{{s.off}}" onClick="{{s.pick}}" aria-pressed="{{s.on}}" style="padding: 12px 6px; border-radius: 14px; border: 1.5px solid {{s.border}}; background: {{s.bg}}; color: {{s.ink}}; display: flex; flex-direction: column; align-items: center; gap: 2px; font-size: 15px; font-weight: 600">{{s.t}}<span style="font-size: 11px; font-weight: 600; color: {{s.noteInk}}">{{s.note}}</span></button>
+            </sc-for>
+          </div>
+          <p style="margin: 0; font-size: 13px; color: #5F6662">Times are shown in your local time zone. You can book any open slot your therapist has chosen. Prices are shown in your currency; the exact amount appears at checkout.</p>
+          <button type="button" disabled="{{noSlot}}" onClick="{{next}}" style="align-self: flex-start; padding: 14px 24px; border-radius: 999px; border: 0; background: #1E2522; color: #FFFFFF; font-size: 15px; font-weight: 600; opacity: {{slotOpacity}}">Continue</button>
+        </section>
+      </sc-if>
+
+      <sc-if value="{{is.review}}" hint-placeholder-val="{{ false }}">
+        <section style="display: flex; flex-direction: column; gap: 16px">
+          <h1 style="margin: 0; font-family: Lora, serif; font-size: 30px; font-weight: 600">Review and pay</h1>
+          <div style="padding: 18px; border-radius: 18px; background: #FAF7F2; display: flex; flex-direction: column; gap: 10px; font-size: 15px">
+            <div style="display: flex; justify-content: space-between"><span>Session with Touseef</span><strong>{{when}}</strong></div>
+            <div style="display: flex; justify-content: space-between"><span>Session fee</span><span>{{fee}}</span></div>
+            <div style="display: flex; justify-content: space-between; color: #2F5D50"><span>First session free</span><span>{{feeLess}}</span></div>
+            <div style="height: 1px; background: #E2D9CA"></div>
+            <div style="display: flex; justify-content: space-between; font-size: 18px"><strong>To pay today</strong><strong>{{zero}}</strong></div>
+          </div>
+          <ul style="margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 6px; font-size: 14px; line-height: 1.55; color: #3E4642">
+            <li><strong>Free cancellation</strong> up to 4 hours before your session; full refund in 5–7 business days.</li>
+            <li>Cancelling later than 4 hours, or not joining, is not refunded. A late-cancelled free session counts as used.</li>
+            <li>If your therapist cancels, you always get a full refund and a free rebooking.</li>
+            <li>Your bank statement shows a neutral name, not “therapy”.</li>
+          </ul>
+          <label style="display: flex; gap: 10px; font-size: 14px; line-height: 1.5"><input type="checkbox" style="width: 18px; height: 18px; margin-top: 2px; accent-color: #2F5D50">I agree to the <a href="help.html">terms</a> and <a href="help.html">cancellation and refund policy</a>.</label>
+          <div style="display: flex; gap: 10px; flex-wrap: wrap">
+            <button type="button" onClick="{{next}}" style="padding: 14px 24px; border-radius: 999px; border: 0; background: #1E2522; color: #FFFFFF; font-size: 15px; font-weight: 600">Confirm free session</button>
+            <button type="button" onClick="{{back}}" style="padding: 14px 20px; border-radius: 999px; border: 1px solid #D3C9B8; background: #FFFFFF; font-size: 15px; font-weight: 600">Change time</button>
+          </div>
+          <span style="font-size: 13px; color: #5F6662">For paid sessions, this button opens our secure checkout (cards and local payment methods). Shura never sees your card details.</span>
+        </section>
+      </sc-if>
+
+      <sc-if value="{{is.done}}" hint-placeholder-val="{{ false }}">
+        <section style="display: flex; flex-wrap: wrap; gap: 24px; align-items: center">
+          <img src="assets/img/booking-confirmed.webp" alt="A calendar with a check mark beside a lantern and a cup of tea" style="flex: 0 0 220px; width: 220px; height: 216px; object-fit: cover; border-radius: 24px">
+          <div style="flex: 1 1 320px; min-width: 0; display: flex; flex-direction: column; gap: 12px">
+            <h1 style="margin: 0; font-family: Lora, serif; font-size: 30px; font-weight: 600">Your session is booked</h1>
+            <p style="margin: 0; font-size: 16px; line-height: 1.6; color: #3E4642">{{when}} with Touseef. We’ve emailed you the details and will remind you a day before and an hour before.</p>
+            <figure style="margin: 0; padding: 16px 18px; border-radius: 18px; background: #DCE8DF; display: flex; flex-direction: column; gap: 6px">
+              <span style="font-size: 12px; font-weight: 700; letter-spacing: .6px; text-transform: uppercase; color: #2F5D50">A duʿā before you begin</span>
+              <p class="ar" lang="ar" style="margin: 0; font-size: 22px; line-height: 1.9">قَالَ رَبِّ ٱشْرَحْ لِى صَدْرِى وَيَسِّرْ لِىٓ أَمْرِى وَٱحْلُلْ عُقْدَةً مِّن لِّسَانِى يَفْقَهُوا۟ قَوْلِى</p>
+              <p style="margin: 0; font-family: Lora, serif; font-style: italic; font-size: 15px; line-height: 1.6">[Moses] said, “My Lord, expand [i.e., relax] for me my breast [with assurance] And ease for me my task And untie the knot from my tongue That they may understand my speech.”</p>
+              <figcaption style="font-size: 12px; font-weight: 600; color: #9A7134">Ṭā Hā 20:25–28 · Saheeh International</figcaption>
+            </figure>
+            <div style="display: flex; gap: 10px; flex-wrap: wrap"><a href="my-space.html" style="padding: 13px 22px; border-radius: 999px; background: #1E2522; color: #FFFFFF; font-size: 15px; font-weight: 600; text-decoration: none">Go to my dashboard</a><button type="button" onClick="{{restart}}" style="padding: 13px 18px; border-radius: 999px; border: 1px solid #D3C9B8; background: #FFFFFF; font-size: 15px; font-weight: 600">Start demo again</button></div>
+          </div>
+        </section>
+      </sc-if>
+    </main>
+  </div>
+</div>
+<footer style="border-top: 1px solid #E2D9CA; background: #FBF8F3; color: #3E4642; font-family: Inter, system-ui, sans-serif">
+  <div style="max-width: 1240px; margin: 0 auto; padding: 24px 28px 28px; display: flex; flex-wrap: wrap; gap: 16px 32px; align-items: center; justify-content: space-between; font-size: 14px">
+    <a href="index.html" aria-label="Shura home" style="color: #1F2522; text-decoration: none"><span style="display: inline-flex; flex-direction: column; align-items: center; gap: 2px"><img src="assets/img/logo-mark.png" alt="" width="44" height="30" style="display: block; width: 44px; height: 30px"><span aria-hidden="true" style="font-family: Lora, serif; font-size: 10px; font-weight: 600; letter-spacing: 4px; padding-left: 4px">SHURA</span></span></a>
+    <nav aria-label="Footer" style="display: flex; flex-wrap: wrap; gap: 8px 22px"><a href="help.html" style="color: #3E4642">Help &amp; FAQ</a><a href="help.html" style="color: #3E4642">Privacy &amp; grievance</a><a href="help.html" style="color: #3E4642">Terms</a><a href="help.html" style="color: #3E4642">Cancellations &amp; refunds</a><a href="help.html" style="color: #3E4642">Crisis help</a></nav>
+    <span style="display: flex; flex-direction: column; gap: 2px; font-size: 13px"><span>connect@shura.health</span><span>© 2026 Shura. All rights reserved.</span></span>
+  </div>
+</footer>
+</div>
+</template>
+<script type="text/plain" id="dc-logic">
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { step: 0, day: 1, slot: null }; }
+  renderVals() {
+    let __loc = 'en-US'; try { __loc = (navigator.languages && navigator.languages[0]) || navigator.language || 'en-US'; } catch (e) {}
+    const __tzc = (() => { let z = ''; try { z = Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch (e) {}
+      const exact = { 'Asia/Kolkata': 'IN', 'Asia/Calcutta': 'IN', 'Europe/London': 'GB', 'Europe/Dublin': 'IE', 'Asia/Dubai': 'AE', 'Asia/Riyadh': 'SA', 'Asia/Qatar': 'QA', 'Asia/Kuwait': 'KW', 'Asia/Bahrain': 'BH', 'Asia/Muscat': 'OM', 'Asia/Karachi': 'PK', 'Asia/Dhaka': 'BD', 'Asia/Kuala_Lumpur': 'MY', 'Asia/Singapore': 'SG', 'Asia/Jakarta': 'ID', 'Europe/Istanbul': 'TR', 'Africa/Johannesburg': 'ZA', 'Pacific/Auckland': 'NZ', 'America/Toronto': 'CA', 'America/Vancouver': 'CA', 'America/Edmonton': 'CA', 'America/Winnipeg': 'CA', 'America/Halifax': 'CA' };
+      if (exact[z]) return exact[z];
+      if (z.indexOf('Australia/') === 0) return 'AU';
+      if (z.indexOf('America/') === 0) return 'US';
+      if (['Europe/Paris','Europe/Berlin','Europe/Amsterdam','Europe/Madrid','Europe/Rome','Europe/Brussels','Europe/Vienna','Europe/Helsinki','Europe/Lisbon'].includes(z)) return 'DE';
+      return ''; })();
+    const __reg = __tzc || (__loc.split('-')[1] || '').toUpperCase();
+    const __cur = ({ IN: 'INR', GB: 'GBP', US: 'USD', CA: 'CAD', AU: 'AUD', NZ: 'NZD', AE: 'AED', SA: 'SAR', QA: 'QAR', KW: 'KWD', MY: 'MYR', SG: 'SGD', PK: 'PKR', BD: 'BDT', ZA: 'ZAR', TR: 'TRY', DE: 'EUR', FR: 'EUR', NL: 'EUR', IE: 'EUR', ES: 'EUR', IT: 'EUR', BE: 'EUR' })[__reg] || 'USD';
+    const __rate = { INR: 1, USD: 0.0118, GBP: 0.0093, EUR: 0.0108, CAD: 0.0165, AUD: 0.018, NZD: 0.02, AED: 0.0433, SAR: 0.0442, QAR: 0.0429, KWD: 0.0036, MYR: 0.052, SGD: 0.0156, PKR: 3.3, BDT: 1.42, ZAR: 0.21, TRY: 0.48 }[__cur];
+    const money = (inr) => { const v = inr * __rate; const r = v >= 1000 ? Math.round(v / 50) * 50 : v >= 100 ? Math.round(v / 5) * 5 : Math.round(v); try { return new Intl.NumberFormat(__loc, { style: 'currency', currency: __cur, maximumFractionDigits: 0 }).format(r); } catch (e) { return __cur + ' ' + r; } };
+    const fee = money(1200), feeLess = '− ' + money(1200), zero = money(0);
+    const S = this.state;
+    const names = ['Time', 'Review & pay', 'Booked'];
+    const steps = names.map((t, i) => ({ t: (i + 1) + '. ' + t, bg: i === S.step ? '#1E2522' : i < S.step ? '#DCE8DF' : '#F1ECE3', ink: i === S.step ? '#FFFFFF' : '#3E4642' }));
+    const DOW = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
+    const days = DOW.map((dow, i) => { const on = S.day === i; return { dow, n: String(30 + i > 30 ? i : 30), on: on ? 'true' : 'false', ring: on ? '#2F5D50' : 'transparent', bg: on ? '#DCE8DF' : '#FAF7F2', ink: '#1F2522', pick: () => this.setState({ day: i, slot: null }) }; });
+    days.forEach((d, i) => { d.n = String(i === 0 ? 30 : i); });
+    const RAW = [['10:00', ''], ['11:00', ''], ['14:00', ''], ['15:00', 'Booked'], ['16:00', ''], ['19:00', ''], ['20:00', '']];
+    const slots = RAW.map(([t, why]) => { const off = !!why; const on = S.slot === t; return { t, off, on: on ? 'true' : 'false', note: why ? 'Taken' : (on ? 'Selected' : 'Available'), noteInk: off ? '#9A7134' : '#5F6662', bg: on ? '#1E2522' : off ? '#F4EFE8' : '#FFFFFF', ink: on ? '#FFFFFF' : off ? '#9AA09C' : '#1F2522', border: on ? '#1E2522' : off ? '#E7E0D4' : '#D3C9B8', pick: () => this.setState({ slot: t }) }; });
+    const dayLabel = ['Mon 30 Nov', 'Tue 1 Dec', 'Wed 2 Dec', 'Thu 3 Dec', 'Fri 4 Dec', 'Sat 5 Dec', 'Sun 6 Dec'][S.day];
+    const is = { time: S.step === 0, review: S.step === 1, done: S.step === 2 };
+    return { fee, feeLess, zero,
+      steps, days, slots, is, when: dayLabel + ', ' + (S.slot || '—'),
+      noSlot: !S.slot, slotOpacity: S.slot ? 1 : .45,
+      next: () => this.setState({ step: Math.min(2, S.step + 1) }), back: () => this.setState({ step: 0 }),
+      restart: () => this.setState({ step: 0, slot: null })
+    };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shura — Sign in & create account</title>
+<meta name="description" content="Shura: faith-centred online therapy with qualified Muslim therapists. Design demo with sample content.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="assets/img/icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Lora:ital,wght@0,600;1,500&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#2F5D50}
+button{font:inherit;cursor:pointer}
+input,select{font:inherit}
+</style>
+<style>.demo-bar{position:sticky;top:0;z-index:50;background:#1E2522;color:#F3EEE4;font:500 13px/1.4 Inter,system-ui,sans-serif;text-align:center;padding:7px 12px}</style>
+<script src="assets/dc-lite.js" defer></script>
+</head>
+<body>
+<div class="demo-bar" role="note">Design demo · sample content · sign-in, booking and payments are not live</div>
+<div id="dc-root"></div>
+<template id="dc">
+
+<div style="min-height: 100vh; display: flex; flex-direction: column; background: #F4EFE8">
+<div style="flex: 1 0 auto; background: #F4EFE8; color: #1F2522; font-family: Inter, system-ui, sans-serif; display: flex; flex-wrap: wrap">
+  <div style="flex: 1 1 520px; min-width: 0; position: relative; min-height: 420px">
+    <img src="assets/img/signin-door.webp" alt="A carved wooden door stands open in an arched doorway, with warm lantern light inside" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 45%">
+    <div style="position: absolute; left: 28px; top: 24px; display: flex; align-items: center; gap: 10px; padding: 8px 14px 8px 8px; border-radius: 999px; background: rgba(244,239,232,.9)">
+      <span style="display: inline-flex; flex-direction: column; align-items: center; gap: 2px"><img src="assets/img/logo-mark.png" alt="Shura" width="50" height="34" style="display: block; width: 50px; height: 34px"><span aria-hidden="true" style="font-family: Lora, serif; font-size: 11px; font-weight: 600; letter-spacing: 4px; padding-left: 4px; color: #1F2522">SHURA</span></span>
+      
+    </div>
+    <div style="position: absolute; left: 28px; right: 28px; bottom: 28px; padding: 22px 24px; border-radius: 22px; background: rgba(30,37,34,.72); color: #F4EFE8; display: flex; flex-direction: column; gap: 6px">
+      <span style="font-family: Lora, serif; font-style: italic; font-size: 18px; line-height: 1.5">“Unquestionably, by the remembrance of Allāh hearts are assured.”</span>
+      <span style="font-size: 12px; letter-spacing: .6px; text-transform: uppercase; color: #EDB766">Ar-Raʿd 13:28 · Saheeh International</span>
+    </div>
+  </div>
+
+  <main style="flex: 1 1 520px; min-width: 0; padding: 48px clamp(20px, 5vw, 72px); display: flex; flex-direction: column; gap: 22px; justify-content: center">
+    <div role="list" aria-label="Steps" style="display: flex; gap: 6px">
+      <sc-for list="{{dots}}" as="d" hint-placeholder-count="5"><span role="listitem" aria-label="{{d.label}}" style="flex: 1; height: 5px; border-radius: 3px; background: {{d.bg}}"></span></sc-for>
+    </div>
+
+    <sc-if value="{{is.signin}}" hint-placeholder-val="{{ true }}">
+      <section style="display: flex; flex-direction: column; gap: 16px">
+        <h1 style="margin: 0; font-family: Lora, serif; font-size: 36px; font-weight: 600">Assalāmu ʿalaykum</h1>
+        <p style="margin: 0; font-size: 16px; line-height: 1.6; color: #3E4642">Sign in or create your private account. It takes a minute.</p>
+        <button type="button" onClick="{{next}}" style="padding: 15px; border-radius: 14px; border: 1px solid #D3C9B8; background: #FFFFFF; display: flex; gap: 10px; justify-content: center; align-items: center; font-size: 16px; font-weight: 600; color: #1F2522"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M21.6 12.2c0-.7-.1-1.4-.2-2H12v3.8h5.4a4.6 4.6 0 0 1-2 3v2.5h3.2c1.9-1.7 3-4.3 3-7.3z" fill="#4285F4"></path><path d="M12 22c2.7 0 5-.9 6.6-2.4l-3.2-2.5c-.9.6-2 1-3.4 1-2.6 0-4.8-1.8-5.6-4.1H3.1v2.6A10 10 0 0 0 12 22z" fill="#34A853"></path><path d="M6.4 14a6 6 0 0 1 0-3.9V7.5H3.1a10 10 0 0 0 0 9z" fill="#FBBC05"></path><path d="M12 6c1.5 0 2.8.5 3.9 1.5l2.9-2.9A10 10 0 0 0 3.1 7.5L6.4 10C7.2 7.8 9.4 6 12 6z" fill="#EA4335"></path></svg>Continue with Google</button>
+        <div style="display: flex; align-items: center; gap: 12px; color: #5F6662; font-size: 13px"><span style="flex: 1; height: 1px; background: #D3C9B8"></span>or use your email<span style="flex: 1; height: 1px; background: #D3C9B8"></span></div>
+        <label for="em" style="font-size: 14px; font-weight: 600">Email address</label>
+        <input id="em" type="email" autocomplete="email" placeholder="you@example.com" style="padding: 14px 16px; border-radius: 14px; border: 1px solid #D3C9B8; background: #FFFFFF; font-size: 16px">
+        <button type="button" onClick="{{next}}" style="padding: 15px; border-radius: 14px; border: 0; background: #1E2522; color: #FFFFFF; font-size: 16px; font-weight: 600">Send me a sign-in code</button>
+        <p style="margin: 0; font-size: 13px; line-height: 1.6; color: #5F6662">No passwords to remember. We’ll email a 6-digit code that works for 10 minutes. Therapists and admins sign in here too, using the account from their invite email.</p>
+      </section>
+    </sc-if>
+
+    <sc-if value="{{is.code}}" hint-placeholder-val="{{ false }}">
+      <section style="display: flex; flex-direction: column; gap: 16px">
+        <h1 style="margin: 0; font-family: Lora, serif; font-size: 32px; font-weight: 600">Check your email</h1>
+        <p style="margin: 0; font-size: 16px; line-height: 1.6; color: #3E4642">We sent a 6-digit code to <strong>you@example.com</strong>. The email’s subject is just “Your Shura sign-in code”.</p>
+        <fieldset style="margin: 0; padding: 0; border: 0; display: flex; gap: 10px">
+          <legend style="font-size: 14px; font-weight: 600; margin-bottom: 10px">Sign-in code</legend>
+          <sc-for list="{{codeBoxes}}" as="c" hint-placeholder-count="6"><input aria-label="{{c}}" inputmode="numeric" maxlength="1" style="width: 52px; height: 60px; border-radius: 14px; border: 1px solid #D3C9B8; background: #FFFFFF; text-align: center; font-size: 24px; font-weight: 600"></sc-for>
+        </fieldset>
+        <button type="button" onClick="{{next}}" style="padding: 15px; border-radius: 14px; border: 0; background: #1E2522; color: #FFFFFF; font-size: 16px; font-weight: 600">Verify and continue</button>
+        <span style="font-size: 13px; color: #5F6662">Didn’t get it? You can resend in 0:45. After 5 wrong tries, sign-in pauses for 15 minutes.</span>
+      </section>
+    </sc-if>
+
+    <sc-if value="{{is.about}}" hint-placeholder-val="{{ false }}">
+      <section style="display: flex; flex-direction: column; gap: 14px">
+        <h1 style="margin: 0; font-family: Lora, serif; font-size: 32px; font-weight: 600">A little about you</h1>
+        <label for="nm" style="font-size: 14px; font-weight: 600">How should we call you?</label>
+        <input id="nm" type="text" autocomplete="nickname" placeholder="A first name or nickname is enough" style="padding: 14px 16px; border-radius: 14px; border: 1px solid #D3C9B8; background: #FFFFFF; font-size: 16px">
+        <span style="font-size: 14px; font-weight: 600">Date of birth</span>
+        <div style="display: flex; gap: 10px; flex-wrap: wrap">
+          <button type="button" onClick="{{setAdult}}" aria-pressed="{{adultOn}}" style="flex: 1 1 160px; padding: 13px; border-radius: 14px; border: 2px solid {{adultRing}}; background: #FFFFFF; font-size: 15px; font-weight: 600; color: #1F2522">I am 18 or older</button>
+          <button type="button" onClick="{{setTeen}}" aria-pressed="{{teenOn}}" style="flex: 1 1 160px; padding: 13px; border-radius: 14px; border: 2px solid {{teenRing}}; background: #FFFFFF; font-size: 15px; font-weight: 600; color: #1F2522">I am under 18</button>
+        </div>
+        <span style="font-size: 12px; color: #5F6662">In the real form you enter your date of birth; we only keep whether you are under 18.</span>
+        <div style="display: flex; flex-direction: column; gap: 10px; padding: 16px; border-radius: 16px; background: #FFFFFF">
+          <label style="display: flex; gap: 10px; font-size: 14px; line-height: 1.5"><input type="checkbox" style="width: 18px; height: 18px; margin-top: 2px; accent-color: #2F5D50"><span><strong>Privacy notice (required).</strong> I have read how Shura uses my data: encrypted, protected and never sold. <a href="help.html">Read it</a></span></label>
+          <label style="display: flex; gap: 10px; font-size: 14px; line-height: 1.5"><input type="checkbox" style="width: 18px; height: 18px; margin-top: 2px; accent-color: #2F5D50"><span><strong>Online therapy consent (required).</strong> I understand sessions are online, Shura is not an emergency service, and my therapist may act if my safety is at risk. <a href="help.html">Read it</a></span></label>
+          <label style="display: flex; gap: 10px; font-size: 14px; line-height: 1.5"><input type="checkbox" style="width: 18px; height: 18px; margin-top: 2px; accent-color: #2F5D50"><span>Send me gentle reminders and updates (optional; you can switch this off any time).</span></label>
+        </div>
+        <button type="button" onClick="{{afterAbout}}" style="padding: 15px; border-radius: 14px; border: 0; background: #1E2522; color: #FFFFFF; font-size: 16px; font-weight: 600">Continue</button>
+      </section>
+    </sc-if>
+
+    <sc-if value="{{is.parent}}" hint-placeholder-val="{{ false }}">
+      <section style="display: flex; flex-direction: column; gap: 14px">
+        <h1 style="margin: 0; font-family: Lora, serif; font-size: 32px; font-weight: 600">A parent or guardian joins you</h1>
+        <p style="margin: 0; font-size: 16px; line-height: 1.6; color: #3E4642">Because you’re under 18, the law asks a parent or guardian to give consent first. They’ll get a message, confirm who they are, and then you can book.</p>
+        <label for="pn" style="font-size: 14px; font-weight: 600">Parent or guardian’s name</label>
+        <input id="pn" type="text" style="padding: 14px 16px; border-radius: 14px; border: 1px solid #D3C9B8; background: #FFFFFF; font-size: 16px">
+        <label for="pr" style="font-size: 14px; font-weight: 600">Relationship</label>
+        <select id="pr" style="padding: 14px 16px; border-radius: 14px; border: 1px solid #D3C9B8; background: #FFFFFF; font-size: 16px"><option>Mother</option><option>Father</option><option>Legal guardian</option></select>
+        <label for="pc" style="font-size: 14px; font-weight: 600">Their mobile number or email</label>
+        <input id="pc" type="text" style="padding: 14px 16px; border-radius: 14px; border: 1px solid #D3C9B8; background: #FFFFFF; font-size: 16px">
+        <div style="padding: 16px; border-radius: 16px; background: #DCE8DF; font-size: 14px; line-height: 1.6">
+          <strong>What your parent will and won’t see</strong><br>They will see bookings, payments and your therapist’s name. They <strong>won’t</strong> see your chats or what you talk about, unless your therapist believes you are at serious risk.
+        </div>
+        <button type="button" onClick="{{next}}" style="padding: 15px; border-radius: 14px; border: 0; background: #1E2522; color: #FFFFFF; font-size: 16px; font-weight: 600">Send consent request</button>
+      </section>
+    </sc-if>
+
+    <sc-if value="{{is.prefs}}" hint-placeholder-val="{{ false }}">
+      <section style="display: flex; flex-direction: column; gap: 16px">
+        <h1 style="margin: 0; font-family: Lora, serif; font-size: 32px; font-weight: 600">What would help you most?</h1>
+        <span style="font-size: 14px; font-weight: 600">I’d prefer to talk with</span>
+        <div style="display: flex; gap: 10px; flex-wrap: wrap"><sc-for list="{{pref}}" as="p" hint-placeholder-count="3"><button type="button" onClick="{{p.pick}}" aria-pressed="{{p.on}}" style="padding: 11px 18px; border-radius: 999px; border: 1px solid {{p.border}}; background: {{p.bg}}; color: {{p.ink}}; font-size: 15px; font-weight: 600">{{p.t}}</button></sc-for></div>
+        <span style="font-size: 14px; font-weight: 600">Things on my mind</span>
+        <div style="display: flex; gap: 8px; flex-wrap: wrap"><sc-for list="{{topics}}" as="tp" hint-placeholder-count="8"><span style="padding: 9px 14px; border-radius: 999px; border: 1px solid #D3C9B8; background: #FFFFFF; font-size: 14px">{{tp}}</span></sc-for></div>
+        <label for="lg" style="font-size: 14px; font-weight: 600">Language</label>
+        <select id="lg" style="padding: 14px 16px; border-radius: 14px; border: 1px solid #D3C9B8; background: #FFFFFF; font-size: 16px"><option>English</option><option>Arabic</option><option>Urdu</option><option>Hindi</option><option>Bengali</option><option>Malay</option><option>Turkish</option><option>French</option><option>Somali</option></select>
+        <button type="button" onClick="{{next}}" style="padding: 15px; border-radius: 14px; border: 0; background: #1E2522; color: #FFFFFF; font-size: 16px; font-weight: 600">See my matches</button>
+      </section>
+    </sc-if>
+
+    <sc-if value="{{is.done}}" hint-placeholder-val="{{ false }}">
+      <section style="display: flex; flex-direction: column; gap: 16px; align-items: flex-start">
+        <h1 style="margin: 0; font-family: Lora, serif; font-size: 34px; font-weight: 600">{{doneTitle}}</h1>
+        <p style="margin: 0; font-size: 16px; line-height: 1.6; color: #3E4642">{{doneText}}</p>
+        <a href="book-a-session.html" style="padding: 15px 24px; border-radius: 999px; background: #1E2522; color: #FFFFFF; font-size: 16px; font-weight: 600; text-decoration: none">{{doneCta}}</a>
+        <button type="button" onClick="{{restart}}" style="border: 0; background: transparent; color: #2F5D50; font-size: 14px; font-weight: 600; padding: 0">Start this demo again</button>
+      </section>
+    </sc-if>
+
+    <p style="margin: 0; padding-top: 10px; border-top: 1px solid #E2D9CA; font-size: 13px; color: #5F6662">In crisis? Call your local emergency number, or see free helplines for your country on our <a href="help.html" style="text-decoration: underline">Help page</a>. Shura is not an emergency service.</p>
+  </main>
+</div>
+<footer style="border-top: 1px solid #E2D9CA; background: #FBF8F3; color: #3E4642; font-family: Inter, system-ui, sans-serif">
+  <div style="max-width: 1240px; margin: 0 auto; padding: 24px 28px 28px; display: flex; flex-wrap: wrap; gap: 16px 32px; align-items: center; justify-content: space-between; font-size: 14px">
+    <a href="index.html" aria-label="Shura home" style="color: #1F2522; text-decoration: none"><span style="display: inline-flex; flex-direction: column; align-items: center; gap: 2px"><img src="assets/img/logo-mark.png" alt="" width="44" height="30" style="display: block; width: 44px; height: 30px"><span aria-hidden="true" style="font-family: Lora, serif; font-size: 10px; font-weight: 600; letter-spacing: 4px; padding-left: 4px">SHURA</span></span></a>
+    <nav aria-label="Footer" style="display: flex; flex-wrap: wrap; gap: 8px 22px"><a href="help.html" style="color: #3E4642">Help &amp; FAQ</a><a href="help.html" style="color: #3E4642">Privacy &amp; grievance</a><a href="help.html" style="color: #3E4642">Terms</a><a href="help.html" style="color: #3E4642">Cancellations &amp; refunds</a><a href="help.html" style="color: #3E4642">Crisis help</a></nav>
+    <span style="display: flex; flex-direction: column; gap: 2px; font-size: 13px"><span>connect@shura.health</span><span>© 2026 Shura. All rights reserved.</span></span>
+  </div>
+</footer>
+</div>
+</template>
+<script type="text/plain" id="dc-logic">
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { step: 0, teen: false, pref: 'Sister' }; }
+  renderVals() {
+    const adultFlow = ['signin', 'code', 'about', 'prefs', 'done'];
+    const teenFlow = ['signin', 'code', 'about', 'parent', 'prefs', 'done'];
+    const flow = this.state.teen ? teenFlow : adultFlow;
+    const cur = flow[Math.min(this.state.step, flow.length - 1)];
+    const is = {}; ['signin', 'code', 'about', 'parent', 'prefs', 'done'].forEach(k => { is[k] = cur === k; });
+    const dots = flow.slice(0, -1).map((k, i) => ({ label: 'Step ' + (i + 1) + (i < this.state.step ? ' done' : ''), bg: i <= this.state.step ? '#2F5D50' : '#D9D0C1' }));
+    const next = () => this.setState({ step: this.state.step + 1 });
+    const pref = ['Sister', 'Brother', 'No preference'].map(t => { const on = this.state.pref === t; return { t, on: on ? 'true' : 'false', bg: on ? '#1E2522' : '#FFFFFF', ink: on ? '#FFFFFF' : '#1F2522', border: on ? '#1E2522' : '#D3C9B8', pick: () => this.setState({ pref: t }) }; });
+    const T = this.state.teen;
+    return {
+      is, dots, next, pref,
+      codeBoxes: ['Digit 1', 'Digit 2', 'Digit 3', 'Digit 4', 'Digit 5', 'Digit 6'],
+      topics: ['Anxiety', 'Low mood', 'Stress', 'Family', 'Marriage', 'Grief', 'Faith & doubts', 'School or college'],
+      setAdult: () => this.setState({ teen: false }), setTeen: () => this.setState({ teen: true }),
+      adultOn: T ? 'false' : 'true', teenOn: T ? 'true' : 'false', adultRing: T ? '#D3C9B8' : '#2F5D50', teenRing: T ? '#2F5D50' : '#D3C9B8',
+      afterAbout: next,
+      doneTitle: T ? 'Request sent to your parent' : 'You’re all set',
+      doneText: T ? 'As soon as your parent confirms, we’ll show you therapists who match what you shared. Meanwhile, the Calm Corner is open to you.' : 'We found therapists who match what you shared. Your first session with any of them is free.',
+      doneCta: T ? 'Explore therapists' : 'See my matches',
+      restart: () => this.setState({ step: 0, teen: false })
+    };
+  }
+}
+</script>
+</body>
+</html>
