@@ -2,9 +2,16 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-eval'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self'; connect-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Shura — Get started</title>
-<meta name="description" content="Shura: faith-centred online therapy with qualified Muslim therapists. Design demo with sample content.">
+<meta name="description" content="Begin with Shura as a client or join as a therapist.">
+<meta property="og:title" content="Shura — Get started">
+<meta property="og:description" content="Begin with Shura as a client or join as a therapist.">
+<meta property="og:image" content="assets/img/video-cover.jpg">
+<meta name="theme-color" content="#1E2522">
+<link rel="icon" href="assets/img/icon.png">
 <meta name="robots" content="noindex">
 <link rel="icon" href="assets/img/icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -47,12 +54,13 @@ button{font:inherit;cursor:pointer}
 .lanternup{animation:lup 3.2s ease-out forwards}
 @keyframes lup{0%{transform:translateY(50px);opacity:0}25%{opacity:1}100%{transform:translateY(-20px);opacity:1}}
 @media (prefers-reduced-motion:reduce){.lanternup{animation:none}.dust,.dust:hover{transform:none;transition:none}}
+:focus-visible{outline:3px solid #C98B2F!important;outline-offset:2px}
 @media (max-width:900px){.heroside{display:none}}
 @media (max-width:760px){header{gap:12px!important;padding:14px 18px!important}.hlogo img{width:50px!important;height:34px!important}.menubtn{display:flex!important}.mainnav{display:none!important}.mainnav.open{display:flex!important;order:3;width:100%;flex-direction:column;gap:0!important;font-size:17px!important}.mainnav.open a{padding:13px 4px;border-top:1px solid rgba(127,127,127,.22)}.hright{order:2;width:100%;justify-content:space-between}.thsub{display:none}.hright a{padding:9px 14px!important;font-size:14px!important}}
 @media (max-width:600px){.gamegrid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important}.gamedesc{display:none}.gamecard{padding:12px!important;gap:10px!important;border-radius:18px!important}.gamecard strong{font-size:14px!important}.gicon{width:38px!important;height:38px!important;border-radius:12px!important}}.hero2 .rise{animation-fill-mode:both}@media (max-width:900px){.hero2 .jlabels{height:auto!important;display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px 10px;margin-top:14px!important}.hero2 .jlabels li{position:static!important;transform:none!important;width:auto!important}.hero2 .hbr{display:none}}@media (max-width:560px){.hero2 .jlabels{grid-template-columns:repeat(2,minmax(0,1fr))!important}.hero2{min-height:0!important}.hero2 .harch{width:120vw!important}}
 @media (prefers-reduced-motion:reduce){.kenburns,.ring,.twinkle,.starspin,.breath,.calmline,.rotb,.dota,.dotb,.logobreathe,.logowrap::before{animation:none}.rise{animation:none;opacity:1}}
 </style>
-<style>.demo-bar{position:sticky;top:0;z-index:50;background:#1E2522;color:#F3EEE4;font:500 13px/1.4 Inter,system-ui,sans-serif;text-align:center;padding:7px 12px}</style>
+<style>:focus-visible{outline:3px solid #C98B2F!important;outline-offset:2px}.demo-bar{position:sticky;top:0;z-index:50;background:#1E2522;color:#F3EEE4;font:500 13px/1.4 Inter,system-ui,sans-serif;text-align:center;padding:7px 12px}</style>
 <script src="assets/dc-lite.js" defer></script>
 </head>
 <body>
@@ -180,6 +188,19 @@ const SHURA = (() => {
     bookings: () => g('shura.bookings', []),
     saveBookings: (b) => s('shura.bookings', b),
     upcoming: () => g('shura.bookings', []).filter(b => b.status === 'booked' && new Date(b.start).getTime() > Date.now() - 50 * 60000).sort((a, b) => new Date(a.start) - new Date(b.start)),
+    // ---- Staff accounts (demo). Real site: Supabase Auth + TOTP; passwords never stored by Shura ----
+    STAFF: [
+      { email: 'asma@shura.health', name: 'Asma Fathima', role: 'super', title: 'CEO · Super admin', hash: '396c508f945b41f2db5dab63299eb3fe2365fc13ad1aebf0b34c28050079ad78' },
+      { email: 'owais@shura.health', name: 'Owais Ahmed', role: 'ops', title: 'Operations admin', hash: '396c508f945b41f2db5dab63299eb3fe2365fc13ad1aebf0b34c28050079ad78' },
+      { email: 'arshad@shura.health', name: 'Syed Arshad Aakhil', role: 'content', title: 'Content editor', hash: '396c508f945b41f2db5dab63299eb3fe2365fc13ad1aebf0b34c28050079ad78' },
+      { email: 'touseed@shura.health', name: 'Touseed Ahmed', role: 'security', title: 'Security', hash: '396c508f945b41f2db5dab63299eb3fe2365fc13ad1aebf0b34c28050079ad78' },
+      { email: 'touseef@shura.health', name: 'Touseef', role: 'therapist', title: 'Therapist', hash: '396c508f945b41f2db5dab63299eb3fe2365fc13ad1aebf0b34c28050079ad78' }
+    ],
+    PERMS: { super: ['onb', 'ther', 'book', 'pay', 'hub', 'data', 'log', 'settings'], ops: ['onb', 'ther', 'book', 'pay', 'data'], content: ['hub'], security: ['log'], therapist: ['portal'] },
+    staff: () => { const x = g('shura.staff', null); if (!x) return null; const n = Date.now(); if (n - x.last > 15 * 60000 || n - x.started > 8 * 3600000) { s('shura.staff', null); s('shura.staffExpired', true); return null; } return x; },
+    touchStaff: () => { const x = g('shura.staff', null); if (x) { x.last = Date.now(); s('shura.staff', x); } },
+    staffSignOut: () => { s('shura.staff', null); },
+    can: (perm) => { const x = api.staff(); return !!x && (api.PERMS[x.role] || []).includes(perm); },
     photo: (id) => g('shura.photos', {})[id] || '',
     readPhoto: (file, done) => {
       if (!file) return done(null, 'No file chosen.');
@@ -352,14 +373,14 @@ class Component extends DCLogic {
       trustBg: 'linear-gradient(140deg,#1F4A43,#0F2622)', trustInk: '#F3EEE4', helpBg: 'rgba(237,183,102,.1)', heroShadow: '0 30px 60px rgba(0,0,0,.45)', heroDrop: '0 24px 40px rgba(0,0,0,.45)', starBack: 'rgba(237,183,102,.08)', heroRadius: '0px', heroMask: 'linear-gradient(to right, transparent, #000 4%, #000 96%, transparent)', heroBg1: '#13252A', heroBg2: '#0A1416', artMain: '#D9C9AE', artAccent: '#EDB766', artFaint: '#2E423F', artText: '#EFE6D6', artSub: '#B7C4BF', heroInk: '#F3EEE4', heroSub: '#D7D0C2', heroBtn: 'linear-gradient(135deg,#F4C47A,#E2903F)', heroBtnInk: '#1B1306', heroBtnLine: 'rgba(237,183,102,.7)', heroGhost: 'rgba(255,255,255,.04)',  av1: 'rgba(88,168,137,.24)', av2: 'rgba(160,140,230,.24)',
       pal: ['rgba(237,183,102,.2)','rgba(88,168,137,.24)','rgba(240,150,110,.24)','rgba(110,160,230,.24)','rgba(160,140,230,.24)','rgba(255,255,255,.08)','rgba(235,120,120,.24)','rgba(100,200,180,.22)']
     } : {
-      page: '#F4EFE8', page2: '#F4EFE8', ink: '#1F2522', ink2: '#3E4642', muted: '#5F6662', line2: '#D3C9B8', accent: '#2F5D50', gold: '#9A7134', logo: '#2F5D50', lineInk: 'rgba(31,37,34,.7)',
+      page: '#F4EFE8', page2: '#F4EFE8', ink: '#1F2522', ink2: '#3E4642', muted: '#5F6662', line2: '#D3C9B8', accent: '#2F5D50', gold: '#7A5520', logo: '#2F5D50', lineInk: 'rgba(31,37,34,.7)',
       btn: '#1E2522', btnInk: '#FFFFFF', btnShadow: 'none',
       seg: '#E9E2D6', segS: '#FFFFFF', segSInk: '#1F2522', segN: 'transparent', segNInk: '#5F6662',
       chipBg: '#E4EDE6', arch: '#DCE8DF', glow: 'rgba(255,255,255,.55)', ecg: 'rgba(47,93,80,.28)', heart: '#D9735E',
       verseBg: '#FFFFFF', surface: '#FFFFFF', surfaceSolid: '#FFFFFF', shadow: '0 1px 2px rgba(40,30,10,.04), 0 10px 28px rgba(40,30,10,.07)',
       video: 'linear-gradient(140deg,#2F5D50,#1E2522)', calmBg: '#E6E0F3', track: '#E7E0D4', input: '#FAF7F2',
       c1: '#DCE8DF', c2: '#F3E6CF',
-      trustBg: '#1E2522', trustInk: '#F4EFE8', helpBg: '#F7DECF', heroShadow: '0 30px 60px rgba(120,70,20,.22)', heroDrop: '0 24px 36px rgba(120,70,20,.22)', starBack: 'rgba(47,93,80,.08)', heroRadius: '0px', heroBg1: '#FAF4EA', heroBg2: '#F2E9DC', artMain: '#6B5541', artAccent: '#8E8458', artFaint: '#D9C8AE', artText: '#3A2A1E', artSub: '#5A4A3C', heroInk: '#3A2A1E', heroSub: '#4A3A2C', heroBtn: '#A57D50', heroBtnInk: '#FFFFFF', heroBtnLine: '#A57D50', heroGhost: 'rgba(255,250,242,.55)', heroMask: 'linear-gradient(to right, transparent, #000 4%, #000 96%, transparent)', av1: '#DCE8DF', av2: '#E6E0F3',
+      trustBg: '#1E2522', trustInk: '#F4EFE8', helpBg: '#F7DECF', heroShadow: '0 30px 60px rgba(120,70,20,.22)', heroDrop: '0 24px 36px rgba(120,70,20,.22)', starBack: 'rgba(47,93,80,.08)', heroRadius: '0px', heroBg1: '#FAF4EA', heroBg2: '#F2E9DC', artMain: '#6B5541', artAccent: '#8E8458', artFaint: '#D9C8AE', artText: '#3A2A1E', artSub: '#5A4A3C', heroInk: '#3A2A1E', heroSub: '#4A3A2C', heroBtn: '#86602F', heroBtnInk: '#FFFFFF', heroBtnLine: '#A57D50', heroGhost: 'rgba(255,250,242,.55)', heroMask: 'linear-gradient(to right, transparent, #000 4%, #000 96%, transparent)', av1: '#DCE8DF', av2: '#E6E0F3',
       pal: ['#F3E6CF','#DCE8DF','#F7DECF','#DAE6F4','#E6E0F3','#E6E8EC','#F4D7D2','#D6EDE5']
     };
     const U = SHURA.user();
@@ -422,7 +443,7 @@ class Component extends DCLogic {
     // ---- Therapist directory with working filters ----
     const THER = [
       { name: 'Touseef', role: 'Licensed therapist · Online', line: 'Supports clients with CBT through faith-centered care.', img: 'assets/img/therapist-brother.webp', alt: 'Illustrated placeholder of a bearded brother counsellor', gender: 'Brother', type: ['Individual','Couple'], concern: ['Anxiety','Depression','Stress','Faith & doubts','Coping skills','Self-esteem','Sleep or insomnia','Spirituality','Career guidance','Men’s issues','Anger management','Internet addiction'], lang: ['English'], mode: ['Video'], fee: 1200, maghrib: true, chips: ['CBT','Individual','Video','English'] },
-      { name: '[Therapist name]', role: 'Sample profile · Online', line: '[One line on how they help, from their profile.]', img: 'assets/img/therapist-sister.webp', alt: 'Illustrated placeholder of a sister counsellor in hijab', gender: 'Sister', type: ['Individual','Family','Child'], concern: ['Anxiety','Grief','Family conflict','Marital','Parenting','Premarital','Child issues','School issues','Pregnancy, prenatal and postpartum','Women’s issues','Relationship issues','Trauma','Infertility','Divorce'], lang: ['English','Arabic'], mode: ['Video','Audio'], fee: 1500, maghrib: false, chips: ['Family','Child','Audio','Arabic'] }
+      { name: 'Sister therapist (sample)', role: 'Sample profile · Online', line: 'Family, child and couple support with faith-sensitive care.', img: 'assets/img/therapist-sister.webp', alt: 'Illustrated placeholder of a sister counsellor in hijab', gender: 'Sister', type: ['Individual','Family','Child'], concern: ['Anxiety','Grief','Family conflict','Marital','Parenting','Premarital','Child issues','School issues','Pregnancy, prenatal and postpartum','Women’s issues','Relationship issues','Trauma','Infertility','Divorce'], lang: ['English','Arabic'], mode: ['Video','Audio'], fee: 1500, maghrib: false, chips: ['Family','Child','Audio','Arabic'] }
     ];
     THER[0].id = 'touseef'; THER[1].id = 'sister';
     SHURA.get('shura.liveExtra', []).forEach(x => { if (!THER.some(t => t.id === x.id)) THER.push({ id: x.id, name: x.name, role: x.role, line: x.line, img: x.gender === 'Sister' ? THER[1].img : THER[0].img, alt: 'Illustrated placeholder portrait', gender: x.gender, type: x.type, concern: x.concern, lang: x.langs, mode: x.mode, fee: x.fee, maghrib: false, chips: x.langs.slice(0, 2).concat(x.mode.slice(0, 1)) }); });

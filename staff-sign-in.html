@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-eval'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self'; connect-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shura — Staff sign-in</title>
+<meta name="description" content="Shura staff sign-in.">
+<meta property="og:title" content="Shura — Staff sign-in">
+<meta property="og:description" content="Shura staff sign-in.">
+<meta property="og:image" content="assets/img/video-cover.jpg">
+<meta name="theme-color" content="#1E2522">
+<link rel="icon" href="assets/img/icon.png">
+<meta name="robots" content="noindex">
+<link rel="icon" href="assets/img/icon.png">
+<meta name="robots" content="noindex, nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Lora:wght@600&amp;display=swap">
+<style>
+body{margin:0}
+button{font:inherit;cursor:pointer}
+input{font:inherit}
+</style>
+<style>:focus-visible{outline:3px solid #C98B2F!important;outline-offset:2px}.demo-bar{position:sticky;top:0;z-index:50;background:#1E2522;color:#F3EEE4;font:500 13px/1.4 Inter,system-ui,sans-serif;text-align:center;padding:7px 12px}</style>
+<script src="assets/dc-lite.js" defer></script>
+</head>
+<body>
+<div class="demo-bar" role="note">Preview · everything works in your browser, but no real accounts, payments or video calls are created</div>
+<div id="dc-root"></div>
+<template id="dc">
+
+<div style="min-height: 100vh; display: flex; flex-direction: column; background: #1E2522; font-family: Inter, system-ui, sans-serif">
+<div style="flex: 1 0 auto; display: flex; align-items: center; justify-content: center; padding: 40px 20px">
+  <main style="width: 460px; max-width: 100%; display: flex; flex-direction: column; gap: 18px">
+    <div style="display: flex; align-items: center; gap: 12px; color: #E9E2D6"><span style="display: inline-flex; flex-direction: column; align-items: center; gap: 2px"><img src="assets/img/logo-mark.png" alt="Shura" width="52" height="35" style="display: block; width: 52px; height: 35px"><span aria-hidden="true" style="font-family: Lora, serif; font-size: 11px; font-weight: 600; letter-spacing: 4px; padding-left: 4px">SHURA</span></span><span style="font-size: 14px; font-weight: 700; letter-spacing: .5px; color: #EDB766">Staff sign-in</span></div>
+    <section style="padding: 30px; border-radius: 24px; background: #F4EFE8; color: #1F2522; display: flex; flex-direction: column; gap: 14px">
+      <sc-if value="{{expired}}" hint-placeholder-val="{{ false }}"><div role="status" style="padding: 12px 14px; border-radius: 12px; background: #F3E6CF; font-size: 14px">You were signed out after 15 minutes without activity.</div></sc-if>
+      <sc-if value="{{already}}" hint-placeholder-val="{{ false }}">
+        <h1 style="margin: 0; font-family: Lora, serif; font-size: 30px">You’re signed in</h1>
+        <p style="margin: 0; font-size: 15px; line-height: 1.6; color: #3E4642">Signed in as <strong>{{whoName}}</strong> ({{whoTitle}}).</p>
+        <div style="display: flex; gap: 10px; flex-wrap: wrap"><a href="{{homeHref}}" style="padding: 15px; border-radius: 14px; border: 0; background: #1E2522; color: #FFFFFF; font-size: 16px; font-weight: 600; cursor: pointer; text-decoration: none; padding: 13px 20px">Continue</a><button type="button" onClick="{{signOut}}" style="padding: 13px 20px; border-radius: 14px; border: 1px solid #D3C9B8; background: #FFFFFF; font-size: 15px; font-weight: 600; cursor: pointer">Sign out</button></div>
+      </sc-if>
+      <sc-if value="{{isPw}}" hint-placeholder-val="{{ true }}">
+        <h1 style="margin: 0; font-family: Lora, serif; font-size: 30px">Staff sign-in</h1>
+        <p style="margin: 0; font-size: 14px; line-height: 1.6; color: #3E4642">For Shura admins and therapists. You’ll only see the tools your role allows.</p>
+        <label for="s-em" style="font-size: 14px; font-weight: 600">Work email</label>
+        <input id="s-em" type="email" autocomplete="username" value="{{email}}" onInput="{{setEmail}}" style="padding: 14px 16px; border-radius: 14px; border: 1px solid #D3C9B8; background: #FFFFFF; font-size: 16px">
+        <label for="s-pw" style="font-size: 14px; font-weight: 600">Password</label>
+        <input id="s-pw" type="password" autocomplete="current-password" value="{{pw}}" onInput="{{setPw}}" onKeyDown="{{pwKey}}" style="padding: 14px 16px; border-radius: 14px; border: 1px solid #D3C9B8; background: #FFFFFF; font-size: 16px">
+        <span role="alert" style="font-size: 14px; font-weight: 600; color: #B3462F">{{err}}</span>
+        <button type="button" onClick="{{signIn}}" disabled="{{busy}}" style="padding: 15px; border-radius: 14px; border: 0; background: #1E2522; color: #FFFFFF; font-size: 16px; font-weight: 600; cursor: pointer">Continue</button>
+        <span style="font-size: 12px; line-height: 1.55; color: #5F6662">After 5 wrong attempts, sign-in pauses for 15 minutes. Forgot your password? Ask the super admin to send a reset link; nobody at Shura can see your password.</span>
+      </sc-if>
+      <sc-if value="{{isCode}}" hint-placeholder-val="{{ false }}">
+        <h1 style="margin: 0; font-family: Lora, serif; font-size: 30px">2-step verification</h1>
+        <p style="margin: 0; font-size: 14px; line-height: 1.6; color: #3E4642">Enter the 6-digit code from your authenticator app for <strong>{{email}}</strong>.</p>
+        <label for="s-code" style="font-size: 14px; font-weight: 600">Code</label>
+        <input id="s-code" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6" value="{{code}}" onInput="{{setCode}}" onKeyDown="{{codeKey}}" style="padding: 14px 16px; border-radius: 14px; border: 1px solid #D3C9B8; background: #FFFFFF; font-size: 16px; letter-spacing: 6px; font-size: 22px; text-align: center">
+        <span role="alert" style="font-size: 14px; font-weight: 600; color: #B3462F">{{err}}</span>
+        <button type="button" onClick="{{verify}}" style="padding: 15px; border-radius: 14px; border: 0; background: #1E2522; color: #FFFFFF; font-size: 16px; font-weight: 600; cursor: pointer">Verify and sign in</button>
+        <button type="button" onClick="{{back}}" style="align-self: flex-start; padding: 0; border: 0; background: transparent; color: #2F5D50; font-size: 14px; font-weight: 600; cursor: pointer">← Use a different account</button>
+        <div style="padding: 14px 16px; border-radius: 14px; background: #1E2522; color: #E9E2D6; display: flex; justify-content: space-between; align-items: center"><span style="font-size: 12px; line-height: 1.5">Demo authenticator<br><span style="opacity: .7">new code in {{secs}}s</span></span><strong style="font-size: 26px; letter-spacing: 4px; color: #EDB766">{{demoCode}}</strong></div>
+      </sc-if>
+    </section>
+    <sc-if value="{{isPw}}" hint-placeholder-val="{{ true }}">
+    <section style="padding: 20px 22px; border-radius: 20px; background: rgba(255,255,255,.06); color: #E9E2D6; display: flex; flex-direction: column; gap: 10px">
+      <strong style="font-size: 14px; color: #EDB766">Demo accounts</strong>
+      <span style="font-size: 12px; line-height: 1.5; color: #C9C2B5">Password for all: <code style="color: #FFFFFF">ShuraDemo#2026</code>. Each account sees different tools. On the live site these are replaced by real invites.</span>
+      <sc-for list="{{demo}}" as="d" hint-placeholder-count="5"><button type="button" onClick="{{d.use}}" style="text-align: left; cursor: pointer; padding: 9px 12px; border-radius: 12px; border: 1px solid rgba(255,255,255,.15); background: transparent; color: #E9E2D6; font: inherit; font-size: 13px; display: flex; justify-content: space-between; gap: 10px"><span><strong>{{d.name}}</strong> · {{d.title}}</span><span style="opacity: .7">{{d.sees}}</span></button></sc-for>
+    </section>
+    </sc-if>
+    <a href="index.html" style="align-self: center; color: #C9C2B5; font-size: 13px">← Back to the Shura website</a>
+  </main>
+</div>
+</div>
+</template>
+<script type="text/plain" id="dc-logic">
+// sakina:start
+// ---- Shura demo store: everything is kept in this browser only ----
+const SHURA = (() => {
+  const g = (k, d) => { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch (e) { return d; } };
+  const s = (k, v) => { try { if (v === null || v === undefined) localStorage.removeItem(k); else localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} };
+  const THER = [
+    { id: 'touseef', name: 'Touseef', role: 'Licensed therapist · Online', line: 'Supports clients with CBT through faith-centered care.', img: 'assets/img/therapist-brother.webp', fee: 1200, gender: 'Brother', chips: ['CBT', 'English', '50-minute sessions'] },
+    { id: 'sister', name: 'Sister therapist (sample)', role: 'Sample profile · Online', line: 'Family, child and couple support with faith-sensitive care.', img: 'assets/img/therapist-sister.webp', fee: 1500, gender: 'Sister', chips: ['Family', 'Arabic', '50-minute sessions'] }
+  ];
+  const api = {
+    get: g, set: s,
+    get therapists() {
+      const paused = g('shura.paused', []);
+      const extra = g('shura.liveExtra', []).map(x => ({ id: x.id, name: x.name, role: x.role, line: x.line, img: x.gender === 'Sister' ? THER[1].img : THER[0].img, fee: x.fee, gender: x.gender, chips: x.langs.slice(0, 2).concat('50-minute sessions') }));
+      const ph = g('shura.photos', {});
+      const all = THER.concat(extra).filter(x => !paused.includes(x.id)).map(x => ph[x.id] ? Object.assign({}, x, { img: ph[x.id] }) : x);
+      return all.length ? all : THER;
+    },
+    therapist: (id) => { const L = api.therapists; return L.find(x => x.id === id || x.name === id) || L[0]; },
+    user: () => { const u = g('shura.user', null); return u && u.signedIn !== false ? u : null; },
+    profile: () => g('shura.user', null),
+    saveUser: (u) => s('shura.user', u ? Object.assign({}, u, { signedIn: true }) : u),
+    signOut: () => { const u = g('shura.user', null); if (u) s('shura.user', Object.assign({}, u, { signedIn: false })); },
+    bookings: () => g('shura.bookings', []),
+    saveBookings: (b) => s('shura.bookings', b),
+    upcoming: () => g('shura.bookings', []).filter(b => b.status === 'booked' && new Date(b.start).getTime() > Date.now() - 50 * 60000).sort((a, b) => new Date(a.start) - new Date(b.start)),
+    // ---- Staff accounts (demo). Real site: Supabase Auth + TOTP; passwords never stored by Shura ----
+    STAFF: [
+      { email: 'asma@shura.health', name: 'Asma Fathima', role: 'super', title: 'CEO · Super admin', hash: '396c508f945b41f2db5dab63299eb3fe2365fc13ad1aebf0b34c28050079ad78' },
+      { email: 'owais@shura.health', name: 'Owais Ahmed', role: 'ops', title: 'Operations admin', hash: '396c508f945b41f2db5dab63299eb3fe2365fc13ad1aebf0b34c28050079ad78' },
+      { email: 'arshad@shura.health', name: 'Syed Arshad Aakhil', role: 'content', title: 'Content editor', hash: '396c508f945b41f2db5dab63299eb3fe2365fc13ad1aebf0b34c28050079ad78' },
+      { email: 'touseed@shura.health', name: 'Touseed Ahmed', role: 'security', title: 'Security', hash: '396c508f945b41f2db5dab63299eb3fe2365fc13ad1aebf0b34c28050079ad78' },
+      { email: 'touseef@shura.health', name: 'Touseef', role: 'therapist', title: 'Therapist', hash: '396c508f945b41f2db5dab63299eb3fe2365fc13ad1aebf0b34c28050079ad78' }
+    ],
+    PERMS: { super: ['onb', 'ther', 'book', 'pay', 'hub', 'data', 'log', 'settings'], ops: ['onb', 'ther', 'book', 'pay', 'data'], content: ['hub'], security: ['log'], therapist: ['portal'] },
+    staff: () => { const x = g('shura.staff', null); if (!x) return null; const n = Date.now(); if (n - x.last > 15 * 60000 || n - x.started > 8 * 3600000) { s('shura.staff', null); s('shura.staffExpired', true); return null; } return x; },
+    touchStaff: () => { const x = g('shura.staff', null); if (x) { x.last = Date.now(); s('shura.staff', x); } },
+    staffSignOut: () => { s('shura.staff', null); },
+    can: (perm) => { const x = api.staff(); return !!x && (api.PERMS[x.role] || []).includes(perm); },
+    photo: (id) => g('shura.photos', {})[id] || '',
+    readPhoto: (file, done) => {
+      if (!file) return done(null, 'No file chosen.');
+      if (!/^image\/(jpeg|png|webp)$/.test(file.type)) return done(null, 'Please choose a JPG, PNG or WebP photo.');
+      if (file.size > 10 * 1024 * 1024) return done(null, 'That photo is over 10 MB. Please choose a smaller one.');
+      const r = new FileReader();
+      r.onload = () => { const im = new Image(); im.onload = () => { const S2 = 480, c = document.createElement('canvas'); c.width = S2; c.height = S2; const k = Math.min(im.width, im.height); const sx = (im.width - k) / 2, sy = Math.max(0, (im.height - k) / 2 - (im.height - k) * 0.15); c.getContext('2d').drawImage(im, sx, sy, k, k, 0, 0, S2, S2); done(c.toDataURL('image/jpeg', 0.85), ''); }; im.onerror = () => done(null, 'That file could not be read as a photo.'); im.src = r.result; };
+      r.onerror = () => done(null, 'That file could not be read.'); r.readAsDataURL(file);
+    },
+    savePhoto: (id, url) => { const ph = g('shura.photos', {}); if (url) ph[id] = url; else delete ph[id]; s('shura.photos', ph); },
+    go: (href) => { try { window.location.href = href; } catch (e) {} }
+  };
+  return api;
+})();
+// sakina:end
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { step: 'pw', email: '', pw: '', code: '', err: '', busy: false, acct: null, t: Date.now(), out: 0 }; this._exp = SHURA.get('shura.staffExpired', false); if (this._exp) SHURA.set('shura.staffExpired', null); }
+  componentDidMount() { this._iv = setInterval(() => this.setState({ t: Date.now() }), 1000); }
+  componentWillUnmount() { clearInterval(this._iv); }
+  renderVals() {
+    const S = this.state, ST = SHURA;
+    const HOME = { super: 'admin.html', ops: 'admin.html', content: 'admin.html', security: 'admin.html', therapist: 'therapist-portal.html' };
+    const SEES = { super: 'Everything', ops: 'Onboarding, bookings, refunds', content: 'Hub content', security: 'Audit log', therapist: 'Therapist portal' };
+    const cur = ST.staff();
+    const val = (e) => (e && e.target ? e.target.value : '');
+    const em = S.email.trim().toLowerCase();
+    const lockKey = 'shura.lock.' + em;
+    const totp = (mail, t) => { const w = Math.floor(t / 30000); let h = 2166136261; const str = mail + ':' + w; for (let i = 0; i < str.length; i++) { h ^= str.charCodeAt(i); h = Math.imul(h, 16777619) >>> 0; } return String(h % 1000000).padStart(6, '0'); };
+    const sha = async (txt) => { const b = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(txt)); return Array.from(new Uint8Array(b)).map(x => x.toString(16).padStart(2, '0')).join(''); };
+    const fail = (msg) => { const L = ST.get(lockKey, { fails: 0, until: 0 }); L.fails += 1; if (L.fails >= 5) { L.until = Date.now() + 15 * 60000; L.fails = 0; } ST.set(lockKey, L); this.setState({ busy: false, err: L.until > Date.now() ? 'Too many attempts. Sign-in is paused for 15 minutes.' : msg }); };
+    const signIn = async () => {
+      if (!em || !S.pw) return this.setState({ err: 'Please enter your work email and password.' });
+      const L = ST.get(lockKey, { fails: 0, until: 0 });
+      if (L.until > Date.now()) return this.setState({ err: 'Too many attempts. Try again in ' + Math.ceil((L.until - Date.now()) / 60000) + ' minutes.' });
+      this.setState({ busy: true, err: '' });
+      let h = ''; try { h = await sha(S.pw); } catch (e) { return this.setState({ busy: false, err: 'This browser can’t sign in securely. Please use an up-to-date browser over https.' }); }
+      const a = ST.STAFF.find(x => x.email === em && x.hash === h);
+      if (!a) return fail('Email or password is incorrect.');
+      this.setState({ busy: false, step: 'code', acct: a.email, pw: '', code: '', err: '' });
+    };
+    const verify = () => {
+      const a = ST.STAFF.find(x => x.email === S.acct); if (!a) return this.setState({ step: 'pw' });
+      const ok = [Date.now(), Date.now() - 30000].some(t => totp(a.email, t) === S.code.trim());
+      if (!ok) return fail('That code didn’t match. Check your authenticator app and try again.');
+      ST.set(lockKey, null);
+      ST.set('shura.staff', { email: a.email, name: a.name, role: a.role, title: a.title, started: Date.now(), last: Date.now() });
+      const audit = ST.get('shura.admin.audit', null) || []; audit.unshift({ when: new Date().toISOString(), who: a.name, a: 'Signed in with password and 2-step code', ref: '' }); ST.set('shura.admin.audit', audit.slice(0, 300));
+      ST.go(HOME[a.role]);
+    };
+    const secs = 30 - Math.floor((S.t % 30000) / 1000);
+    return {
+      expired: !!this._exp && !cur, already: !!cur, whoName: cur ? cur.name : '', whoTitle: cur ? cur.title : '', homeHref: cur ? HOME[cur.role] : 'index.html',
+      signOut: () => { ST.staffSignOut(); this.setState({ out: S.out + 1 }); },
+      isPw: !cur && S.step === 'pw', isCode: !cur && S.step === 'code',
+      email: S.email, pw: S.pw, code: S.code, err: S.err, busy: S.busy,
+      setEmail: (e) => this.setState({ email: val(e), err: '' }), setPw: (e) => this.setState({ pw: val(e), err: '' }), setCode: (e) => this.setState({ code: val(e).replace(/\D/g, '').slice(0, 6), err: '' }),
+      pwKey: (e) => { if (e && e.key === 'Enter') { e.preventDefault(); signIn(); } }, codeKey: (e) => { if (e && e.key === 'Enter') { e.preventDefault(); verify(); } },
+      signIn, verify, back: () => this.setState({ step: 'pw', code: '', err: '' }),
+      demoCode: S.acct ? totp(S.acct, S.t) : '------', secs,
+      demo: ST.STAFF.map(a => ({ name: a.name, title: a.title, sees: SEES[a.role], use: () => this.setState({ email: a.email, pw: 'ShuraDemo#2026', err: '' }) }))
+    };
+  }
+}
+</script>
+</body>
+</html>

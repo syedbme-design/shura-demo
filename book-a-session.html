@@ -2,9 +2,16 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-eval'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self'; connect-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Shura — Book a session</title>
-<meta name="description" content="Shura: faith-centred online therapy with qualified Muslim therapists. Design demo with sample content.">
+<meta name="description" content="Book a session with your Shura therapist in your local time zone.">
+<meta property="og:title" content="Shura — Book a session">
+<meta property="og:description" content="Book a session with your Shura therapist in your local time zone.">
+<meta property="og:image" content="assets/img/video-cover.jpg">
+<meta name="theme-color" content="#1E2522">
+<link rel="icon" href="assets/img/icon.png">
 <meta name="robots" content="noindex">
 <link rel="icon" href="assets/img/icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -16,7 +23,7 @@ button{font:inherit;cursor:pointer}
 button:disabled{cursor:not-allowed}
 .ar{font-family:"Amiri Quran",serif;direction:rtl}
 </style>
-<style>.demo-bar{position:sticky;top:0;z-index:50;background:#1E2522;color:#F3EEE4;font:500 13px/1.4 Inter,system-ui,sans-serif;text-align:center;padding:7px 12px}</style>
+<style>:focus-visible{outline:3px solid #C98B2F!important;outline-offset:2px}.demo-bar{position:sticky;top:0;z-index:50;background:#1E2522;color:#F3EEE4;font:500 13px/1.4 Inter,system-ui,sans-serif;text-align:center;padding:7px 12px}</style>
 <script src="assets/dc-lite.js" defer></script>
 </head>
 <body>
@@ -186,6 +193,19 @@ const SHURA = (() => {
     bookings: () => g('shura.bookings', []),
     saveBookings: (b) => s('shura.bookings', b),
     upcoming: () => g('shura.bookings', []).filter(b => b.status === 'booked' && new Date(b.start).getTime() > Date.now() - 50 * 60000).sort((a, b) => new Date(a.start) - new Date(b.start)),
+    // ---- Staff accounts (demo). Real site: Supabase Auth + TOTP; passwords never stored by Shura ----
+    STAFF: [
+      { email: 'asma@shura.health', name: 'Asma Fathima', role: 'super', title: 'CEO · Super admin', hash: '396c508f945b41f2db5dab63299eb3fe2365fc13ad1aebf0b34c28050079ad78' },
+      { email: 'owais@shura.health', name: 'Owais Ahmed', role: 'ops', title: 'Operations admin', hash: '396c508f945b41f2db5dab63299eb3fe2365fc13ad1aebf0b34c28050079ad78' },
+      { email: 'arshad@shura.health', name: 'Syed Arshad Aakhil', role: 'content', title: 'Content editor', hash: '396c508f945b41f2db5dab63299eb3fe2365fc13ad1aebf0b34c28050079ad78' },
+      { email: 'touseed@shura.health', name: 'Touseed Ahmed', role: 'security', title: 'Security', hash: '396c508f945b41f2db5dab63299eb3fe2365fc13ad1aebf0b34c28050079ad78' },
+      { email: 'touseef@shura.health', name: 'Touseef', role: 'therapist', title: 'Therapist', hash: '396c508f945b41f2db5dab63299eb3fe2365fc13ad1aebf0b34c28050079ad78' }
+    ],
+    PERMS: { super: ['onb', 'ther', 'book', 'pay', 'hub', 'data', 'log', 'settings'], ops: ['onb', 'ther', 'book', 'pay', 'data'], content: ['hub'], security: ['log'], therapist: ['portal'] },
+    staff: () => { const x = g('shura.staff', null); if (!x) return null; const n = Date.now(); if (n - x.last > 15 * 60000 || n - x.started > 8 * 3600000) { s('shura.staff', null); s('shura.staffExpired', true); return null; } return x; },
+    touchStaff: () => { const x = g('shura.staff', null); if (x) { x.last = Date.now(); s('shura.staff', x); } },
+    staffSignOut: () => { s('shura.staff', null); },
+    can: (perm) => { const x = api.staff(); return !!x && (api.PERMS[x.role] || []).includes(perm); },
     photo: (id) => g('shura.photos', {})[id] || '',
     readPhoto: (file, done) => {
       if (!file) return done(null, 'No file chosen.');
@@ -372,7 +392,7 @@ class Component extends DCLogic {
     const TIMES = ['10:00', '11:00', '14:00', '15:00', '16:00', '19:00', '20:00'];
     const startOf = (dayI, t) => { const d = dayAt(dayI); const [h, m] = t.split(':').map(Number); d.setHours(h, m, 0, 0); return d; };
     const taken = (dayI, t) => { const st = startOf(dayI, t).getTime(); if ((dayI + TIMES.indexOf(t) + (th.id === 'sister' ? 1 : 0)) % 5 === 3) return 'Taken'; if (all.some(b => b.status === 'booked' && b.tid === th.id && new Date(b.start).getTime() === st)) return 'Yours'; return ''; };
-    const slots = TIMES.map(t => { const why = taken(S.day, t); const off = !!why; const on = S.slot === t; return { t: startOf(S.day, t).toLocaleTimeString(loc, { hour: '2-digit', minute: '2-digit' }), off, on: on ? 'true' : 'false', note: why || (on ? 'Selected' : 'Available'), noteInk: off ? '#9A7134' : '#5F6662', bg: on ? '#1E2522' : off ? '#F4EFE8' : '#FFFFFF', ink: on ? '#FFFFFF' : off ? '#9AA09C' : '#1F2522', border: on ? '#1E2522' : off ? '#E7E0D4' : '#D3C9B8', pick: () => this.setState({ slot: t }) }; });
+    const slots = TIMES.map(t => { const why = taken(S.day, t); const off = !!why; const on = S.slot === t; return { t: startOf(S.day, t).toLocaleTimeString(loc, { hour: '2-digit', minute: '2-digit' }), off, on: on ? 'true' : 'false', note: why || (on ? 'Selected' : 'Available'), noteInk: off ? '#7A5520' : '#5F6662', bg: on ? '#1E2522' : off ? '#F4EFE8' : '#FFFFFF', ink: on ? '#FFFFFF' : off ? '#5F6662' : '#1F2522', border: on ? '#1E2522' : off ? '#E7E0D4' : '#D3C9B8', pick: () => this.setState({ slot: t }) }; });
     const startD = S.slot ? startOf(S.day, S.slot) : null;
     const whenOf = (d) => d.toLocaleDateString(loc, { weekday: 'short', day: 'numeric', month: 'short' }) + ', ' + d.toLocaleTimeString(loc, { hour: '2-digit', minute: '2-digit' });
     const lastB = S.last ? all.find(b => b.id === S.last) : null;

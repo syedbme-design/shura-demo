@@ -2,9 +2,16 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-eval'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self'; connect-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Shura — Admin · Therapist onboarding</title>
-<meta name="description" content="Shura: faith-centred online therapy with qualified Muslim therapists. Design demo with sample content.">
+<meta name="description" content="Shura admin console.">
+<meta property="og:title" content="Shura — Admin · Therapist onboarding">
+<meta property="og:description" content="Shura admin console.">
+<meta property="og:image" content="assets/img/video-cover.jpg">
+<meta name="theme-color" content="#1E2522">
+<link rel="icon" href="assets/img/icon.png">
 <meta name="robots" content="noindex">
 <link rel="icon" href="assets/img/icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -15,7 +22,7 @@ a{color:inherit;text-decoration:none}
 button{font:inherit;cursor:pointer}
 button:disabled{cursor:not-allowed;opacity:.45}
 </style>
-<style>.demo-bar{position:sticky;top:0;z-index:50;background:#1E2522;color:#F3EEE4;font:500 13px/1.4 Inter,system-ui,sans-serif;text-align:center;padding:7px 12px}</style>
+<style>:focus-visible{outline:3px solid #C98B2F!important;outline-offset:2px}.demo-bar{position:sticky;top:0;z-index:50;background:#1E2522;color:#F3EEE4;font:500 13px/1.4 Inter,system-ui,sans-serif;text-align:center;padding:7px 12px}</style>
 <script src="assets/dc-lite.js" defer></script>
 </head>
 <body>
@@ -23,6 +30,17 @@ button:disabled{cursor:not-allowed;opacity:.45}
 <div id="dc-root"></div>
 <template id="dc">
 
+<sc-if value="{{locked}}" hint-placeholder-val="{{ false }}">
+<div style="min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 40px 20px; background: #1E2522; font-family: Inter, system-ui, sans-serif">
+  <section role="alert" style="width: 440px; max-width: 100%; padding: 30px; border-radius: 24px; background: #F4EFE8; color: #1F2522; display: flex; flex-direction: column; gap: 14px">
+    <span style="font-size: 13px; font-weight: 700; letter-spacing: .5px; text-transform: uppercase; color: #9A7134">Staff only</span>
+    <h1 style="margin: 0; font-family: Lora, serif; font-size: 28px">{{lockTitle}}</h1>
+    <p style="margin: 0; font-size: 15px; line-height: 1.6; color: #3E4642">{{lockText}}</p>
+    <div style="display: flex; gap: 10px; flex-wrap: wrap"><a href="{{lockHref}}" style="padding: 13px 20px; border-radius: 14px; background: #1E2522; color: #FFFFFF; font-size: 15px; font-weight: 600; text-decoration: none">{{lockCta}}</a><a href="index.html" style="padding: 13px 20px; border-radius: 14px; border: 1px solid #D3C9B8; color: #1F2522; font-size: 15px; font-weight: 600; text-decoration: none">Shura website</a></div>
+  </section>
+</div>
+</sc-if>
+<sc-if value="{{unlocked}}" hint-placeholder-val="{{ true }}">
 <div style="min-height: 100vh; display: flex; flex-direction: column; background: #F4EFE8">
 <div style="flex: 1 0 auto; background: #F4EFE8; color: #1F2522; font-family: Inter, system-ui, sans-serif; display: flex; flex-wrap: wrap">
 
@@ -35,11 +53,12 @@ button:disabled{cursor:not-allowed;opacity:.45}
       <sc-for list="{{nav}}" as="n" hint-placeholder-count="8">
         <button type="button" onClick="{{n.go}}" aria-current="{{n.cur}}" style="text-align: left; cursor: pointer; border: 0; font: inherit; padding: 10px 12px; border-radius: 12px; display: flex; justify-content: space-between; background: {{n.bg}}; color: {{n.ink}}">{{n.t}}<span style="font-size: 12px; opacity: .85">{{n.badge}}</span></button>
       </sc-for>
-      <a href="admin-team.html" style="padding: 10px 12px; border-radius: 12px; color: #E9E2D6">Settings &amp; team →</a>
+      <sc-if value="{{canSettings}}" hint-placeholder-val="{{ true }}"><a href="admin-team.html" style="padding: 10px 12px; border-radius: 12px; color: #E9E2D6">Settings &amp; team →</a></sc-if>
     </nav>
-    <div style="display: flex; flex-direction: column; gap: 8px">
-      <span style="font-size: 12px; font-weight: 600; letter-spacing: .5px; text-transform: uppercase; color: #9FA79F">Acting as</span>
-      <sc-for list="{{admins}}" as="a" hint-placeholder-count="2"><button type="button" onClick="{{a.pick}}" aria-pressed="{{a.on}}" style="text-align: left; cursor: pointer; padding: 9px 12px; border-radius: 12px; border: 1px solid {{a.ring}}; background: {{a.bg}}; color: #E9E2D6; font: inherit; font-size: 13px"><strong>{{a.n}}</strong><br><span style="opacity: .75">{{a.r}}</span></button></sc-for>
+    <div style="display: flex; flex-direction: column; gap: 8px; padding: 12px; border-radius: 14px; border: 1px solid rgba(255,255,255,.12)">
+      <span style="font-size: 12px; font-weight: 600; letter-spacing: .5px; text-transform: uppercase; color: #9FA79F">Signed in as</span>
+      <span style="font-size: 14px"><strong>{{staffName}}</strong><br><span style="opacity: .75; font-size: 13px">{{staffTitle}}</span></span>
+      <button type="button" onClick="{{staffOut}}" style="align-self: flex-start; cursor: pointer; padding: 7px 12px; border-radius: 999px; border: 1px solid rgba(255,255,255,.25); background: transparent; color: #E9E2D6; font-size: 12px; font-weight: 600">Sign out</button>
     </div>
     <div style="margin-top: auto; padding: 14px; border-radius: 14px; background: rgba(255,255,255,.06); font-size: 12px; line-height: 1.55; color: #C9C2B5">
       <strong style="color: #EDB766">Hidden admin area</strong><br>Not linked from the site, blocked from search engines, and allowed only for admin accounts with two-step sign-in.
@@ -104,7 +123,7 @@ button:disabled{cursor:not-allowed;opacity:.45}
           <sc-for list="{{sel.docs}}" as="d" hint-placeholder-count="4">
             <div style="padding: 11px 14px; border-radius: 12px; background: #FAF7F2; display: flex; flex-wrap: wrap; gap: 8px; justify-content: space-between; align-items: center; font-size: 14px">
               <span>{{d.t}}</span>
-              <span style="display: flex; gap: 10px; align-items: center"><span style="padding: 3px 9px; border-radius: 999px; font-size: 12px; font-weight: 600; background: {{d.bg}}">{{d.s}}</span><button type="button" onClick="{{d.view}}" style="cursor: pointer; border: 0; background: transparent; padding: 0; font-size: 13px; font-weight: 600; color: #2F5D50">{{d.link}}</button></span>
+              <span style="display: flex; gap: 10px; align-items: center"><span style="padding: 3px 9px; border-radius: 999px; font-size: 12px; font-weight: 600; background: {{d.bg}}">{{d.s}}</span><button type="button" onClick="{{d.view}}" style="cursor: pointer; border: 0; background: transparent; padding: 8px 4px; min-height: 32px; font-size: 13px; font-weight: 600; color: #2F5D50">{{d.link}}</button></span>
             </div>
           </sc-for>
           <span style="font-size: 12px; color: #5F6662">Files open through short-lived links with a watermark of your name. Identity numbers are never stored: only the result of the identity check is kept.</span>
@@ -259,6 +278,7 @@ button:disabled{cursor:not-allowed;opacity:.45}
   </div>
 </footer>
 </div>
+</sc-if>
 </template>
 <script type="text/plain" id="dc-logic">
 // sakina:start
@@ -287,6 +307,19 @@ const SHURA = (() => {
     bookings: () => g('shura.bookings', []),
     saveBookings: (b) => s('shura.bookings', b),
     upcoming: () => g('shura.bookings', []).filter(b => b.status === 'booked' && new Date(b.start).getTime() > Date.now() - 50 * 60000).sort((a, b) => new Date(a.start) - new Date(b.start)),
+    // ---- Staff accounts (demo). Real site: Supabase Auth + TOTP; passwords never stored by Shura ----
+    STAFF: [
+      { email: 'asma@shura.health', name: 'Asma Fathima', role: 'super', title: 'CEO · Super admin', hash: '396c508f945b41f2db5dab63299eb3fe2365fc13ad1aebf0b34c28050079ad78' },
+      { email: 'owais@shura.health', name: 'Owais Ahmed', role: 'ops', title: 'Operations admin', hash: '396c508f945b41f2db5dab63299eb3fe2365fc13ad1aebf0b34c28050079ad78' },
+      { email: 'arshad@shura.health', name: 'Syed Arshad Aakhil', role: 'content', title: 'Content editor', hash: '396c508f945b41f2db5dab63299eb3fe2365fc13ad1aebf0b34c28050079ad78' },
+      { email: 'touseed@shura.health', name: 'Touseed Ahmed', role: 'security', title: 'Security', hash: '396c508f945b41f2db5dab63299eb3fe2365fc13ad1aebf0b34c28050079ad78' },
+      { email: 'touseef@shura.health', name: 'Touseef', role: 'therapist', title: 'Therapist', hash: '396c508f945b41f2db5dab63299eb3fe2365fc13ad1aebf0b34c28050079ad78' }
+    ],
+    PERMS: { super: ['onb', 'ther', 'book', 'pay', 'hub', 'data', 'log', 'settings'], ops: ['onb', 'ther', 'book', 'pay', 'data'], content: ['hub'], security: ['log'], therapist: ['portal'] },
+    staff: () => { const x = g('shura.staff', null); if (!x) return null; const n = Date.now(); if (n - x.last > 15 * 60000 || n - x.started > 8 * 3600000) { s('shura.staff', null); s('shura.staffExpired', true); return null; } return x; },
+    touchStaff: () => { const x = g('shura.staff', null); if (x) { x.last = Date.now(); s('shura.staff', x); } },
+    staffSignOut: () => { s('shura.staff', null); },
+    can: (perm) => { const x = api.staff(); return !!x && (api.PERMS[x.role] || []).includes(perm); },
     photo: (id) => g('shura.photos', {})[id] || '',
     readPhoto: (file, done) => {
       if (!file) return done(null, 'No file chosen.');
@@ -303,16 +336,31 @@ const SHURA = (() => {
 })();
 // sakina:end
 class Component extends DCLogic {
+  componentDidMount() { this._iv = setInterval(() => this.setState({ tick: (this.state.tick || 0) + 1 }), 30000); }
+  componentWillUnmount() { clearInterval(this._iv); }
   constructor(p) { super(p); this.state = { sec: 'onb', sel: null, note: '', flash: '', flashBad: false, inviteOpen: false, invName: '', invEmail: '', invG: 'Sister', invErr: '', docLink: '', bookTab: 'all', hubTitle: '', hubType: 'Article', tick: 0 }; }
   renderVals() {
     const S = this.state, ST = SHURA;
+
+    // ---- staff access guard ----
+    const STAFF = SHURA.staff();
+    const NEED = ['onb', 'ther', 'book', 'pay', 'hub', 'data', 'log'];
+    const okRole = !!STAFF && NEED.some(p => (SHURA.PERMS[STAFF.role] || []).includes(p));
+    if (okRole) SHURA.touchStaff();
+    const HOMEOF = { super: 'admin.html', ops: 'admin.html', content: 'admin.html', security: 'admin.html', therapist: 'therapist-portal.html' };
+    const guard = { locked: !okRole, unlocked: okRole,
+      lockTitle: !STAFF ? 'Please sign in' : 'This area isn’t part of your role',
+      lockText: !STAFF ? 'This page is only for Shura staff. Sign in with your work account and 2-step code. Sessions end after 15 minutes without activity.' : 'You’re signed in as ' + STAFF.name + ' (' + STAFF.title + '). Ask the super admin if you need access.',
+      lockHref: !STAFF ? 'staff-sign-in.html' : HOMEOF[STAFF.role], lockCta: !STAFF ? 'Go to staff sign-in' : 'Go to my area',
+      staffName: STAFF ? STAFF.name : '', staffTitle: STAFF ? STAFF.title : '', staffOut: () => { SHURA.staffSignOut(); SHURA.go('staff-sign-in.html'); } };
     const PH = ST.get('shura.photos', {});
     const PLACE = { Brother: 'assets/img/therapist-brother.webp', Sister: 'assets/img/therapist-sister.webp' };
     const photoUI = (id, name, gender) => ({ img: PH[id] || PLACE[gender] || PLACE.Sister, alt: PH[id] ? 'Photo of ' + name : 'Placeholder portrait', hasPhoto: !!PH[id], upLabel: PH[id] ? 'Replace photo' : 'Upload photo',
       upload: (e) => { const f = e && e.target && e.target.files && e.target.files[0]; ST.readPhoto(f, (url, err) => { if (!url) return this.setState({ flash: err, flashBad: true }); try { ST.savePhoto(id, url); } catch (x) { return this.setState({ flash: 'The photo could not be saved on this device. Try a smaller one.', flashBad: true }); } this.logPhoto && this.logPhoto('Uploaded a photo for ' + name); this.setState({ tick: this.state.tick + 1, flash: 'Photo saved for ' + name + '.', flashBad: false }); }); try { e.target.value = ''; } catch (x) {} },
       removePhoto: () => { ST.savePhoto(id, null); this.logPhoto && this.logPhoto('Removed the photo for ' + name); this.setState({ tick: this.state.tick + 1, flash: 'Photo removed for ' + name + '.', flashBad: false }); } });
     const ADM = [{ n: 'Asma Fathima', r: 'CEO · Super admin' }, { n: 'Owais Ahmed', r: 'Operations admin' }];
-    const me = ST.get('shura.admin.me', ADM[0].n);
+    const me = STAFF ? STAFF.name : '';
+    const MYP = STAFF ? (ST.PERMS[STAFF.role] || []) : [];
     const now = new Date();
     const fmt = (d) => { try { return new Date(d).toLocaleString(undefined, { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }); } catch (e) { return String(d); } };
     const SEED = [
@@ -390,7 +438,7 @@ class Component extends DCLogic {
     const requestChanges = () => { if (!A || !needNote('changes needed')) return; A.flag = 'Changes requested'; log('Requested changes from ' + A.id + ' — ' + S.note.trim(), A.id); commit('Change request sent to ' + A.name + ' (demo: no email sent).'); };
     const decline = () => { if (!A || !needNote('reason')) return; A.stage = 'Declined'; A.flag = ''; log('Declined ' + A.id + ' — ' + S.note.trim(), A.id); commit(A.name + ' was declined. The reason is saved in the audit log.'); this.setState({ sel: null }); };
     const selLog = A ? audit.filter(l => l.ref === A.id).slice(0, 6).map(l => ({ a: l.a, w: l.who + ' · ' + fmt(l.when) })) : [];
-    const esc = (v) => '"' + String(v).replace(/"/g, '""') + '"';
+    const esc = (v) => { let x = String(v); if (/^[=+\-@\t\r]/.test(x)) x = "'" + x; return '"' + x.replace(/"/g, '""') + '"'; };
     const csv = 'data:text/csv;charset=utf-8,' + encodeURIComponent(['ID,Name,Stage,Type,Applied,Gender,Languages,Fee,Checks done,Approvals'].concat(apps.map(a => [a.id, a.name, a.stage, a.type, a.applied, a.gender, a.langs, a.fee, CHECKS.filter(c => (a.done || {})[c[0]]).length + '/8', (a.approvals || []).join('; ')].map(esc).join(','))).join('\n'));
     // therapists
     const paused = ST.get('shura.paused', []);
@@ -446,13 +494,15 @@ class Component extends DCLogic {
     const openB = allB.filter(isUp).length, pendR = refunds.filter(r => r.pending).length, openD = dataReqs.filter(d => d.open).length, drafts = hubAll.filter(h => h.status !== 'Published').length;
     const SECS = [['onb', 'Onboarding', String(active.filter(a => a.stage !== 'Live').length)], ['ther', 'Therapists', String(ther.length)], ['book', 'Bookings', openB ? String(openB) : ''], ['pay', 'Payments & refunds', pendR ? String(pendR) : ''], ['hub', 'Hub content', drafts ? String(drafts) : ''], ['data', 'Data requests', openD ? String(openD) : ''], ['log', 'Audit log', '']];
     const TITLES = { onb: ['Therapist onboarding', 'Review applications, verify credentials and publish profiles. Every action is recorded in the audit log.'], ther: ['Therapists', 'Live profiles on the site. Pause a profile to hide it from new bookings.'], book: ['Bookings', 'Every session booked on Shura. Admins see who and when, never what is said.'], pay: ['Payments & refunds', 'Money in, refunds out, and the split with therapists set in Settings.'], hub: ['Hub content', 'Draft, check and publish articles, podcasts and verses.'], data: ['Data requests', 'Requests to see, correct or delete personal data.'], log: ['Audit log', 'Who did what, and when.'] };
-    const nav = SECS.map(([k, t, badge]) => { const on = S.sec === k; return { t, badge, cur: on ? 'page' : 'false', bg: on ? 'rgba(237,183,102,.16)' : 'transparent', ink: on ? '#EDB766' : '#E9E2D6', go: () => this.setState({ sec: k, flash: '' }) }; });
+    const SECS2 = SECS.filter(([k]) => MYP.includes(k));
+    const SEC = MYP.includes(S.sec) ? S.sec : (SECS2[0] || ['onb'])[0];
+    const nav = SECS2.map(([k, t, badge]) => { const on = SEC === k; return { t, badge, cur: on ? 'page' : 'false', bg: on ? 'rgba(237,183,102,.16)' : 'transparent', ink: on ? '#EDB766' : '#E9E2D6', go: () => this.setState({ sec: k, flash: '' }) }; });
     const admins = ADM.map(a => { const on = a.n === me; return { n: a.n, r: a.r, on: on ? 'true' : 'false', bg: on ? 'rgba(237,183,102,.16)' : 'transparent', ring: on ? '#EDB766' : 'rgba(255,255,255,.15)', pick: () => { save('shura.admin.me', a.n); log('Switched acting admin to ' + a.n); this.setState({ tick: S.tick + 1, flash: 'Now acting as ' + a.n + '.', flashBad: false }); } }; });
-    const is = {}; SECS.forEach(([k]) => { is[k] = S.sec === k; });
+    const is = {}; SECS.forEach(([k]) => { is[k] = SEC === k; });
     const val = (e) => (e && e.target ? e.target.value : '');
     const invGender = ['Sister', 'Brother'].map(t => { const on = S.invG === t; return { t, on: on ? 'true' : 'false', bg: on ? '#1E2522' : '#FFFFFF', ink: on ? '#FFFFFF' : '#1F2522', ring: on ? '#1E2522' : '#D3C9B8', pick: () => this.setState({ invG: t }) }; });
     return {
-      is, nav, admins, me, title: TITLES[S.sec][0], sub: TITLES[S.sec][1], flash: S.flash, flashBg: S.flashBad ? '#F7DECF' : '#DCE8DF',
+      ...guard, canSettings: MYP.includes('settings'), is, nav, admins, me, title: TITLES[SEC][0], sub: TITLES[SEC][1], flash: S.flash, flashBg: S.flashBad ? '#F7DECF' : '#DCE8DF',
       stages, sel, selLog, cantApprove, approveOpacity: cantApprove ? .45 : 1, approveLabel, approveHint, approve, requestChanges, decline,
       note: S.note, setNote: (e) => this.setState({ note: val(e) }),
       hasDeclined: declined.length > 0, declinedList: declined.map(a => a.name + ' (' + a.id + ')').join(', '),

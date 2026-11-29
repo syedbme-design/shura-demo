@@ -2,9 +2,16 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-eval'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self'; connect-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Shura — Admin · Team & settings</title>
-<meta name="description" content="Shura: faith-centred online therapy with qualified Muslim therapists. Design demo with sample content.">
+<meta name="description" content="Shura admin settings.">
+<meta property="og:title" content="Shura — Admin · Team & settings">
+<meta property="og:description" content="Shura admin settings.">
+<meta property="og:image" content="assets/img/video-cover.jpg">
+<meta name="theme-color" content="#1E2522">
+<link rel="icon" href="assets/img/icon.png">
 <meta name="robots" content="noindex">
 <link rel="icon" href="assets/img/icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -14,7 +21,7 @@ body{margin:0}
 button{font:inherit;cursor:pointer}
 input{font:inherit}
 </style>
-<style>.demo-bar{position:sticky;top:0;z-index:50;background:#1E2522;color:#F3EEE4;font:500 13px/1.4 Inter,system-ui,sans-serif;text-align:center;padding:7px 12px}</style>
+<style>:focus-visible{outline:3px solid #C98B2F!important;outline-offset:2px}.demo-bar{position:sticky;top:0;z-index:50;background:#1E2522;color:#F3EEE4;font:500 13px/1.4 Inter,system-ui,sans-serif;text-align:center;padding:7px 12px}</style>
 <script src="assets/dc-lite.js" defer></script>
 </head>
 <body>
@@ -22,12 +29,23 @@ input{font:inherit}
 <div id="dc-root"></div>
 <template id="dc">
 
+<sc-if value="{{locked}}" hint-placeholder-val="{{ false }}">
+<div style="min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 40px 20px; background: #1E2522; font-family: Inter, system-ui, sans-serif">
+  <section role="alert" style="width: 440px; max-width: 100%; padding: 30px; border-radius: 24px; background: #F4EFE8; color: #1F2522; display: flex; flex-direction: column; gap: 14px">
+    <span style="font-size: 13px; font-weight: 700; letter-spacing: .5px; text-transform: uppercase; color: #9A7134">Staff only</span>
+    <h1 style="margin: 0; font-family: Lora, serif; font-size: 28px">{{lockTitle}}</h1>
+    <p style="margin: 0; font-size: 15px; line-height: 1.6; color: #3E4642">{{lockText}}</p>
+    <div style="display: flex; gap: 10px; flex-wrap: wrap"><a href="{{lockHref}}" style="padding: 13px 20px; border-radius: 14px; background: #1E2522; color: #FFFFFF; font-size: 15px; font-weight: 600; text-decoration: none">{{lockCta}}</a><a href="index.html" style="padding: 13px 20px; border-radius: 14px; border: 1px solid #D3C9B8; color: #1F2522; font-size: 15px; font-weight: 600; text-decoration: none">Shura website</a></div>
+  </section>
+</div>
+</sc-if>
+<sc-if value="{{unlocked}}" hint-placeholder-val="{{ true }}">
 <div style="min-height: 100vh; display: flex; flex-direction: column; background: #F4EFE8">
 <div style="flex: 1 0 auto; background: #F4EFE8; color: #1F2522; font-family: Inter, system-ui, sans-serif; padding: 28px 32px 48px; box-sizing: border-box">
   <div style="max-width: 1240px; margin: 0 auto; display: flex; flex-direction: column; gap: 20px">
     <div style="display: flex; flex-wrap: wrap; gap: 12px; justify-content: space-between; align-items: center">
       <span style="display: flex; align-items: center; gap: 10px"><span style="display: inline-flex; flex-direction: column; align-items: center; gap: 2px"><img src="assets/img/logo-mark.png" alt="Shura" width="52" height="35" style="display: block; width: 52px; height: 35px"><span aria-hidden="true" style="font-family: Lora, serif; font-size: 11px; font-weight: 600; letter-spacing: 4px; padding-left: 4px; color: #1F2522">SHURA</span></span><h1 style="margin: 0; font-family: Lora, serif; font-size: 30px; font-weight: 600">Team, roles and settings</h1></span>
-      <span style="display: flex; gap: 10px; align-items: center; flex-wrap: wrap"><a href="admin.html" style="padding: 9px 14px; border-radius: 999px; border: 1px solid #D3C9B8; color: #1F2522; font-size: 13px; font-weight: 600; text-decoration: none">← Back to admin console</a><span style="padding: 7px 12px; border-radius: 999px; background: #DCE8DF; color: #2F5D50; font-size: 12px; font-weight: 600">Acting as {{me}}</span></span>
+      <span style="display: flex; gap: 10px; align-items: center; flex-wrap: wrap"><a href="admin.html" style="padding: 9px 14px; border-radius: 999px; border: 1px solid #D3C9B8; color: #1F2522; font-size: 13px; font-weight: 600; text-decoration: none">← Back to admin console</a><span style="padding: 7px 12px; border-radius: 999px; background: #DCE8DF; color: #2F5D50; font-size: 12px; font-weight: 600">Signed in as {{me}}</span><button type="button" onClick="{{staffOut}}" style="cursor: pointer; padding: 8px 14px; border-radius: 999px; border: 1px solid #D3C9B8; background: #FFFFFF; font-size: 13px; font-weight: 600">Sign out</button></span>
     </div>
 
     <sc-if value="{{flash}}" hint-placeholder-val="{{ false }}"><div role="status" style="padding: 12px 16px; border-radius: 14px; background: {{flashBg}}; font-size: 14px; font-weight: 500">{{flash}}</div></sc-if>
@@ -40,7 +58,7 @@ input{font:inherit}
           <span role="cell"><span style="display: inline-block; padding: 4px 10px; border-radius: 999px; background: {{m.bg}}; font-size: 12px; font-weight: 700">{{m.r}}</span></span>
           <span role="cell" style="line-height: 1.5">{{m.can}}</span>
           <span role="cell" style="line-height: 1.5; color: #9B3B2A">{{m.cannot}}</span>
-          <span role="cell" style="color: {{m.twoInk}}; font-weight: 600">{{m.two}}<sc-if value="{{m.removable}}" hint-placeholder-val="{{ false }}"><button type="button" onClick="{{m.remove}}" style="cursor: pointer; display: block; margin-top: 6px; padding: 0; border: 0; background: transparent; color: #9B3B2A; font-size: 12px; font-weight: 600">Remove</button></sc-if></span>
+          <span role="cell" style="color: {{m.twoInk}}; font-weight: 600">{{m.two}}<sc-if value="{{m.removable}}" hint-placeholder-val="{{ false }}"><button type="button" onClick="{{m.remove}}" style="cursor: pointer; display: block; margin-top: 4px; padding: 8px 6px; min-height: 32px; border: 0; background: transparent; color: #9B3B2A; font-size: 12px; font-weight: 600">Remove</button></sc-if></span>
         </div></sc-for>
       </div></div>
       <sc-if value="{{inviteOpen}}" hint-placeholder-val="{{ false }}">
@@ -94,6 +112,7 @@ input{font:inherit}
   </div>
 </footer>
 </div>
+</sc-if>
 </template>
 <script type="text/plain" id="dc-logic">
 // sakina:start
@@ -122,6 +141,19 @@ const SHURA = (() => {
     bookings: () => g('shura.bookings', []),
     saveBookings: (b) => s('shura.bookings', b),
     upcoming: () => g('shura.bookings', []).filter(b => b.status === 'booked' && new Date(b.start).getTime() > Date.now() - 50 * 60000).sort((a, b) => new Date(a.start) - new Date(b.start)),
+    // ---- Staff accounts (demo). Real site: Supabase Auth + TOTP; passwords never stored by Shura ----
+    STAFF: [
+      { email: 'asma@shura.health', name: 'Asma Fathima', role: 'super', title: 'CEO · Super admin', hash: '396c508f945b41f2db5dab63299eb3fe2365fc13ad1aebf0b34c28050079ad78' },
+      { email: 'owais@shura.health', name: 'Owais Ahmed', role: 'ops', title: 'Operations admin', hash: '396c508f945b41f2db5dab63299eb3fe2365fc13ad1aebf0b34c28050079ad78' },
+      { email: 'arshad@shura.health', name: 'Syed Arshad Aakhil', role: 'content', title: 'Content editor', hash: '396c508f945b41f2db5dab63299eb3fe2365fc13ad1aebf0b34c28050079ad78' },
+      { email: 'touseed@shura.health', name: 'Touseed Ahmed', role: 'security', title: 'Security', hash: '396c508f945b41f2db5dab63299eb3fe2365fc13ad1aebf0b34c28050079ad78' },
+      { email: 'touseef@shura.health', name: 'Touseef', role: 'therapist', title: 'Therapist', hash: '396c508f945b41f2db5dab63299eb3fe2365fc13ad1aebf0b34c28050079ad78' }
+    ],
+    PERMS: { super: ['onb', 'ther', 'book', 'pay', 'hub', 'data', 'log', 'settings'], ops: ['onb', 'ther', 'book', 'pay', 'data'], content: ['hub'], security: ['log'], therapist: ['portal'] },
+    staff: () => { const x = g('shura.staff', null); if (!x) return null; const n = Date.now(); if (n - x.last > 15 * 60000 || n - x.started > 8 * 3600000) { s('shura.staff', null); s('shura.staffExpired', true); return null; } return x; },
+    touchStaff: () => { const x = g('shura.staff', null); if (x) { x.last = Date.now(); s('shura.staff', x); } },
+    staffSignOut: () => { s('shura.staff', null); },
+    can: (perm) => { const x = api.staff(); return !!x && (api.PERMS[x.role] || []).includes(perm); },
     photo: (id) => g('shura.photos', {})[id] || '',
     readPhoto: (file, done) => {
       if (!file) return done(null, 'No file chosen.');
@@ -141,13 +173,25 @@ class Component extends DCLogic {
   constructor(p) { super(p); this.state = { flash: '', flashBad: false, inviteOpen: false, invName: '', invEmail: '', invRole: 'Operations admin', invErr: '', editing: null, editVal: '', editWhy: '', tick: 0 }; }
   renderVals() {
     const S = this.state, ST = SHURA;
-    const me = ST.get('shura.admin.me', 'Asma Fathima');
+
+    // ---- staff access guard ----
+    const STAFF = SHURA.staff();
+    const NEED = ['settings'];
+    const okRole = !!STAFF && NEED.some(p => (SHURA.PERMS[STAFF.role] || []).includes(p));
+    if (okRole) SHURA.touchStaff();
+    const HOMEOF = { super: 'admin.html', ops: 'admin.html', content: 'admin.html', security: 'admin.html', therapist: 'therapist-portal.html' };
+    const guard = { locked: !okRole, unlocked: okRole,
+      lockTitle: !STAFF ? 'Please sign in' : 'This area isn’t part of your role',
+      lockText: !STAFF ? 'This page is only for Shura staff. Sign in with your work account and 2-step code. Sessions end after 15 minutes without activity.' : 'You’re signed in as ' + STAFF.name + ' (' + STAFF.title + '). Ask the super admin if you need access.',
+      lockHref: !STAFF ? 'staff-sign-in.html' : HOMEOF[STAFF.role], lockCta: !STAFF ? 'Go to staff sign-in' : 'Go to my area',
+      staffName: STAFF ? STAFF.name : '', staffTitle: STAFF ? STAFF.title : '', staffOut: () => { SHURA.staffSignOut(); SHURA.go('staff-sign-in.html'); } };
+    const me = STAFF ? STAFF.name : '';
     const audit = ST.get('shura.admin.audit', null) || [];
     const log = (a) => { audit.unshift({ when: new Date().toISOString(), who: me, a, ref: '' }); ST.set('shura.admin.audit', audit.slice(0, 300)); };
     const val = (e) => (e && e.target ? e.target.value : '');
     const ok = (m) => this.setState({ tick: S.tick + 1, flash: m, flashBad: false });
     const bad = (m) => this.setState({ flash: m, flashBad: true });
-    const isSuper = me === 'Asma Fathima';
+    const isSuper = !!STAFF && STAFF.role === 'super';
     const teamSeed = [
       { n: 'Asma Fathima', r: 'CEO · Super admin', bg: '#F3E6CF', can: 'Everything; manage admins and settings; final approver', cannot: '—' },
       { n: 'Owais Ahmed', r: 'Operations admin', bg: '#DCE8DF', can: 'Therapist onboarding (2nd approver), bookings, refunds, grievances', cannot: 'Read session notes or chats' },
@@ -167,7 +211,7 @@ class Component extends DCLogic {
       { k: 'GST on invoices', v: 'Off', note: 'Switch on after GST registration.' }
     ];
     const savedS = ST.get('shura.admin.settings', {});
-    const settings = settingsSeed.map((x) => { const sv = savedS[x.k]; const ed = S.editing === x.k; return { k: x.k, v: sv ? sv.v : x.v, note: x.note, changed: sv ? 'Changed by ' + sv.who + ' · ' + sv.why : '', viewing: !ed, editing: ed, edit: () => { if (!isSuper) return bad('Only the super admin (Asma Fathima) can change business settings. Switch “Acting as” in the admin console.'); this.setState({ editing: x.k, editVal: sv ? sv.v : x.v, editWhy: '' }); } }; });
+    const settings = settingsSeed.map((x) => { const sv = savedS[x.k]; const ed = S.editing === x.k; return { k: x.k, v: sv ? sv.v : x.v, note: x.note, changed: sv ? 'Changed by ' + sv.who + ' · ' + sv.why : '', viewing: !ed, editing: ed, edit: () => { if (!isSuper) return bad('Only the super admin (Asma Fathima) can change business settings. '); this.setState({ editing: x.k, editVal: sv ? sv.v : x.v, editWhy: '' }); } }; });
     const saveEdit = () => { const k = S.editing; if (!S.editVal.trim()) return bad('Please enter a value.'); if (!S.editWhy.trim()) return bad('Please give a reason for the change. It is kept in the audit log.'); savedS[k] = { v: S.editVal.trim(), who: me, why: S.editWhy.trim() }; ST.set('shura.admin.settings', savedS); log('Changed “' + k + '” to ' + S.editVal.trim() + ' — ' + S.editWhy.trim()); this.setState({ editing: null, tick: S.tick + 1, flash: '“' + k + '” updated. It applies to new bookings only.', flashBad: false }); };
     const chatSeed = [
       { t: 'Block phone numbers', d: 'including numbers written as words or spaced out' },
@@ -178,7 +222,7 @@ class Component extends DCLogic {
     ];
     const chatOn = ST.get('shura.admin.chat', [true, true, true, true, true]);
     const chat = chatSeed.map((c, i) => ({ t: c.t, d: c.d, on: chatOn[i] !== false, toggle: (e) => { const n = chatOn.slice(); n[i] = e && e.target ? !!e.target.checked : !(chatOn[i] !== false); ST.set('shura.admin.chat', n); log((n[i] ? 'Turned on “' : 'Turned off “') + c.t + '”'); ok('“' + c.t + '” is now ' + (n[i] ? 'on' : 'off') + '.'); } }));
-    return { team, settings, chat, me, roles, flash: S.flash, flashBg: S.flashBad ? '#F7DECF' : '#DCE8DF',
+    return { ...guard, team, settings, chat, me, roles, flash: S.flash, flashBg: S.flashBad ? '#F7DECF' : '#DCE8DF',
       inviteOpen: S.inviteOpen, openInvite: () => isSuper ? this.setState({ inviteOpen: true, invErr: '' }) : bad('Only the super admin can invite admins.'), closeInvite: () => this.setState({ inviteOpen: false }),
       invName: S.invName, invEmail: S.invEmail, invErr: S.invErr, setInvName: (e) => this.setState({ invName: val(e) }), setInvEmail: (e) => this.setState({ invEmail: val(e) }),
       sendInvite: () => { const n = S.invName.trim(), em = S.invEmail.trim(); if (!n || !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(em)) return this.setState({ invErr: 'Please enter a name and a valid email.' }); const ri = ROLEINFO[S.invRole]; const nt = teamAll.concat({ n, r: S.invRole, bg: ri[0], can: ri[1], cannot: ri[2], two: 'Invited' }); ST.set('shura.admin.team', nt); log('Invited ' + n + ' as ' + S.invRole); this.setState({ inviteOpen: false, invName: '', invEmail: '', tick: S.tick + 1, flash: 'Invite sent to ' + em + ' (demo: no email sent).', flashBad: false }); },

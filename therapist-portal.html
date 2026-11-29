@@ -2,9 +2,16 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-eval'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self'; connect-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Shura — Therapist portal</title>
-<meta name="description" content="Shura: faith-centred online therapy with qualified Muslim therapists. Design demo with sample content.">
+<meta name="description" content="Shura therapist portal.">
+<meta property="og:title" content="Shura — Therapist portal">
+<meta property="og:description" content="Shura therapist portal.">
+<meta property="og:image" content="assets/img/video-cover.jpg">
+<meta name="theme-color" content="#1E2522">
+<link rel="icon" href="assets/img/icon.png">
 <meta name="robots" content="noindex">
 <link rel="icon" href="assets/img/icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -15,7 +22,7 @@ a{color:#2F5D50}
 button{font:inherit;cursor:pointer}
 textarea{font:inherit}
 </style>
-<style>.demo-bar{position:sticky;top:0;z-index:50;background:#1E2522;color:#F3EEE4;font:500 13px/1.4 Inter,system-ui,sans-serif;text-align:center;padding:7px 12px}</style>
+<style>:focus-visible{outline:3px solid #C98B2F!important;outline-offset:2px}.demo-bar{position:sticky;top:0;z-index:50;background:#1E2522;color:#F3EEE4;font:500 13px/1.4 Inter,system-ui,sans-serif;text-align:center;padding:7px 12px}</style>
 <script src="assets/dc-lite.js" defer></script>
 </head>
 <body>
@@ -23,6 +30,17 @@ textarea{font:inherit}
 <div id="dc-root"></div>
 <template id="dc">
 
+<sc-if value="{{locked}}" hint-placeholder-val="{{ false }}">
+<div style="min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 40px 20px; background: #1E2522; font-family: Inter, system-ui, sans-serif">
+  <section role="alert" style="width: 440px; max-width: 100%; padding: 30px; border-radius: 24px; background: #F4EFE8; color: #1F2522; display: flex; flex-direction: column; gap: 14px">
+    <span style="font-size: 13px; font-weight: 700; letter-spacing: .5px; text-transform: uppercase; color: #9A7134">Staff only</span>
+    <h1 style="margin: 0; font-family: Lora, serif; font-size: 28px">{{lockTitle}}</h1>
+    <p style="margin: 0; font-size: 15px; line-height: 1.6; color: #3E4642">{{lockText}}</p>
+    <div style="display: flex; gap: 10px; flex-wrap: wrap"><a href="{{lockHref}}" style="padding: 13px 20px; border-radius: 14px; background: #1E2522; color: #FFFFFF; font-size: 15px; font-weight: 600; text-decoration: none">{{lockCta}}</a><a href="index.html" style="padding: 13px 20px; border-radius: 14px; border: 1px solid #D3C9B8; color: #1F2522; font-size: 15px; font-weight: 600; text-decoration: none">Shura website</a></div>
+  </section>
+</div>
+</sc-if>
+<sc-if value="{{unlocked}}" hint-placeholder-val="{{ true }}">
 <div style="min-height: 100vh; display: flex; flex-direction: column; background: #EEF2EF">
 <div style="flex: 1 0 auto; background: #EEF2EF; color: #1F2522; font-family: Inter, system-ui, sans-serif">
   <header style="background: #1E2522; color: #E9E2D6; padding: 14px 28px; display: flex; flex-wrap: wrap; gap: 14px; align-items: center; justify-content: space-between">
@@ -30,7 +48,7 @@ textarea{font:inherit}
     <nav aria-label="Therapist" style="display: flex; gap: 6px; flex-wrap: wrap">
       <sc-for list="{{tabs}}" as="tb" hint-placeholder-count="4"><button type="button" onClick="{{tb.pick}}" aria-pressed="{{tb.on}}" style="padding: 9px 14px; border-radius: 999px; border: 0; background: {{tb.bg}}; color: {{tb.ink}}; font-size: 14px; font-weight: 600">{{tb.t}}</button></sc-for>
     </nav>
-    <span style="font-size: 12px; color: #C9C2B5">Touseef · 2-step sign-in on · auto sign-out after 15 min idle</span>
+    <span style="display: flex; gap: 10px; align-items: center; font-size: 12px; color: #C9C2B5">{{staffName}} · 2-step sign-in on · auto sign-out after 15 min idle<button type="button" onClick="{{staffOut}}" style="cursor: pointer; padding: 6px 12px; border-radius: 999px; border: 1px solid rgba(255,255,255,.25); background: transparent; color: #E9E2D6; font-size: 12px; font-weight: 600">Sign out</button></span>
   </header>
 
   <main style="max-width: 1240px; margin: 0 auto; padding: 24px 28px 48px; display: flex; flex-direction: column; gap: 18px">
@@ -116,6 +134,7 @@ textarea{font:inherit}
   </div>
 </footer>
 </div>
+</sc-if>
 </template>
 <script type="text/plain" id="dc-logic">
 // sakina:start
@@ -144,6 +163,19 @@ const SHURA = (() => {
     bookings: () => g('shura.bookings', []),
     saveBookings: (b) => s('shura.bookings', b),
     upcoming: () => g('shura.bookings', []).filter(b => b.status === 'booked' && new Date(b.start).getTime() > Date.now() - 50 * 60000).sort((a, b) => new Date(a.start) - new Date(b.start)),
+    // ---- Staff accounts (demo). Real site: Supabase Auth + TOTP; passwords never stored by Shura ----
+    STAFF: [
+      { email: 'asma@shura.health', name: 'Asma Fathima', role: 'super', title: 'CEO · Super admin', hash: '396c508f945b41f2db5dab63299eb3fe2365fc13ad1aebf0b34c28050079ad78' },
+      { email: 'owais@shura.health', name: 'Owais Ahmed', role: 'ops', title: 'Operations admin', hash: '396c508f945b41f2db5dab63299eb3fe2365fc13ad1aebf0b34c28050079ad78' },
+      { email: 'arshad@shura.health', name: 'Syed Arshad Aakhil', role: 'content', title: 'Content editor', hash: '396c508f945b41f2db5dab63299eb3fe2365fc13ad1aebf0b34c28050079ad78' },
+      { email: 'touseed@shura.health', name: 'Touseed Ahmed', role: 'security', title: 'Security', hash: '396c508f945b41f2db5dab63299eb3fe2365fc13ad1aebf0b34c28050079ad78' },
+      { email: 'touseef@shura.health', name: 'Touseef', role: 'therapist', title: 'Therapist', hash: '396c508f945b41f2db5dab63299eb3fe2365fc13ad1aebf0b34c28050079ad78' }
+    ],
+    PERMS: { super: ['onb', 'ther', 'book', 'pay', 'hub', 'data', 'log', 'settings'], ops: ['onb', 'ther', 'book', 'pay', 'data'], content: ['hub'], security: ['log'], therapist: ['portal'] },
+    staff: () => { const x = g('shura.staff', null); if (!x) return null; const n = Date.now(); if (n - x.last > 15 * 60000 || n - x.started > 8 * 3600000) { s('shura.staff', null); s('shura.staffExpired', true); return null; } return x; },
+    touchStaff: () => { const x = g('shura.staff', null); if (x) { x.last = Date.now(); s('shura.staff', x); } },
+    staffSignOut: () => { s('shura.staff', null); },
+    can: (perm) => { const x = api.staff(); return !!x && (api.PERMS[x.role] || []).includes(perm); },
     photo: (id) => g('shura.photos', {})[id] || '',
     readPhoto: (file, done) => {
       if (!file) return done(null, 'No file chosen.');
@@ -162,6 +194,17 @@ const SHURA = (() => {
 class Component extends DCLogic {
   constructor(p) { super(p); this.state = { tab: 'today', flag: false, closed: ['Fri 09:00', 'Fri 12:00', 'Mon 12:00', 'Tue 12:00', 'Wed 12:00', 'Thu 12:00', 'Sat 12:00', 'Mon 18:00', 'Tue 18:00', 'Wed 18:00', 'Thu 18:00', 'Fri 18:00', 'Sat 18:00'] }; }
   renderVals() {
+    // ---- staff access guard ----
+    const STAFF = SHURA.staff();
+    const NEED = ['portal'];
+    const okRole = !!STAFF && NEED.some(p => (SHURA.PERMS[STAFF.role] || []).includes(p));
+    if (okRole) SHURA.touchStaff();
+    const HOMEOF = { super: 'admin.html', ops: 'admin.html', content: 'admin.html', security: 'admin.html', therapist: 'therapist-portal.html' };
+    const guard = { locked: !okRole, unlocked: okRole,
+      lockTitle: !STAFF ? 'Please sign in' : 'This area isn’t part of your role',
+      lockText: !STAFF ? 'This page is only for Shura staff. Sign in with your work account and 2-step code. Sessions end after 15 minutes without activity.' : 'You’re signed in as ' + STAFF.name + ' (' + STAFF.title + '). Ask the super admin if you need access.',
+      lockHref: !STAFF ? 'staff-sign-in.html' : HOMEOF[STAFF.role], lockCta: !STAFF ? 'Go to staff sign-in' : 'Go to my area',
+      staffName: STAFF ? STAFF.name : '', staffTitle: STAFF ? STAFF.title : '', staffOut: () => { SHURA.staffSignOut(); SHURA.go('staff-sign-in.html'); } };
     const S = this.state;
     const T = [['today', 'Today'], ['availability', 'Availability'], ['clients', 'Clients'], ['earnings', 'Earnings']];
     const tabs = T.map(([k, t]) => { const on = S.tab === k || (k === 'clients' && S.tab === 'notes'); return { t, on: on ? 'true' : 'false', bg: on ? 'rgba(237,183,102,.2)' : 'transparent', ink: on ? '#EDB766' : '#E9E2D6', pick: () => this.setState({ tab: k }) }; });
@@ -191,7 +234,7 @@ class Component extends DCLogic {
       return off ? { l: 'Closed', bg: '#F1EEE8', ink: '#8A918D', on: 'false', aria: key + ', closed. Tap to open', toggle } : { l: 'Open', bg: '#DCE8DF', ink: '#2F5D50', on: 'true', aria: key + ', open. Tap to close', toggle };
     }) }));
     const earn = [{ k: 'Paid sessions', v: '18', bg: '#F6F8F6' }, { k: 'Session fees', v: '₹21,600', bg: '#F6F8F6' }, { k: 'Shura (30%)', v: '₹6,480', bg: '#F3E6CF' }, { k: 'Your share (70%)', v: '₹15,120', bg: '#DCE8DF' }];
-    return { tabs, is, today, clients, facts, week, grid, openCount, earn, showFlag: S.flag, flag: () => this.setState({ flag: true }), unflag: () => this.setState({ flag: false }), backToday: () => this.setState({ tab: 'today' }) };
+    return { ...guard, tabs, is, today, clients, facts, week, grid, openCount, earn, showFlag: S.flag, flag: () => this.setState({ flag: true }), unflag: () => this.setState({ flag: false }), backToday: () => this.setState({ tab: 'today' }) };
   }
 }
 </script>
