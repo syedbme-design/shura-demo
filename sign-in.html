@@ -297,7 +297,8 @@ const SHURA = (() => {
     get therapists() {
       const paused = g('shura.paused', []);
       const extra = g('shura.liveExtra', []).map(x => ({ id: x.id, name: x.name, role: x.role, line: x.line, img: x.gender === 'Sister' ? THER[1].img : THER[0].img, fee: x.fee, gender: x.gender, chips: x.langs.slice(0, 2).concat('50-minute sessions') }));
-      const all = THER.concat(extra).filter(x => !paused.includes(x.id));
+      const ph = g('shura.photos', {});
+      const all = THER.concat(extra).filter(x => !paused.includes(x.id)).map(x => ph[x.id] ? Object.assign({}, x, { img: ph[x.id] }) : x);
       return all.length ? all : THER;
     },
     therapist: (id) => { const L = api.therapists; return L.find(x => x.id === id || x.name === id) || L[0]; },
@@ -308,6 +309,16 @@ const SHURA = (() => {
     bookings: () => g('shura.bookings', []),
     saveBookings: (b) => s('shura.bookings', b),
     upcoming: () => g('shura.bookings', []).filter(b => b.status === 'booked' && new Date(b.start).getTime() > Date.now() - 50 * 60000).sort((a, b) => new Date(a.start) - new Date(b.start)),
+    photo: (id) => g('shura.photos', {})[id] || '',
+    readPhoto: (file, done) => {
+      if (!file) return done(null, 'No file chosen.');
+      if (!/^image\/(jpeg|png|webp)$/.test(file.type)) return done(null, 'Please choose a JPG, PNG or WebP photo.');
+      if (file.size > 10 * 1024 * 1024) return done(null, 'That photo is over 10 MB. Please choose a smaller one.');
+      const r = new FileReader();
+      r.onload = () => { const im = new Image(); im.onload = () => { const S2 = 480, c = document.createElement('canvas'); c.width = S2; c.height = S2; const k = Math.min(im.width, im.height); const sx = (im.width - k) / 2, sy = Math.max(0, (im.height - k) / 2 - (im.height - k) * 0.15); c.getContext('2d').drawImage(im, sx, sy, k, k, 0, 0, S2, S2); done(c.toDataURL('image/jpeg', 0.85), ''); }; im.onerror = () => done(null, 'That file could not be read as a photo.'); im.src = r.result; };
+      r.onerror = () => done(null, 'That file could not be read.'); r.readAsDataURL(file);
+    },
+    savePhoto: (id, url) => { const ph = g('shura.photos', {}); if (url) ph[id] = url; else delete ph[id]; s('shura.photos', ph); },
     go: (href) => { try { window.location.href = href; } catch (e) {} }
   };
   return api;
