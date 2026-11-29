@@ -20,7 +20,7 @@ button:disabled{cursor:not-allowed}
 <script src="assets/dc-lite.js" defer></script>
 </head>
 <body>
-<div class="demo-bar" role="note">Design demo · sample content · sign-in, booking and payments are not live</div>
+<div class="demo-bar" role="note">Preview · everything works in your browser, but no real accounts, payments or video calls are created</div>
 <div id="dc-root"></div>
 <template id="dc">
 
@@ -33,11 +33,12 @@ button:disabled{cursor:not-allowed}
 
   <div style="max-width: 1200px; margin: 0 auto; padding: 8px 28px 56px; display: flex; flex-wrap: wrap; gap: 24px; align-items: flex-start">
     <aside style="flex: 1 1 300px; max-width: 380px; padding: 22px; border-radius: 26px; background: #FFFFFF; box-shadow: 0 1px 2px rgba(40,30,10,.04), 0 10px 28px rgba(40,30,10,.07); display: flex; flex-direction: column; gap: 14px">
-      <img src="assets/img/therapist-brother.webp" alt="Placeholder portrait of the therapist" style="width: 100%; height: 220px; object-fit: cover; object-position: center 20%; border-radius: 20px">
-      <div style="display: flex; flex-direction: column; gap: 4px"><h2 style="margin: 0; font-size: 22px; font-weight: 700">Touseef</h2><span style="font-size: 14px; color: #5F6662">Licensed therapist · Online</span></div>
-      <p style="margin: 0; font-size: 14px; line-height: 1.6; color: #3E4642">Supports clients with CBT through faith-centered care.</p>
-      <div style="display: flex; flex-wrap: wrap; gap: 6px"><span style="padding: 5px 10px; border-radius: 999px; background: #E4EDE6; font-size: 12px; font-weight: 600">CBT</span><span style="padding: 5px 10px; border-radius: 999px; background: #E4EDE6; font-size: 12px; font-weight: 600">English</span><span style="padding: 5px 10px; border-radius: 999px; background: #E4EDE6; font-size: 12px; font-weight: 600">50-minute sessions</span></div>
+      <img src="{{th.img}}" alt="Placeholder portrait of {{th.name}}" style="width: 100%; height: 220px; object-fit: cover; object-position: center 20%; border-radius: 20px">
+      <div style="display: flex; flex-direction: column; gap: 4px"><h2 style="margin: 0; font-size: 22px; font-weight: 700">{{th.name}}</h2><span style="font-size: 14px; color: #5F6662">{{th.role}}</span></div>
+      <p style="margin: 0; font-size: 14px; line-height: 1.6; color: #3E4642">{{th.line}}</p>
+      <div style="display: flex; flex-wrap: wrap; gap: 6px"><sc-for list="{{th.chips}}" as="c" hint-placeholder-count="3"><span style="padding: 5px 10px; border-radius: 999px; background: #E4EDE6; font-size: 12px; font-weight: 600">{{c}}</span></sc-for></div>
       <div style="padding: 14px; border-radius: 16px; background: #FAF7F2; display: flex; justify-content: space-between; font-size: 15px"><span>Session fee</span><strong>{{fee}}</strong></div>
+      <div style="display: flex; flex-direction: column; gap: 8px"><span style="font-size: 13px; font-weight: 600; color: #5F6662">Change therapist</span><div style="display: flex; gap: 8px; flex-wrap: wrap"><sc-for list="{{tPick}}" as="o" hint-placeholder-count="2"><button type="button" onClick="{{o.pick}}" aria-pressed="{{o.on}}" style="padding: 8px 14px; border-radius: 999px; border: 1px solid {{o.border}}; background: {{o.bg}}; color: {{o.ink}}; font-size: 13px; font-weight: 600; cursor: pointer">{{o.name}}</button></sc-for></div><a href="therapists.html" style="font-size: 13px; font-weight: 600">Browse all therapists</a></div>
     </aside>
 
     <main style="flex: 999 1 560px; min-width: 0; padding: 28px; border-radius: 26px; background: #FFFFFF; box-shadow: 0 1px 2px rgba(40,30,10,.04), 0 10px 28px rgba(40,30,10,.07); display: flex; flex-direction: column; gap: 20px">
@@ -65,11 +66,11 @@ button:disabled{cursor:not-allowed}
         <section style="display: flex; flex-direction: column; gap: 16px">
           <h1 style="margin: 0; font-family: Lora, serif; font-size: 30px; font-weight: 600">Review and pay</h1>
           <div style="padding: 18px; border-radius: 18px; background: #FAF7F2; display: flex; flex-direction: column; gap: 10px; font-size: 15px">
-            <div style="display: flex; justify-content: space-between"><span>Session with Touseef</span><strong>{{when}}</strong></div>
+            <div style="display: flex; justify-content: space-between"><span>Session with {{th.name}}</span><strong>{{when}}</strong></div>
             <div style="display: flex; justify-content: space-between"><span>Session fee</span><span>{{fee}}</span></div>
-            <div style="display: flex; justify-content: space-between; color: #2F5D50"><span>First session free</span><span>{{feeLess}}</span></div>
+            <sc-if value="{{free}}" hint-placeholder-val="{{ true }}"><div style="display: flex; justify-content: space-between; color: #2F5D50"><span>First session free</span><span>{{feeLess}}</span></div></sc-if>
             <div style="height: 1px; background: #E2D9CA"></div>
-            <div style="display: flex; justify-content: space-between; font-size: 18px"><strong>To pay today</strong><strong>{{zero}}</strong></div>
+            <div style="display: flex; justify-content: space-between; font-size: 18px"><strong>To pay today</strong><strong>{{toPay}}</strong></div>
           </div>
           <ul style="margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 6px; font-size: 14px; line-height: 1.55; color: #3E4642">
             <li><strong>Free cancellation</strong> up to 4 hours before your session; full refund in 5–7 business days.</li>
@@ -77,13 +78,27 @@ button:disabled{cursor:not-allowed}
             <li>If your therapist cancels, you always get a full refund and a free rebooking.</li>
             <li>Your bank statement shows a neutral name, not “therapy”.</li>
           </ul>
-          <label style="display: flex; gap: 10px; font-size: 14px; line-height: 1.5"><input type="checkbox" style="width: 18px; height: 18px; margin-top: 2px; accent-color: #2F5D50">I agree to the <a href="help.html">terms</a> and <a href="help.html">cancellation and refund policy</a>.</label>
+          <label style="display: flex; gap: 10px; font-size: 14px; line-height: 1.5"><input type="checkbox" checked="{{agree}}" onChange="{{tAgree}}" style="width: 18px; height: 18px; margin-top: 2px; accent-color: #2F5D50">I agree to the <a href="help.html">terms</a> and <a href="help.html">cancellation and refund policy</a>.</label>
+          <span role="alert" style="font-size: 14px; font-weight: 600; color: #B3462F">{{payErr}}</span>
+          <sc-if value="{{needSignIn}}" hint-placeholder-val="{{ false }}">
+            <div style="padding: 16px 18px; border-radius: 16px; background: #F3E6CF; display: flex; flex-wrap: wrap; gap: 10px 16px; align-items: center; justify-content: space-between"><span style="font-size: 15px"><strong>Sign in to book.</strong> It takes a minute, and we’ll bring you straight back here.</span><a href="sign-in.html" onClick="{{toSignIn}}" style="padding: 12px 20px; border-radius: 999px; background: #1E2522; color: #FFFFFF; font-size: 15px; font-weight: 600; text-decoration: none">Sign in or create account</a></div>
+          </sc-if>
           <div style="display: flex; gap: 10px; flex-wrap: wrap">
-            <button type="button" onClick="{{next}}" style="padding: 14px 24px; border-radius: 999px; border: 0; background: #1E2522; color: #FFFFFF; font-size: 15px; font-weight: 600">Confirm free session</button>
+            <button type="button" onClick="{{confirm}}" disabled="{{needSignIn}}" style="padding: 14px 24px; border-radius: 999px; border: 0; background: #1E2522; color: #FFFFFF; font-size: 15px; font-weight: 600; opacity: {{confirmOpacity}}">{{payLabel}}</button>
             <button type="button" onClick="{{back}}" style="padding: 14px 20px; border-radius: 999px; border: 1px solid #D3C9B8; background: #FFFFFF; font-size: 15px; font-weight: 600">Change time</button>
           </div>
           <span style="font-size: 13px; color: #5F6662">For paid sessions, this button opens our secure checkout (cards and local payment methods). Shura never sees your card details.</span>
         </section>
+      </sc-if>
+      <sc-if value="{{payDlg}}" hint-placeholder-val="{{ false }}">
+        <div role="dialog" aria-modal="true" aria-labelledby="pay-title" style="position: fixed; inset: 0; z-index: 90; background: rgba(20,26,24,.55); display: flex; align-items: center; justify-content: center; padding: 20px">
+          <div style="width: 420px; max-width: 100%; padding: 26px; border-radius: 22px; background: #FBF8F3; display: flex; flex-direction: column; gap: 14px; box-shadow: 0 24px 60px rgba(0,0,0,.3)">
+            <span style="align-self: flex-start; padding: 4px 10px; border-radius: 999px; background: #F3E6CF; color: #7A5A20; font-size: 12px; font-weight: 700; letter-spacing: .4px; text-transform: uppercase">Demo checkout</span>
+            <h2 id="pay-title" style="margin: 0; font-family: Lora, serif; font-size: 24px">Pay {{toPay}}</h2>
+            <p style="margin: 0; font-size: 14px; line-height: 1.6; color: #3E4642">On the live site, our payment partner’s secure checkout opens here for cards and local payment methods. This preview takes no money and asks for no card details.</p>
+            <div style="display: flex; gap: 10px"><button type="button" onClick="{{payCancel}}" style="padding: 13px 18px; border-radius: 14px; border: 1px solid #D3C9B8; background: #FFFFFF; font-size: 15px; font-weight: 600">Cancel</button><button type="button" onClick="{{payOk}}" style="flex: 1; padding: 13px; border-radius: 14px; border: 0; background: #1E2522; color: #FFFFFF; font-size: 15px; font-weight: 600">Simulate successful payment</button></div>
+          </div>
+        </div>
       </sc-if>
 
       <sc-if value="{{is.done}}" hint-placeholder-val="{{ false }}">
@@ -91,14 +106,14 @@ button:disabled{cursor:not-allowed}
           <img src="assets/img/booking-confirmed.webp" alt="A calendar with a check mark beside a lantern and a cup of tea" style="flex: 0 0 220px; width: 220px; height: 216px; object-fit: cover; border-radius: 24px">
           <div style="flex: 1 1 320px; min-width: 0; display: flex; flex-direction: column; gap: 12px">
             <h1 style="margin: 0; font-family: Lora, serif; font-size: 30px; font-weight: 600">Your session is booked</h1>
-            <p style="margin: 0; font-size: 16px; line-height: 1.6; color: #3E4642">{{when}} with Touseef. We’ve emailed you the details and will remind you a day before and an hour before.</p>
+            <p style="margin: 0; font-size: 16px; line-height: 1.6; color: #3E4642">{{when}} with {{th.name}}. We’ve emailed you the details and will remind you a day before and an hour before.</p>
             <figure style="margin: 0; padding: 16px 18px; border-radius: 18px; background: #DCE8DF; display: flex; flex-direction: column; gap: 6px">
               <span style="font-size: 12px; font-weight: 700; letter-spacing: .6px; text-transform: uppercase; color: #2F5D50">A duʿā before you begin</span>
               <p class="ar" lang="ar" style="margin: 0; font-size: 22px; line-height: 1.9">قَالَ رَبِّ ٱشْرَحْ لِى صَدْرِى وَيَسِّرْ لِىٓ أَمْرِى وَٱحْلُلْ عُقْدَةً مِّن لِّسَانِى يَفْقَهُوا۟ قَوْلِى</p>
               <p style="margin: 0; font-family: Lora, serif; font-style: italic; font-size: 15px; line-height: 1.6">[Moses] said, “My Lord, expand [i.e., relax] for me my breast [with assurance] And ease for me my task And untie the knot from my tongue That they may understand my speech.”</p>
               <figcaption style="font-size: 12px; font-weight: 600; color: #9A7134">Ṭā Hā 20:25–28 · Saheeh International</figcaption>
             </figure>
-            <div style="display: flex; gap: 10px; flex-wrap: wrap"><a href="my-space.html" style="padding: 13px 22px; border-radius: 999px; background: #1E2522; color: #FFFFFF; font-size: 15px; font-weight: 600; text-decoration: none">Go to my dashboard</a><button type="button" onClick="{{restart}}" style="padding: 13px 18px; border-radius: 999px; border: 1px solid #D3C9B8; background: #FFFFFF; font-size: 15px; font-weight: 600">Start demo again</button></div>
+            <div style="display: flex; gap: 10px; flex-wrap: wrap"><a href="my-space.html" style="padding: 13px 22px; border-radius: 999px; background: #1E2522; color: #FFFFFF; font-size: 15px; font-weight: 600; text-decoration: none">Go to My space</a><a href="{{ics}}" download="shura-session.ics" style="padding: 13px 18px; border-radius: 999px; border: 1px solid #D3C9B8; background: #FFFFFF; color: #1F2522; font-size: 15px; font-weight: 600; text-decoration: none">Add to calendar</a><button type="button" onClick="{{restart}}" style="padding: 13px 18px; border-radius: 999px; border: 1px solid #D3C9B8; background: #FFFFFF; font-size: 15px; font-weight: 600">Book another</button></div>
           </div>
         </section>
       </sc-if>
@@ -146,6 +161,29 @@ button:disabled{cursor:not-allowed}
 </template>
 <script type="text/plain" id="dc-logic">
 // sakina:start
+// ---- Shura demo store: everything is kept in this browser only ----
+const SHURA = (() => {
+  const g = (k, d) => { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch (e) { return d; } };
+  const s = (k, v) => { try { if (v === null || v === undefined) localStorage.removeItem(k); else localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} };
+  const THER = [
+    { id: 'touseef', name: 'Touseef', role: 'Licensed therapist · Online', line: 'Supports clients with CBT through faith-centered care.', img: 'assets/img/therapist-brother.webp', fee: 1200, gender: 'Brother', chips: ['CBT', 'English', '50-minute sessions'] },
+    { id: 'sister', name: 'Sister therapist (sample)', role: 'Sample profile · Online', line: 'Family, child and couple support with faith-sensitive care.', img: 'assets/img/therapist-sister.webp', fee: 1500, gender: 'Sister', chips: ['Family', 'Arabic', '50-minute sessions'] }
+  ];
+  const api = {
+    get: g, set: s, therapists: THER,
+    therapist: (id) => THER.find(x => x.id === id || x.name === id) || THER[0],
+    user: () => { const u = g('shura.user', null); return u && u.signedIn !== false ? u : null; },
+    profile: () => g('shura.user', null),
+    saveUser: (u) => s('shura.user', u ? Object.assign({}, u, { signedIn: true }) : u),
+    signOut: () => { const u = g('shura.user', null); if (u) s('shura.user', Object.assign({}, u, { signedIn: false })); },
+    bookings: () => g('shura.bookings', []),
+    saveBookings: (b) => s('shura.bookings', b),
+    upcoming: () => g('shura.bookings', []).filter(b => b.status === 'booked' && new Date(b.start).getTime() > Date.now() - 50 * 60000).sort((a, b) => new Date(a.start) - new Date(b.start)),
+    go: (href) => { try { window.location.href = href; } catch (e) {} }
+  };
+  return api;
+})();
+
 // ---- Sakina: quick-answer assistant (built-in answers, no network) ----
 function sakinaVals(c) {
   const S = c.state || {};
@@ -209,7 +247,7 @@ function sakinaVals(c) {
 }
 // sakina:end
 class Component extends DCLogic {
-  constructor(p) { super(p); this.state = { step: 0, day: 1, slot: null }; }
+  constructor(p) { super(p); const pick = SHURA.get('shura.pick', 'touseef'); const resume = SHURA.get('shura.pendingBooking', null); this.state = { step: resume ? 1 : 0, day: resume ? resume.day : 0, slot: resume ? resume.slot : null, tid: resume ? resume.tid : pick, agree: false, payDlg: false, payErr: '', last: null }; if (resume && SHURA.user()) SHURA.set('shura.pendingBooking', null); }
   renderVals() {
     let __loc = 'en-US'; try { __loc = (navigator.languages && navigator.languages[0]) || navigator.language || 'en-US'; } catch (e) {}
     const __tzc = (() => { let z = ''; try { z = Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch (e) {}
@@ -223,22 +261,49 @@ class Component extends DCLogic {
     const __cur = ({ IN: 'INR', GB: 'GBP', US: 'USD', CA: 'CAD', AU: 'AUD', NZ: 'NZD', AE: 'AED', SA: 'SAR', QA: 'QAR', KW: 'KWD', MY: 'MYR', SG: 'SGD', PK: 'PKR', BD: 'BDT', ZA: 'ZAR', TR: 'TRY', DE: 'EUR', FR: 'EUR', NL: 'EUR', IE: 'EUR', ES: 'EUR', IT: 'EUR', BE: 'EUR' })[__reg] || 'USD';
     const __rate = { INR: 1, USD: 0.0118, GBP: 0.0093, EUR: 0.0108, CAD: 0.0165, AUD: 0.018, NZD: 0.02, AED: 0.0433, SAR: 0.0442, QAR: 0.0429, KWD: 0.0036, MYR: 0.052, SGD: 0.0156, PKR: 3.3, BDT: 1.42, ZAR: 0.21, TRY: 0.48 }[__cur];
     const money = (inr) => { const v = inr * __rate; const r = v >= 1000 ? Math.round(v / 50) * 50 : v >= 100 ? Math.round(v / 5) * 5 : Math.round(v); try { return new Intl.NumberFormat(__loc, { style: 'currency', currency: __cur, maximumFractionDigits: 0 }).format(r); } catch (e) { return __cur + ' ' + r; } };
-    const fee = money(1200), feeLess = '− ' + money(1200), zero = money(0);
-    const S = this.state;
+    const S = this.state, U = SHURA.user();
+    const th = SHURA.therapist(S.tid);
+    const all = SHURA.bookings();
+    const used = all.some(b => b.status === 'booked' || b.lateCancel || new Date(b.start).getTime() < Date.now());
+    const free = !used;
+    const fee = money(th.fee), feeLess = '− ' + money(th.fee), toPay = free ? money(0) : money(th.fee);
     const names = ['Time', 'Review & pay', 'Booked'];
     const steps = names.map((t, i) => ({ t: (i + 1) + '. ' + t, bg: i === S.step ? '#1E2522' : i < S.step ? '#DCE8DF' : '#F1ECE3', ink: i === S.step ? '#FFFFFF' : '#3E4642' }));
-    const DOW = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
-    const days = DOW.map((dow, i) => { const on = S.day === i; return { dow, n: String(30 + i > 30 ? i : 30), on: on ? 'true' : 'false', ring: on ? '#2F5D50' : 'transparent', bg: on ? '#DCE8DF' : '#FAF7F2', ink: '#1F2522', pick: () => this.setState({ day: i, slot: null }) }; });
-    days.forEach((d, i) => { d.n = String(i === 0 ? 30 : i); });
-    const RAW = [['10:00', ''], ['11:00', ''], ['14:00', ''], ['15:00', 'Booked'], ['16:00', ''], ['19:00', ''], ['20:00', '']];
-    const slots = RAW.map(([t, why]) => { const off = !!why; const on = S.slot === t; return { t, off, on: on ? 'true' : 'false', note: why ? 'Taken' : (on ? 'Selected' : 'Available'), noteInk: off ? '#9A7134' : '#5F6662', bg: on ? '#1E2522' : off ? '#F4EFE8' : '#FFFFFF', ink: on ? '#FFFFFF' : off ? '#9AA09C' : '#1F2522', border: on ? '#1E2522' : off ? '#E7E0D4' : '#D3C9B8', pick: () => this.setState({ slot: t }) }; });
-    const dayLabel = ['Mon 30 Nov', 'Tue 1 Dec', 'Wed 2 Dec', 'Thu 3 Dec', 'Fri 4 Dec', 'Sat 5 Dec', 'Sun 6 Dec'][S.day];
+    const base = new Date(); base.setHours(0, 0, 0, 0); base.setDate(base.getDate() + 1);
+    const dayAt = (i) => { const d = new Date(base); d.setDate(d.getDate() + i); return d; };
+    const loc = (() => { try { return navigator.language || 'en-GB'; } catch (e) { return 'en-GB'; } })();
+    const days = Array.from({ length: 7 }, (_, i) => { const d = dayAt(i), on = S.day === i; return { dow: d.toLocaleDateString(loc, { weekday: 'short' }), n: String(d.getDate()), on: on ? 'true' : 'false', ring: on ? '#2F5D50' : 'transparent', bg: on ? '#DCE8DF' : '#FAF7F2', ink: '#1F2522', pick: () => this.setState({ day: i, slot: null }) }; });
+    const TIMES = ['10:00', '11:00', '14:00', '15:00', '16:00', '19:00', '20:00'];
+    const startOf = (dayI, t) => { const d = dayAt(dayI); const [h, m] = t.split(':').map(Number); d.setHours(h, m, 0, 0); return d; };
+    const taken = (dayI, t) => { const st = startOf(dayI, t).getTime(); if ((dayI + TIMES.indexOf(t) + (th.id === 'sister' ? 1 : 0)) % 5 === 3) return 'Taken'; if (all.some(b => b.status === 'booked' && b.tid === th.id && new Date(b.start).getTime() === st)) return 'Yours'; return ''; };
+    const slots = TIMES.map(t => { const why = taken(S.day, t); const off = !!why; const on = S.slot === t; return { t: startOf(S.day, t).toLocaleTimeString(loc, { hour: '2-digit', minute: '2-digit' }), off, on: on ? 'true' : 'false', note: why || (on ? 'Selected' : 'Available'), noteInk: off ? '#9A7134' : '#5F6662', bg: on ? '#1E2522' : off ? '#F4EFE8' : '#FFFFFF', ink: on ? '#FFFFFF' : off ? '#9AA09C' : '#1F2522', border: on ? '#1E2522' : off ? '#E7E0D4' : '#D3C9B8', pick: () => this.setState({ slot: t }) }; });
+    const startD = S.slot ? startOf(S.day, S.slot) : null;
+    const whenOf = (d) => d.toLocaleDateString(loc, { weekday: 'short', day: 'numeric', month: 'short' }) + ', ' + d.toLocaleTimeString(loc, { hour: '2-digit', minute: '2-digit' });
+    const lastB = S.last ? all.find(b => b.id === S.last) : null;
+    const when = lastB && S.step === 2 ? whenOf(new Date(lastB.start)) : (startD ? whenOf(startD) : '—');
     const is = { time: S.step === 0, review: S.step === 1, done: S.step === 2 };
-    return { fee, feeLess, zero,
-      steps, days, slots, is, when: dayLabel + ', ' + (S.slot || '—'),
+    const finishBooking = () => {
+      const id = 'b' + Date.now();
+      const b = { id, tid: th.id, tname: th.name, start: startD.toISOString(), fee: free ? 0 : th.fee, feeText: toPay, free, status: 'booked', made: new Date().toISOString() };
+      SHURA.saveBookings(all.concat(b)); this.setState({ step: 2, payDlg: false, last: id, agree: false }); try { window.scrollTo(0, 0); } catch (e) {}
+    };
+    const pad = (n) => String(n).padStart(2, '0');
+    const icsT = (d) => d.getUTCFullYear() + pad(d.getUTCMonth() + 1) + pad(d.getUTCDate()) + 'T' + pad(d.getUTCHours()) + pad(d.getUTCMinutes()) + '00Z';
+    let ics = '#';
+    if (lastB) { const st = new Date(lastB.start), en = new Date(st.getTime() + 50 * 60000); ics = 'data:text/calendar;charset=utf-8,' + encodeURIComponent(['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Shura//EN', 'BEGIN:VEVENT', 'UID:' + lastB.id + '@shura', 'DTSTAMP:' + icsT(new Date()), 'DTSTART:' + icsT(st), 'DTEND:' + icsT(en), 'SUMMARY:Shura session', 'DESCRIPTION:Join from My space on Shura.', 'END:VEVENT', 'END:VCALENDAR'].join('\r\n')); }
+    const tPick = SHURA.therapists.map(x => { const on = x.id === th.id; return { name: x.name, on: on ? 'true' : 'false', bg: on ? '#1E2522' : '#FFFFFF', ink: on ? '#FFFFFF' : '#1F2522', border: on ? '#1E2522' : '#D3C9B8', pick: () => { SHURA.set('shura.pick', x.id); this.setState({ tid: x.id, slot: null, step: 0 }); } }; });
+    return { fee, feeLess, zero: money(0), toPay, free, th, tPick,
+      steps, days, slots, is, when,
       noSlot: !S.slot, slotOpacity: S.slot ? 1 : .45,
-      next: () => this.setState({ step: Math.min(2, S.step + 1) }), back: () => this.setState({ step: 0 }),
-      restart: () => this.setState({ step: 0, slot: null })
+      next: () => { this.setState({ step: 1, payErr: '' }); try { window.scrollTo(0, 0); } catch (e) {} }, back: () => this.setState({ step: 0, payErr: '' }),
+      agree: S.agree, tAgree: (e) => this.setState({ agree: e && e.target ? !!e.target.checked : !S.agree, payErr: '' }),
+      needSignIn: !U, confirmOpacity: U ? 1 : .45,
+      toSignIn: () => { SHURA.set('shura.returnTo', 'book-a-session.html'); SHURA.set('shura.pendingBooking', { tid: th.id, day: S.day, slot: S.slot }); },
+      payLabel: free ? 'Confirm free session' : 'Pay ' + toPay,
+      payErr: S.payErr,
+      confirm: () => { if (!U) return; if (!S.agree) return this.setState({ payErr: 'Please agree to the terms and cancellation policy.' }); if (free) finishBooking(); else this.setState({ payDlg: true }); },
+      payDlg: S.payDlg, payCancel: () => this.setState({ payDlg: false }), payOk: finishBooking, ics,
+      restart: () => this.setState({ step: 0, slot: null, last: null })
     };
   }
 }

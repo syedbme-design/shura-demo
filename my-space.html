@@ -20,7 +20,7 @@ textarea{font:inherit}
 <script src="assets/dc-lite.js" defer></script>
 </head>
 <body>
-<div class="demo-bar" role="note">Design demo · sample content · sign-in, booking and payments are not live</div>
+<div class="demo-bar" role="note">Preview · everything works in your browser, but no real accounts, payments or video calls are created</div>
 <div id="dc-root"></div>
 <template id="dc">
 
@@ -33,36 +33,51 @@ textarea{font:inherit}
   </nav>
 
   <main style="flex: 999 1 640px; min-width: 0; padding: 28px 32px 48px; display: flex; flex-direction: column; gap: 20px">
+    <sc-if value="{{signedOut}}" hint-placeholder-val="{{ false }}">
+      <section style="padding: 22px; border-radius: 24px; background: #FFFFFF; display: flex; flex-direction: column; gap: 10px; padding: 32px; align-items: flex-start">
+        <h1 style="margin: 0; font-family: Lora, serif; font-size: 32px; font-weight: 600">Your private space</h1>
+        <p style="margin: 0; font-size: 16px; line-height: 1.6; color: #3E4642">Sign in to see your sessions, messages and receipts. New here? Creating an account takes a minute, and your first session is free.</p>
+        <div style="display: flex; gap: 10px; flex-wrap: wrap"><a href="sign-in.html" style="padding: 10px 16px; border-radius: 999px; font-size: 14px; font-weight: 600; cursor: pointer; background: #1E2522; color: #FFFFFF; text-decoration: none">Sign in or create account</a><a href="therapists.html" style="padding: 10px 16px; border-radius: 999px; font-size: 14px; font-weight: 600; cursor: pointer; border: 1px solid #D3C9B8; color: #1F2522; text-decoration: none">Browse therapists</a></div>
+      </section>
+    </sc-if>
+    <sc-if value="{{signedIn}}" hint-placeholder-val="{{ true }}">
     <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px">
-      <h1 style="margin: 0; font-family: Lora, serif; font-size: 32px; font-weight: 600">Assalāmu ʿalaykum, Aisha</h1>
-      <a href="book-a-session.html" style="padding: 12px 20px; border-radius: 999px; background: #1E2522; color: #FFFFFF; font-size: 15px; font-weight: 600; text-decoration: none">Book a session</a>
+      <h1 style="margin: 0; font-family: Lora, serif; font-size: 32px; font-weight: 600">{{hello}}</h1>
+      <div style="display: flex; gap: 10px; flex-wrap: wrap"><a href="book-a-session.html" style="padding: 12px 20px; border-radius: 999px; background: #1E2522; color: #FFFFFF; font-size: 15px; font-weight: 600; text-decoration: none">Book a session</a><button type="button" onClick="{{signOut}}" style="padding: 10px 16px; border-radius: 999px; font-size: 14px; font-weight: 600; cursor: pointer; border: 1px solid #D3C9B8; background: #FFFFFF; color: #1F2522">Sign out</button></div>
     </div>
+    <sc-if value="{{flash}}" hint-placeholder-val="{{ false }}"><div role="status" style="padding: 12px 16px; border-radius: 14px; background: #DCE8DF; font-size: 14px">{{flash}}</div></sc-if>
 
     <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px">
       <section style="padding: 22px; border-radius: 24px; background: #DCE8DF; display: flex; flex-direction: column; gap: 10px">
-        <span style="font-size: 12px; font-weight: 700; letter-spacing: .6px; text-transform: uppercase; color: #2F5D50">Next session</span>
-        <strong style="font-size: 20px">Tue 1 Dec · 10:00</strong>
-        <span style="font-size: 14px; color: #3E4642">With Touseef · 50 minutes · first session (free)</span>
-        <div style="display: flex; gap: 8px; flex-wrap: wrap"><button type="button" disabled style="padding: 10px 16px; border-radius: 999px; border: 0; background: #1E2522; color: #FFFFFF; font-size: 14px; font-weight: 600">Join (opens 10 min before)</button><button type="button" style="padding: 10px 16px; border-radius: 999px; border: 1px solid #A9C3B4; background: transparent; font-size: 14px; font-weight: 600">Reschedule or cancel</button></div>
-        <span style="font-size: 12px; color: #3E4642">Free cancellation until Tue 06:00 (4 hours before).</span>
+        <span style="font-size: 12px; font-weight: 700; letter-spacing: .6px; text-transform: uppercase; color: #2F5D50">Upcoming sessions</span>
+        <sc-if value="{{noUpcoming}}" hint-placeholder-val="{{ false }}"><span style="font-size: 15px; line-height: 1.55">No sessions booked yet. Your first session is free.</span><a href="book-a-session.html" style="align-self: flex-start; padding: 10px 16px; border-radius: 999px; font-size: 14px; font-weight: 600; cursor: pointer; background: #1E2522; color: #FFFFFF; text-decoration: none">Book now</a></sc-if>
+        <sc-for list="{{upcoming}}" as="b" hint-placeholder-count="1"><div style="display: flex; flex-direction: column; gap: 8px; padding-bottom: 10px; border-bottom: 1px solid #A9C3B4">
+          <strong style="font-size: 19px">{{b.when}}</strong>
+          <span style="font-size: 14px; color: #3E4642">With {{b.tname}} · 50 minutes · {{b.price}}</span>
+          <div style="display: flex; gap: 8px; flex-wrap: wrap"><button type="button" disabled style="padding: 10px 16px; border-radius: 999px; font-size: 14px; font-weight: 600; cursor: pointer; border: 0; background: #1E2522; color: #FFFFFF; opacity: .55">Join (opens 10 min before)</button><a href="book-a-session.html" onClick="{{b.reschedule}}" style="padding: 10px 16px; border-radius: 999px; font-size: 14px; font-weight: 600; cursor: pointer; border: 1px solid #A9C3B4; color: #1F2522; text-decoration: none">Reschedule</a><button type="button" onClick="{{b.askCancel}}" style="padding: 10px 16px; border-radius: 999px; font-size: 14px; font-weight: 600; cursor: pointer; border: 1px solid #A9C3B4; background: transparent; color: #1F2522">Cancel</button></div>
+          <span style="font-size: 12px; color: #3E4642">{{b.policy}}</span>
+          <sc-if value="{{b.confirming}}" hint-placeholder-val="{{ false }}"><div role="alertdialog" style="padding: 12px 14px; border-radius: 14px; background: #FFFFFF; display: flex; flex-direction: column; gap: 8px"><span style="font-size: 14px; line-height: 1.5">{{b.cancelMsg}}</span><div style="display: flex; gap: 8px"><button type="button" onClick="{{b.doCancel}}" style="padding: 10px 16px; border-radius: 999px; font-size: 14px; font-weight: 600; cursor: pointer; border: 0; background: #9B3B2A; color: #FFFFFF">Yes, cancel</button><button type="button" onClick="{{b.keep}}" style="padding: 10px 16px; border-radius: 999px; font-size: 14px; font-weight: 600; cursor: pointer; border: 1px solid #D3C9B8; background: #FFFFFF">Keep it</button></div></div></sc-if>
+        </div></sc-for>
+        <span style="font-size: 12px; color: #3E4642">Video calls open from here on the live site. They aren’t part of this preview.</span>
       </section>
       <section style="padding: 22px; border-radius: 24px; background: #FFFFFF; display: flex; flex-direction: column; gap: 10px">
         <span style="font-size: 12px; font-weight: 700; letter-spacing: .6px; text-transform: uppercase; color: #2F5D50">How is your heart today?</span>
-        <div style="display: flex; gap: 8px; flex-wrap: wrap"><sc-for list="{{moods}}" as="m" hint-placeholder-count="5"><span style="padding: 8px 12px; border-radius: 999px; background: {{m.bg}}; font-size: 13px; font-weight: 600">{{m.t}}</span></sc-for></div>
-        <span style="font-size: 13px; color: #5F6662">Your check-ins are private. Your therapist sees them only if you choose to share.</span>
+        <div style="display: flex; gap: 8px; flex-wrap: wrap"><sc-for list="{{moods}}" as="m" hint-placeholder-count="5"><button type="button" onClick="{{m.pick}}" aria-pressed="{{m.on}}" style="padding: 8px 12px; border-radius: 999px; border: 2px solid {{m.ring}}; background: {{m.bg}}; font-size: 13px; font-weight: 600; cursor: pointer">{{m.t}}</button></sc-for></div>
+        <span style="font-size: 13px; color: #5F6662">{{moodNote}}</span>
       </section>
-      <section style="padding: 22px; border-radius: 24px; background: #FFFFFF; display: flex; gap: 14px; align-items: center">
-        <img src="assets/img/empty-a.webp" alt="" width="96" height="96" style="width: 96px; height: 96px; object-fit: cover; border-radius: 18px">
-        <span style="display: flex; flex-direction: column; gap: 4px"><strong style="font-size: 16px">No past sessions yet</strong><span style="font-size: 13px; line-height: 1.5; color: #5F6662">Your history and receipts will appear here after your first session.</span></span>
+      <section style="padding: 22px; border-radius: 24px; background: #FFFFFF; display: flex; flex-direction: column; gap: 10px">
+        <span style="font-size: 12px; font-weight: 700; letter-spacing: .6px; text-transform: uppercase; color: #2F5D50">My preferences</span>
+        <span style="font-size: 14px; line-height: 1.55; color: #3E4642">{{prefLine}}</span>
+        <div style="display: flex; gap: 8px; flex-wrap: wrap"><a href="sign-in.html" onClick="{{editPrefs}}" style="padding: 10px 16px; border-radius: 999px; font-size: 14px; font-weight: 600; cursor: pointer; border: 1px solid #D3C9B8; color: #1F2522; text-decoration: none">Edit preferences</a><a href="therapists.html" onClick="{{seeMatches}}" style="padding: 10px 16px; border-radius: 999px; font-size: 14px; font-weight: 600; cursor: pointer; border: 1px solid #D3C9B8; color: #1F2522; text-decoration: none">See my matches</a></div>
       </section>
     </div>
 
-    <section aria-label="Messages with Touseef" style="padding: 22px; border-radius: 24px; background: #FFFFFF; box-shadow: 0 1px 2px rgba(40,30,10,.04), 0 10px 28px rgba(40,30,10,.07); display: flex; flex-direction: column; gap: 14px">
+    <section aria-label="Messages with {{tname}}" style="padding: 22px; border-radius: 24px; background: #FFFFFF; box-shadow: 0 1px 2px rgba(40,30,10,.04), 0 10px 28px rgba(40,30,10,.07); display: flex; flex-direction: column; gap: 14px">
       <div style="display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; align-items: center">
-        <strong style="font-size: 18px">Messages with Touseef</strong>
+        <strong style="font-size: 18px">Messages with {{tname}}</strong>
         <span style="font-size: 12px; font-weight: 600; color: #2F5D50">Private · personal details are blocked · no files</span>
       </div>
-      <ol style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 10px; max-height: 300px; overflow-y: auto">
+      <ol id="msglog" style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 10px; max-height: 300px; overflow-y: auto">
         <sc-for list="{{msgs}}" as="m" hint-placeholder-count="3">
           <li style="align-self: {{m.side}}; max-width: 72%; padding: 11px 14px; border-radius: 16px; background: {{m.bg}}; color: {{m.ink}}; font-size: 15px; line-height: 1.5">{{m.text}}<span style="display: block; margin-top: 4px; font-size: 11px; opacity: .7">{{m.meta}}</span></li>
         </sc-for>
@@ -82,16 +97,19 @@ textarea{font:inherit}
 
     <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px">
       <section style="padding: 22px; border-radius: 24px; background: #FFFFFF; display: flex; flex-direction: column; gap: 10px">
-        <strong style="font-size: 17px">Receipts</strong>
-        <span style="font-size: 14px; color: #5F6662">Downloadable PDF receipts appear here after each paid session.</span>
+        <strong style="font-size: 17px">Sessions &amp; receipts</strong>
+        <sc-if value="{{noHistory}}" hint-placeholder-val="{{ true }}"><span style="font-size: 14px; color: #5F6662">Your past and cancelled sessions, with receipts for paid ones, appear here.</span></sc-if>
+        <ul style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 8px"><sc-for list="{{history}}" as="h" hint-placeholder-count="2"><li style="display: flex; justify-content: space-between; gap: 10px; padding: 10px 12px; border-radius: 12px; background: #FAF7F2; font-size: 14px"><span><strong>{{h.when}}</strong> · {{h.tname}}<span style="display: block; font-size: 12px; color: #5F6662">{{h.status}}</span></span><span style="font-weight: 600">{{h.amount}}</span></li></sc-for></ul>
       </section>
       <section style="padding: 22px; border-radius: 24px; background: #FFFFFF; display: flex; flex-direction: column; gap: 10px">
         <strong style="font-size: 17px">My data</strong>
         <span style="font-size: 14px; line-height: 1.5; color: #5F6662">Your data is encrypted and never sold. You’re in control.</span>
-        <div style="display: flex; gap: 8px; flex-wrap: wrap"><button type="button" style="padding: 10px 14px; border-radius: 999px; border: 1px solid #D3C9B8; background: #FFFFFF; font-size: 14px; font-weight: 600">Download my data</button><button type="button" style="padding: 10px 14px; border-radius: 999px; border: 1px solid #D3C9B8; background: #FFFFFF; font-size: 14px; font-weight: 600">Manage consents</button><button type="button" style="padding: 10px 14px; border-radius: 999px; border: 1px solid #E8B4A6; background: #FFFFFF; color: #9B3B2A; font-size: 14px; font-weight: 600">Delete my account</button></div>
-        <span style="font-size: 12px; color: #5F6662">Questions or complaints? Write to our grievance officer from Settings.</span>
+        <div style="display: flex; gap: 8px; flex-wrap: wrap"><a href="{{dataUrl}}" download="my-shura-data.json" style="padding: 10px 16px; border-radius: 999px; font-size: 14px; font-weight: 600; cursor: pointer; border: 1px solid #D3C9B8; background: #FFFFFF; color: #1F2522; text-decoration: none">Download my data</a><a href="sign-in.html" onClick="{{editPrefs}}" style="padding: 10px 16px; border-radius: 999px; font-size: 14px; font-weight: 600; cursor: pointer; border: 1px solid #D3C9B8; background: #FFFFFF; color: #1F2522; text-decoration: none">Manage preferences</a><button type="button" onClick="{{askDelete}}" style="padding: 10px 16px; border-radius: 999px; font-size: 14px; font-weight: 600; cursor: pointer; border: 1px solid #E8B4A6; background: #FFFFFF; color: #9B3B2A">Delete my account</button></div>
+        <sc-if value="{{confirmDelete}}" hint-placeholder-val="{{ false }}"><div role="alertdialog" style="padding: 12px 14px; border-radius: 14px; background: #F7DECF; display: flex; flex-direction: column; gap: 8px"><span style="font-size: 14px; line-height: 1.5">This deletes your account, sessions, messages and goals from this device. It can’t be undone.</span><div style="display: flex; gap: 8px"><button type="button" onClick="{{doDelete}}" style="padding: 10px 16px; border-radius: 999px; font-size: 14px; font-weight: 600; cursor: pointer; border: 0; background: #9B3B2A; color: #FFFFFF">Delete everything</button><button type="button" onClick="{{keepAccount}}" style="padding: 10px 16px; border-radius: 999px; font-size: 14px; font-weight: 600; cursor: pointer; border: 1px solid #D3C9B8; background: #FFFFFF">Keep my account</button></div></div></sc-if>
+        <span style="font-size: 12px; color: #5F6662">Questions or complaints? Write to grievance@shura.health.</span>
       </section>
     </div>
+    </sc-if>
   </main>
 </div>
 <footer style="border-top: 1px solid #E2D9CA; background: #FBF8F3; color: #3E4642; font-family: Inter, system-ui, sans-serif">
@@ -135,6 +153,29 @@ textarea{font:inherit}
 </template>
 <script type="text/plain" id="dc-logic">
 // sakina:start
+// ---- Shura demo store: everything is kept in this browser only ----
+const SHURA = (() => {
+  const g = (k, d) => { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch (e) { return d; } };
+  const s = (k, v) => { try { if (v === null || v === undefined) localStorage.removeItem(k); else localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} };
+  const THER = [
+    { id: 'touseef', name: 'Touseef', role: 'Licensed therapist · Online', line: 'Supports clients with CBT through faith-centered care.', img: 'assets/img/therapist-brother.webp', fee: 1200, gender: 'Brother', chips: ['CBT', 'English', '50-minute sessions'] },
+    { id: 'sister', name: 'Sister therapist (sample)', role: 'Sample profile · Online', line: 'Family, child and couple support with faith-sensitive care.', img: 'assets/img/therapist-sister.webp', fee: 1500, gender: 'Sister', chips: ['Family', 'Arabic', '50-minute sessions'] }
+  ];
+  const api = {
+    get: g, set: s, therapists: THER,
+    therapist: (id) => THER.find(x => x.id === id || x.name === id) || THER[0],
+    user: () => { const u = g('shura.user', null); return u && u.signedIn !== false ? u : null; },
+    profile: () => g('shura.user', null),
+    saveUser: (u) => s('shura.user', u ? Object.assign({}, u, { signedIn: true }) : u),
+    signOut: () => { const u = g('shura.user', null); if (u) s('shura.user', Object.assign({}, u, { signedIn: false })); },
+    bookings: () => g('shura.bookings', []),
+    saveBookings: (b) => s('shura.bookings', b),
+    upcoming: () => g('shura.bookings', []).filter(b => b.status === 'booked' && new Date(b.start).getTime() > Date.now() - 50 * 60000).sort((a, b) => new Date(a.start) - new Date(b.start)),
+    go: (href) => { try { window.location.href = href; } catch (e) {} }
+  };
+  return api;
+})();
+
 // ---- Sakina: quick-answer assistant (built-in answers, no network) ----
 function sakinaVals(c) {
   const S = c.state || {};
@@ -200,10 +241,7 @@ function sakinaVals(c) {
 class Component extends DCLogic {
   constructor(p) {
     super(p);
-    this.state = { draft: '', sent: [
-      { me: false, text: 'Assalāmu ʿalaykum Aisha, looking forward to our session on Tuesday. Is there anything you’d like me to know beforehand?', meta: 'Touseef · Sat 18:02' },
-      { me: true, text: 'Wa ʿalaykum as-salām. I’ve been anxious about exams and not sleeping well.', meta: 'You · Sat 18:20' }
-    ] };
+    this.state = { draft: '', tick: 0, cancelId: null, confirmDelete: false, flash: '' };
   }
   check(t) {
     const words = (t.toLowerCase().match(/\b(zero|one|two|three|four|five|six|seven|eight|nine|oh)\b/g) || []).length;
@@ -221,19 +259,63 @@ class Component extends DCLogic {
     return '';
   }
   renderVals() {
-    const d = this.state.draft;
+    const S = this.state, U = SHURA.user();
+    const bump = (extra) => this.setState(Object.assign({ tick: S.tick + 1 }, extra || {}));
+    const loc = (() => { try { return navigator.language || 'en-GB'; } catch (e) { return 'en-GB'; } })();
+    const whenOf = (d) => d.toLocaleDateString(loc, { weekday: 'short', day: 'numeric', month: 'short' }) + ' · ' + d.toLocaleTimeString(loc, { hour: '2-digit', minute: '2-digit' });
+    const all = SHURA.bookings();
+    const up = SHURA.upcoming();
+    const now = Date.now();
+    const d = S.draft;
     const why = this.check(d);
     const crisisRe = /\b(kill myself|suicide|end it all|end my life|want to die|self[- ]harm|hurt myself)\b/i;
-    const crisis = crisisRe.test(d) || this.state.sent.some(m => m.me && crisisRe.test(m.text));
-    const NAVTO = { 'My sessions': 'book-a-session.html', 'Calm Corner': 'calm-corner.html' };
-    const nav = ['Home', 'My sessions', 'Messages', 'Calm Corner', 'Receipts', 'My data', 'Settings'].map((t, i) => ({ t, href: NAVTO[t] || 'my-space.html', bg: i === 0 ? '#DCE8DF' : 'transparent', ink: i === 0 ? '#2F5D50' : '#3E4642' }));
-    const moods = [['Grateful', '#F3E6CF'], ['Calm', '#DCE8DF'], ['Anxious', '#F7DECF'], ['Sad', '#DAE6F4'], ['Overwhelmed', '#E6E0F3']].map(m => ({ t: m[0], bg: m[1] }));
-    const msgs = this.state.sent.map(m => ({ text: m.text, meta: m.meta, side: m.me ? 'flex-end' : 'flex-start', bg: m.me ? '#2F5D50' : '#F1ECE3', ink: m.me ? '#FFFFFF' : '#1F2522' }));
+    const tname = up.length ? up[0].tname : (all.length ? all[all.length - 1].tname : 'Touseef');
+    const mkey = 'shura.msgs';
+    const stored = SHURA.get(mkey, null) || [{ me: false, text: 'Assalāmu ʿalaykum' + (U && U.name ? ' ' + U.name.split(' ')[0] : '') + ', welcome to Shura. You can message me here any time before our session. I usually reply within a day.', meta: tname + ' · welcome' }];
+    const crisis = crisisRe.test(d) || stored.some(m => m.me && crisisRe.test(m.text));
+    const NAVTO = { 'Home': 'my-space.html', 'My sessions': 'book-a-session.html', 'Calm Corner': 'calm-corner.html', 'Therapists': 'therapists.html', 'Help': 'help.html' };
+    const nav = ['Home', 'My sessions', 'Therapists', 'Calm Corner', 'Help'].map((t, i) => ({ t, href: NAVTO[t], bg: i === 0 ? '#DCE8DF' : 'transparent', ink: i === 0 ? '#2F5D50' : '#3E4642' }));
+    const today = new Date().toDateString();
+    const moodsLog = SHURA.get('shura.moods', {});
+    const MOODS = [['Grateful', '#F3E6CF'], ['Calm', '#DCE8DF'], ['Anxious', '#F7DECF'], ['Sad', '#DAE6F4'], ['Overwhelmed', '#E6E0F3']];
+    const moods = MOODS.map(([t, bg]) => { const on = moodsLog[today] === t; return { t, bg, on: on ? 'true' : 'false', ring: on ? '#2F5D50' : 'transparent', pick: () => { moodsLog[today] = t; SHURA.set('shura.moods', moodsLog); bump(); } }; });
+    const moodNote = moodsLog[today] ? 'Saved: you’re feeling ' + moodsLog[today].toLowerCase() + ' today. Only you can see this.' : 'Your check-ins are private. Your therapist sees them only if you choose to share.';
+    const msgs = stored.map(m => ({ text: m.text, meta: m.meta, side: m.me ? 'flex-end' : 'flex-start', bg: m.me ? '#2F5D50' : '#F1ECE3', ink: m.me ? '#FFFFFF' : '#1F2522' }));
+    const scrollMsgs = () => setTimeout(() => { try { const l = document.getElementById('msglog'); if (l) l.scrollTop = l.scrollHeight; } catch (e) {} }, 40);
+    const upcoming = up.map(b => {
+      const st = new Date(b.start), hrs = (st.getTime() - now) / 3600000, late = hrs < 4;
+      const cutoff = new Date(st.getTime() - 4 * 3600000);
+      return { when: whenOf(st), tname: b.tname, price: b.free ? 'first session (free)' : 'paid ' + b.feeText,
+        policy: late ? 'Less than 4 hours to go: cancelling now is not refunded.' : 'Free cancellation until ' + whenOf(cutoff) + ' (4 hours before).',
+        confirming: S.cancelId === b.id,
+        cancelMsg: late ? (b.free ? 'Cancel this session? It’s less than 4 hours away, so your free session will count as used.' : 'Cancel this session? It’s less than 4 hours away, so it can’t be refunded.') : (b.free ? 'Cancel this free session? You can book another free one any time.' : 'Cancel this session? You’ll get a full refund of ' + b.feeText + ' in 5–7 business days.'),
+        askCancel: () => this.setState({ cancelId: b.id }), keep: () => this.setState({ cancelId: null }),
+        doCancel: () => { SHURA.saveBookings(all.map(x => x.id === b.id ? Object.assign({}, x, { status: 'cancelled', lateCancel: late, refunded: !late && !b.free }) : x)); bump({ cancelId: null, flash: 'Session cancelled.' + (!late && !b.free ? ' Your refund is on its way.' : '') }); },
+        reschedule: () => { SHURA.saveBookings(all.map(x => x.id === b.id ? Object.assign({}, x, { status: 'rescheduled' }) : x)); SHURA.set('shura.pick', b.tid); } };
+    });
+    const hist = all.filter(b => b.status !== 'booked' || new Date(b.start).getTime() < now - 50 * 60000).slice().reverse();
+    const history = hist.map(b => ({ when: whenOf(new Date(b.start)), tname: b.tname, status: b.status === 'cancelled' ? (b.refunded ? 'Cancelled · refunded' : b.lateCancel ? 'Cancelled late · not refunded' : 'Cancelled') : b.status === 'rescheduled' ? 'Moved to a new time' : 'Completed', amount: b.status === 'cancelled' && b.refunded ? 'Refunded' : (b.free ? 'Free' : b.feeText) }));
+    const P = (U && U.prefs) || {};
+    const prefLine = U ? [(P.topics || []).slice(0, 3).join(', ') || 'No concerns shared', P.approach, P.pref && P.pref !== 'No preference' ? P.pref + ' therapist' : 'Any therapist', (P.langs || []).join(', ')].filter(Boolean).join(' · ') : '';
+    let dataUrl = '#';
+    try { dataUrl = 'data:application/json;charset=utf-8,' + encodeURIComponent(JSON.stringify({ account: U, bookings: all, messages: stored, moods: moodsLog, goals: SHURA.get('shura.goals', null) }, null, 2)); } catch (e) {}
     return {
-      nav, moods, msgs, draft: d, crisis, blocked: !!why, blockReason: why,
+      signedIn: !!U, signedOut: !U, hello: 'Assalāmu ʿalaykum, ' + (U ? (U.name || '').split(' ')[0] : ''), flash: S.flash,
+      nav, moods, moodNote, msgs, tname, draft: d, crisis, blocked: !!why, blockReason: why,
+      upcoming, noUpcoming: up.length === 0, history, noHistory: history.length === 0, prefLine, dataUrl,
       inputBorder: why ? '#C9964A' : '#D3C9B8', cantSend: !!why || !d.trim(),
       onType: (e) => this.setState({ draft: e.target.value }),
-      send: () => { if (why || !d.trim()) return; this.setState({ sent: this.state.sent.concat([{ me: true, text: d.trim(), meta: 'You · now' }]), draft: '' }); }
+      send: () => {
+        if (why || !d.trim()) return;
+        const t = new Date().toLocaleTimeString(loc, { hour: '2-digit', minute: '2-digit' });
+        const list = stored.concat([{ me: true, text: d.trim(), meta: 'You · ' + t }]);
+        SHURA.set(mkey, list); bump({ draft: '' }); scrollMsgs();
+        setTimeout(() => { const l2 = (SHURA.get(mkey, []) || []).concat([{ me: false, text: crisisRe.test(d) ? 'Thank you for telling me. Your safety matters most: if you might act on these thoughts, please call your local emergency number now. I’ll reach out to you as soon as I can.' : 'JazākAllāhu khayran for sharing this. I’ve read it, and we can talk it through in our session.', meta: tname + ' · automatic demo reply' }]); SHURA.set(mkey, l2); this.setState({ tick: this.state.tick + 1 }); scrollMsgs(); }, 1500);
+      },
+      signOut: () => { SHURA.signOut(); SHURA.go('index.html'); },
+      editPrefs: () => SHURA.set('shura.editPrefs', true), seeMatches: () => SHURA.set('shura.matchNext', true),
+      confirmDelete: S.confirmDelete, askDelete: () => this.setState({ confirmDelete: true }), keepAccount: () => this.setState({ confirmDelete: false }),
+      doDelete: () => { ['shura.user', 'shura.bookings', 'shura.msgs', 'shura.moods', 'shura.goals', 'shura.garden', 'shura.pick', 'shura.matchNext', 'shura.returnTo', 'shura.pendingBooking'].forEach(k => SHURA.set(k, null)); SHURA.go('index.html'); }
     };
   }
 }

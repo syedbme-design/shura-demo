@@ -19,7 +19,7 @@ input,select{font:inherit}
 <script src="assets/dc-lite.js" defer></script>
 </head>
 <body>
-<div class="demo-bar" role="note">Design demo · sample content · sign-in, booking and payments are not live</div>
+<div class="demo-bar" role="note">Preview · everything works in your browser, but no real accounts, payments or video calls are created</div>
 <div id="dc-root"></div>
 <template id="dc">
 
@@ -27,10 +27,10 @@ input,select{font:inherit}
 <div style="flex: 1 0 auto; background: #F4EFE8; color: #1F2522; font-family: Inter, system-ui, sans-serif; display: flex; flex-wrap: wrap">
   <div style="flex: 1 1 520px; min-width: 0; position: relative; min-height: 420px">
     <img src="assets/img/signin-door.webp" alt="A carved wooden door stands open in an arched doorway, with warm lantern light inside" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 45%">
-    <div style="position: absolute; left: 28px; top: 24px; display: flex; align-items: center; gap: 10px; padding: 8px 14px 8px 8px; border-radius: 999px; background: rgba(244,239,232,.9)">
+    <a href="index.html" aria-label="Back to the Shura website" style="position: absolute; left: 28px; top: 24px; display: flex; align-items: center; gap: 10px; padding: 8px 14px 8px 8px; border-radius: 999px; background: rgba(244,239,232,.9); color: #1F2522; text-decoration: none">
       <span style="display: inline-flex; flex-direction: column; align-items: center; gap: 2px"><img src="assets/img/logo-mark.png" alt="Shura" width="50" height="34" style="display: block; width: 50px; height: 34px"><span aria-hidden="true" style="font-family: Lora, serif; font-size: 11px; font-weight: 600; letter-spacing: 4px; padding-left: 4px; color: #1F2522">SHURA</span></span>
-      
-    </div>
+      <span style="font-size: 13px; font-weight: 600">← Back to website</span>
+    </a>
     <div style="position: absolute; left: 28px; right: 28px; bottom: 28px; padding: 22px 24px; border-radius: 22px; background: rgba(30,37,34,.72); color: #F4EFE8; display: flex; flex-direction: column; gap: 6px">
       <span style="font-family: Lora, serif; font-style: italic; font-size: 18px; line-height: 1.5">“Unquestionably, by the remembrance of Allāh hearts are assured.”</span>
       <span style="font-size: 12px; letter-spacing: .6px; text-transform: uppercase; color: #EDB766">Ar-Raʿd 13:28 · Saheeh International</span>
@@ -46,24 +46,48 @@ input,select{font:inherit}
       <section style="display: flex; flex-direction: column; gap: 16px">
         <h1 style="margin: 0; font-family: Lora, serif; font-size: 36px; font-weight: 600">Assalāmu ʿalaykum</h1>
         <p style="margin: 0; font-size: 16px; line-height: 1.6; color: #3E4642">Sign in or create your private account. It takes a minute.</p>
-        <button type="button" onClick="{{next}}" style="padding: 15px; border-radius: 14px; border: 1px solid #D3C9B8; background: #FFFFFF; display: flex; gap: 10px; justify-content: center; align-items: center; font-size: 16px; font-weight: 600; color: #1F2522"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M21.6 12.2c0-.7-.1-1.4-.2-2H12v3.8h5.4a4.6 4.6 0 0 1-2 3v2.5h3.2c1.9-1.7 3-4.3 3-7.3z" fill="#4285F4"></path><path d="M12 22c2.7 0 5-.9 6.6-2.4l-3.2-2.5c-.9.6-2 1-3.4 1-2.6 0-4.8-1.8-5.6-4.1H3.1v2.6A10 10 0 0 0 12 22z" fill="#34A853"></path><path d="M6.4 14a6 6 0 0 1 0-3.9V7.5H3.1a10 10 0 0 0 0 9z" fill="#FBBC05"></path><path d="M12 6c1.5 0 2.8.5 3.9 1.5l2.9-2.9A10 10 0 0 0 3.1 7.5L6.4 10C7.2 7.8 9.4 6 12 6z" fill="#EA4335"></path></svg>Continue with Google</button>
+        <button type="button" onClick="{{gOpen}}" style="padding: 15px; border-radius: 14px; border: 1px solid #D3C9B8; background: #FFFFFF; display: flex; gap: 10px; justify-content: center; align-items: center; font-size: 16px; font-weight: 600; color: #1F2522"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M21.6 12.2c0-.7-.1-1.4-.2-2H12v3.8h5.4a4.6 4.6 0 0 1-2 3v2.5h3.2c1.9-1.7 3-4.3 3-7.3z" fill="#4285F4"></path><path d="M12 22c2.7 0 5-.9 6.6-2.4l-3.2-2.5c-.9.6-2 1-3.4 1-2.6 0-4.8-1.8-5.6-4.1H3.1v2.6A10 10 0 0 0 12 22z" fill="#34A853"></path><path d="M6.4 14a6 6 0 0 1 0-3.9V7.5H3.1a10 10 0 0 0 0 9z" fill="#FBBC05"></path><path d="M12 6c1.5 0 2.8.5 3.9 1.5l2.9-2.9A10 10 0 0 0 3.1 7.5L6.4 10C7.2 7.8 9.4 6 12 6z" fill="#EA4335"></path></svg>Continue with Google</button>
         <div style="display: flex; align-items: center; gap: 12px; color: #5F6662; font-size: 13px"><span style="flex: 1; height: 1px; background: #D3C9B8"></span>or use your email<span style="flex: 1; height: 1px; background: #D3C9B8"></span></div>
         <label for="em" style="font-size: 14px; font-weight: 600">Email address</label>
-        <input id="em" type="email" autocomplete="email" placeholder="you@example.com" style="padding: 14px 16px; border-radius: 14px; border: 1px solid #D3C9B8; background: #FFFFFF; font-size: 16px">
-        <button type="button" onClick="{{next}}" style="padding: 15px; border-radius: 14px; border: 0; background: #1E2522; color: #FFFFFF; font-size: 16px; font-weight: 600">Send me a sign-in code</button>
+        <input id="em" type="email" autocomplete="email" placeholder="you@example.com" value="{{email}}" onInput="{{setEmail}}" onKeyDown="{{emailKey}}" aria-describedby="em-err" style="padding: 14px 16px; border-radius: 14px; border: 1px solid #D3C9B8; background: #FFFFFF; font-size: 16px">
+        <span id="em-err" role="alert" style="font-size: 14px; font-weight: 600; color: #B3462F">{{emErr}}</span>
+        <button type="button" onClick="{{sendCode}}" style="padding: 15px; border-radius: 14px; border: 0; background: #1E2522; color: #FFFFFF; font-size: 16px; font-weight: 600">Send me a sign-in code</button>
         <p style="margin: 0; font-size: 13px; line-height: 1.6; color: #5F6662">No passwords to remember. We’ll email a 6-digit code that works for 10 minutes. Therapists and admins sign in here too, using the account from their invite email.</p>
+        <sc-if value="{{gDlg}}" hint-placeholder-val="{{ false }}">
+          <div role="dialog" aria-modal="true" aria-labelledby="g-title" style="position: fixed; inset: 0; z-index: 90; background: rgba(20,26,24,.55); display: flex; align-items: center; justify-content: center; padding: 20px">
+            <div style="width: 420px; max-width: 100%; padding: 26px; border-radius: 22px; background: #FBF8F3; color: #1F2522; display: flex; flex-direction: column; gap: 12px; box-shadow: 0 24px 60px rgba(0,0,0,.3)">
+              <span style="align-self: flex-start; padding: 4px 10px; border-radius: 999px; background: #F3E6CF; color: #7A5A20; font-size: 12px; font-weight: 700; letter-spacing: .4px; text-transform: uppercase">Demo sign-in</span>
+              <h2 id="g-title" style="margin: 0; font-family: Lora, serif; font-size: 24px">Continue with your Google account</h2>
+              <p style="margin: 0; font-size: 14px; line-height: 1.6; color: #3E4642">On the live site this opens Google’s own secure sign-in window, and Shura never sees your password. In this preview, type the name and Gmail address you’d like to use. Never enter a password here.</p>
+              <label for="g-name" style="font-size: 14px; font-weight: 600">Name</label>
+              <input id="g-name" type="text" autocomplete="name" value="{{gName}}" onInput="{{setGName}}" style="padding: 14px 16px; border-radius: 14px; border: 1px solid #D3C9B8; background: #FFFFFF; font-size: 16px">
+              <label for="g-mail" style="font-size: 14px; font-weight: 600">Gmail address</label>
+              <input id="g-mail" type="email" autocomplete="email" placeholder="name@gmail.com" value="{{gMail}}" onInput="{{setGMail}}" onKeyDown="{{gKey}}" style="padding: 14px 16px; border-radius: 14px; border: 1px solid #D3C9B8; background: #FFFFFF; font-size: 16px">
+              <span role="alert" style="font-size: 14px; font-weight: 600; color: #B3462F">{{gErr}}</span>
+              <div style="display: flex; gap: 10px">
+                <button type="button" onClick="{{gCancel}}" style="padding: 13px 18px; border-radius: 14px; border: 1px solid #D3C9B8; background: #FFFFFF; color: #1F2522; font-size: 15px; font-weight: 600">Cancel</button>
+                <button type="button" onClick="{{gGo}}" style="flex: 1; padding: 13px; border-radius: 14px; border: 0; background: #1E2522; color: #FFFFFF; font-size: 15px; font-weight: 600">Continue</button>
+              </div>
+            </div>
+          </div>
+        </sc-if>
+        <sc-if value="{{signedInAs}}" hint-placeholder-val="{{ false }}">
+          <div style="padding: 14px 16px; border-radius: 14px; background: #DCE8DF; font-size: 14px; line-height: 1.6">You’re already signed in as <strong>{{currentName}}</strong>. <a href="my-space.html" style="font-weight: 600">Go to My space</a> or <button type="button" onClick="{{signOutHere}}" style="padding: 0; border: 0; background: transparent; color: #2F5D50; font-weight: 600; text-decoration: underline; cursor: pointer">sign out</button>.</div>
+        </sc-if>
       </section>
     </sc-if>
 
     <sc-if value="{{is.code}}" hint-placeholder-val="{{ false }}">
       <section style="display: flex; flex-direction: column; gap: 16px">
         <h1 style="margin: 0; font-family: Lora, serif; font-size: 32px; font-weight: 600">Check your email</h1>
-        <p style="margin: 0; font-size: 16px; line-height: 1.6; color: #3E4642">We sent a 6-digit code to <strong>you@example.com</strong>. The email’s subject is just “Your Shura sign-in code”.</p>
+        <p style="margin: 0; font-size: 16px; line-height: 1.6; color: #3E4642">We sent a 6-digit code to <strong>{{email}}</strong>. The email’s subject is just “Your Shura sign-in code”.</p>
         <fieldset style="margin: 0; padding: 0; border: 0; display: flex; gap: 10px">
           <legend style="font-size: 14px; font-weight: 600; margin-bottom: 10px">Sign-in code</legend>
-          <sc-for list="{{codeBoxes}}" as="c" hint-placeholder-count="6"><input aria-label="{{c}}" inputmode="numeric" maxlength="1" style="width: 52px; height: 60px; border-radius: 14px; border: 1px solid #D3C9B8; background: #FFFFFF; text-align: center; font-size: 24px; font-weight: 600"></sc-for>
+          <sc-for list="{{codeBoxes}}" as="c" hint-placeholder-count="6"><input aria-label="{{c.label}}" inputmode="numeric" maxlength="1" value="{{c.v}}" onInput="{{c.type}}" style="width: 52px; height: 60px; border-radius: 14px; border: 1px solid #D3C9B8; background: #FFFFFF; text-align: center; font-size: 24px; font-weight: 600"></sc-for>
         </fieldset>
-        <button type="button" onClick="{{next}}" style="padding: 15px; border-radius: 14px; border: 0; background: #1E2522; color: #FFFFFF; font-size: 16px; font-weight: 600">Verify and continue</button>
+        <span style="font-size: 13px; padding: 10px 12px; border-radius: 12px; background: #F3E6CF; color: #5A4520">Demo: no email is sent. Type any 6 digits.</span>
+        <span role="alert" style="font-size: 14px; font-weight: 600; color: #B3462F">{{codeErr}}</span>
+        <button type="button" onClick="{{verify}}" style="padding: 15px; border-radius: 14px; border: 0; background: #1E2522; color: #FFFFFF; font-size: 16px; font-weight: 600">Verify and continue</button>
         <span style="font-size: 13px; color: #5F6662">Didn’t get it? You can resend in 0:45. After 5 wrong tries, sign-in pauses for 15 minutes.</span>
       </section>
     </sc-if>
@@ -72,7 +96,7 @@ input,select{font:inherit}
       <section style="display: flex; flex-direction: column; gap: 14px">
         <h1 style="margin: 0; font-family: Lora, serif; font-size: 32px; font-weight: 600">A little about you</h1>
         <label for="nm" style="font-size: 14px; font-weight: 600">How should we call you?</label>
-        <input id="nm" type="text" autocomplete="nickname" placeholder="A first name or nickname is enough" style="padding: 14px 16px; border-radius: 14px; border: 1px solid #D3C9B8; background: #FFFFFF; font-size: 16px">
+        <input id="nm" type="text" autocomplete="nickname" placeholder="A first name or nickname is enough" value="{{name}}" onInput="{{setName}}" style="padding: 14px 16px; border-radius: 14px; border: 1px solid #D3C9B8; background: #FFFFFF; font-size: 16px">
         <span style="font-size: 14px; font-weight: 600">Date of birth</span>
         <div style="display: flex; gap: 10px; flex-wrap: wrap">
           <button type="button" onClick="{{setAdult}}" aria-pressed="{{adultOn}}" style="flex: 1 1 160px; padding: 13px; border-radius: 14px; border: 2px solid {{adultRing}}; background: #FFFFFF; font-size: 15px; font-weight: 600; color: #1F2522">I am 18 or older</button>
@@ -80,9 +104,10 @@ input,select{font:inherit}
         </div>
         <span style="font-size: 12px; color: #5F6662">In the real form you enter your date of birth; we only keep whether you are under 18.</span>
         <div style="display: flex; flex-direction: column; gap: 10px; padding: 16px; border-radius: 16px; background: #FFFFFF">
-          <label style="display: flex; gap: 10px; font-size: 14px; line-height: 1.5"><input type="checkbox" style="width: 18px; height: 18px; margin-top: 2px; accent-color: #2F5D50"><span><strong>Privacy notice (required).</strong> I have read how Shura uses my data: encrypted, protected and never sold. <a href="help.html">Read it</a></span></label>
-          <label style="display: flex; gap: 10px; font-size: 14px; line-height: 1.5"><input type="checkbox" style="width: 18px; height: 18px; margin-top: 2px; accent-color: #2F5D50"><span><strong>Online therapy consent (required).</strong> I understand sessions are online, Shura is not an emergency service, and my therapist may act if my safety is at risk. <a href="help.html">Read it</a></span></label>
-                  </div>
+          <label style="display: flex; gap: 10px; font-size: 14px; line-height: 1.5"><input type="checkbox" checked="{{c1}}" onChange="{{tC1}}" style="width: 18px; height: 18px; margin-top: 2px; accent-color: #2F5D50"><span><strong>Privacy notice (required).</strong> I have read how Shura uses my data: encrypted, protected and never sold. <a href="help.html">Read it</a></span></label>
+          <label style="display: flex; gap: 10px; font-size: 14px; line-height: 1.5"><input type="checkbox" checked="{{c2}}" onChange="{{tC2}}" style="width: 18px; height: 18px; margin-top: 2px; accent-color: #2F5D50"><span><strong>Online therapy consent (required).</strong> I understand sessions are online, Shura is not an emergency service, and my therapist may act if my safety is at risk. <a href="help.html">Read it</a></span></label>
+        </div>
+        <span role="alert" style="font-size: 14px; font-weight: 600; color: #B3462F">{{aboutErr}}</span>
         <button type="button" onClick="{{afterAbout}}" style="padding: 15px; border-radius: 14px; border: 0; background: #1E2522; color: #FFFFFF; font-size: 16px; font-weight: 600">Continue</button>
       </section>
     </sc-if>
@@ -111,6 +136,7 @@ input,select{font:inherit}
         <p style="margin: 0 0 4px; font-size: 15px; line-height: 1.6; color: #3E4642">Choose as many as you like. This helps us suggest the right therapist. Only you and your therapist will see it.</p>
         <span style="font-size: 15px; font-weight: 600">Things on my mind</span>
         <div role="group" style="display: flex; gap: 8px; flex-wrap: wrap"><sc-for list="{{topics}}" as="c" hint-placeholder-count="6"><button type="button" onClick="{{c.pick}}" aria-pressed="{{c.on}}" style="padding: 10px 16px; border-radius: 999px; border: 1px solid {{c.border}}; background: {{c.bg}}; color: {{c.ink}}; font-size: 14px; font-weight: 600">{{c.mark}}{{c.t}}</button></sc-for></div>
+        <button type="button" onClick="{{toggleAll}}" aria-expanded="{{allExp}}" style="align-self: flex-start; padding: 0; border: 0; background: transparent; color: #2F5D50; font-size: 14px; font-weight: 600; text-decoration: underline; cursor: pointer">{{allLabel}}</button>
         <label for="oth" style="font-size: 15px; font-weight: 600">Something else? <span style="font-weight: 400; color: #5F6662">(optional)</span></label>
         <input id="oth" type="text" value="{{other}}" onInput="{{setOther}}" placeholder="In a few words" style="padding: 14px 16px; border-radius: 14px; border: 1px solid #D3C9B8; background: #FFFFFF; font-size: 16px">
         <span style="font-size: 15px; font-weight: 600">Have you spoken with a therapist or counsellor before?</span>
@@ -207,9 +233,9 @@ input,select{font:inherit}
         </dl>
         <span style="font-size: 13px; color: #5F6662">You can change any of this later in My space → Settings.</span>
         <div style="display: flex; gap: 12px; flex-wrap: wrap; align-items: center">
-          <a href="{{doneHref}}" style="padding: 15px 24px; border-radius: 999px; background: #1E2522; color: #FFFFFF; font-size: 16px; font-weight: 600; text-decoration: none">{{doneCta}}</a>
+          <a href="{{doneHref}}" onClick="{{finish}}" style="padding: 15px 24px; border-radius: 999px; background: #1E2522; color: #FFFFFF; font-size: 16px; font-weight: 600; text-decoration: none">{{doneCta}}</a>
           <button type="button" onClick="{{back}}" style="border: 0; background: transparent; color: #2F5D50; font-size: 14px; font-weight: 600; padding: 0">Edit my answers</button>
-          <button type="button" onClick="{{restart}}" style="border: 0; background: transparent; color: #2F5D50; font-size: 14px; font-weight: 600; padding: 0">Start this demo again</button>
+          <button type="button" onClick="{{restart}}" style="border: 0; background: transparent; color: #2F5D50; font-size: 14px; font-weight: 600; padding: 0">Sign out and start again</button>
         </div>
       </section>
     </sc-if>
@@ -258,6 +284,29 @@ input,select{font:inherit}
 </template>
 <script type="text/plain" id="dc-logic">
 // sakina:start
+// ---- Shura demo store: everything is kept in this browser only ----
+const SHURA = (() => {
+  const g = (k, d) => { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch (e) { return d; } };
+  const s = (k, v) => { try { if (v === null || v === undefined) localStorage.removeItem(k); else localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} };
+  const THER = [
+    { id: 'touseef', name: 'Touseef', role: 'Licensed therapist · Online', line: 'Supports clients with CBT through faith-centered care.', img: 'assets/img/therapist-brother.webp', fee: 1200, gender: 'Brother', chips: ['CBT', 'English', '50-minute sessions'] },
+    { id: 'sister', name: 'Sister therapist (sample)', role: 'Sample profile · Online', line: 'Family, child and couple support with faith-sensitive care.', img: 'assets/img/therapist-sister.webp', fee: 1500, gender: 'Sister', chips: ['Family', 'Arabic', '50-minute sessions'] }
+  ];
+  const api = {
+    get: g, set: s, therapists: THER,
+    therapist: (id) => THER.find(x => x.id === id || x.name === id) || THER[0],
+    user: () => { const u = g('shura.user', null); return u && u.signedIn !== false ? u : null; },
+    profile: () => g('shura.user', null),
+    saveUser: (u) => s('shura.user', u ? Object.assign({}, u, { signedIn: true }) : u),
+    signOut: () => { const u = g('shura.user', null); if (u) s('shura.user', Object.assign({}, u, { signedIn: false })); },
+    bookings: () => g('shura.bookings', []),
+    saveBookings: (b) => s('shura.bookings', b),
+    upcoming: () => g('shura.bookings', []).filter(b => b.status === 'booked' && new Date(b.start).getTime() > Date.now() - 50 * 60000).sort((a, b) => new Date(a.start) - new Date(b.start)),
+    go: (href) => { try { window.location.href = href; } catch (e) {} }
+  };
+  return api;
+})();
+
 // ---- Sakina: quick-answer assistant (built-in answers, no network) ----
 function sakinaVals(c) {
   const S = c.state || {};
@@ -323,7 +372,12 @@ function sakinaVals(c) {
 class Component extends DCLogic {
   constructor(p) {
     super(p);
-    this.state = { step: 0, teen: false, topics: [], other: '', before: '', hope: '', approach: 'Faith-integrated therapy', pref: 'No preference', langs: ['English'], modes: ['Video'], days: [], times: [], ecName: '', reminders: ['Email'] };
+    const U = SHURA.user(), P = (U && U.prefs) || {};
+    const edit = SHURA.get('shura.editPrefs', false);
+    if (edit) SHURA.set('shura.editPrefs', null);
+    this.state = { step: 0, teen: !!(U && U.teen), topics: P.topics || [], other: P.other || '', before: P.before || '', hope: P.hope || '', approach: P.approach || 'Faith-integrated therapy', pref: P.pref || 'No preference', langs: P.langs || ['English'], modes: P.modes || ['Video'], days: P.days || [], times: P.times || [], ecName: P.ecName || '', reminders: P.reminders || ['Email'],
+      email: (U && U.email) || '', name: (U && U.name) || '', provider: (U && U.provider) || 'email', code: ['', '', '', '', '', ''], c1: !!U, c2: !!U, editing: !!(edit && U), showAll: false, gDlg: false, gName: '', gMail: '', emErr: '', gErr: '', codeErr: '', aboutErr: '', uTick: 0 };
+    if (edit && U) this.state.step = 3 + (U.teen ? 1 : 0);
   }
   renderVals() {
     const S = this.state, T = S.teen;
@@ -332,8 +386,11 @@ class Component extends DCLogic {
     const step = Math.min(S.step, flow.length - 1), cur = flow[step];
     const is = {}; ['signin', 'code', 'about', 'parent', 'concerns', 'approach', 'match', 'schedule', 'safety', 'done'].forEach(k => { is[k] = cur === k; });
     const dots = flow.slice(0, -1).map((k, i) => ({ label: 'Step ' + (i + 1) + (i < step ? ' done' : ''), bg: i <= step ? '#2F5D50' : '#D9D0C1' }));
-    const go = n => { this.setState({ step: n }); try { window.scrollTo(0, 0); } catch (e) {} };
-    const next = () => go(step + 1), back = () => go(Math.max(0, step - 1));
+    const top = () => { try { window.scrollTo(0, 0); } catch (e) {} };
+    const prefsOf = () => ({ topics: S.topics, other: S.other, before: S.before, hope: S.hope, approach: S.approach, pref: S.pref, langs: S.langs, modes: S.modes, days: S.days, times: S.times, ecName: S.ecName, reminders: S.reminders });
+    const save = () => { const prev = SHURA.get('shura.lastEmail', ''); if (prev && prev !== S.email) ['shura.bookings', 'shura.msgs', 'shura.moods'].forEach(k => SHURA.set(k, null)); SHURA.set('shura.lastEmail', S.email); const old = SHURA.user() || {}; SHURA.saveUser(Object.assign({}, old, { name: (S.name || '').trim() || old.name || S.email.split('@')[0], email: S.email, provider: S.provider, teen: S.teen, prefs: prefsOf(), joined: old.joined || new Date().toISOString() })); };
+    const go = n => { if (flow[n] === 'done') save(); this.setState({ step: n }); top(); };
+    const next = () => go(step + 1), back = () => go(Math.max(S.editing ? flow.indexOf('concerns') : 0, step - 1));
     const prefFirst = flow.indexOf('concerns');
     const stepLabel = 'Your preferences · ' + (step - prefFirst + 1) + ' of 5';
     const look = on => ({ on: on ? 'true' : 'false', bg: on ? '#1E2522' : '#FFFFFF', ink: on ? '#FFFFFF' : '#1F2522', border: on ? '#1E2522' : '#D3C9B8' });
@@ -350,23 +407,44 @@ class Component extends DCLogic {
     const list = (a, none) => a.length ? a.join(', ') : none;
     const concernsTxt = list(S.topics.concat(S.other.trim() ? [S.other.trim()] : []), 'Not shared yet');
     const summary = [
-      { k: 'On my mind', v: concernsTxt },
-      { k: 'Therapy before', v: S.before || 'Not shared' },
-      { k: 'Faith in sessions', v: S.approach },
-      { k: 'Therapist', v: S.pref },
-      { k: 'Languages', v: list(S.langs, 'Any') },
-      { k: 'Meeting by', v: list(S.modes, 'Any') },
-      { k: 'Days', v: list(S.days, 'Any day') },
-      { k: 'Times', v: list(S.times, 'Any time') },
-      { k: 'Emergency contact', v: S.ecName.trim() ? S.ecName.trim() : 'Not added' },
-      { k: 'Reminders', v: list(S.reminders, 'None') }
+      { k: 'Name', v: (S.name || '').trim() || '—' }, { k: 'Signed in with', v: (S.provider === 'google' ? 'Google · ' : 'Email · ') + S.email },
+      { k: 'On my mind', v: concernsTxt }, { k: 'Therapy before', v: S.before || 'Not shared' },
+      { k: 'Faith in sessions', v: S.approach }, { k: 'Therapist', v: S.pref },
+      { k: 'Languages', v: list(S.langs, 'Any') }, { k: 'Meeting by', v: list(S.modes, 'Any') },
+      { k: 'Days', v: list(S.days, 'Any day') }, { k: 'Times', v: list(S.times, 'Any time') },
+      { k: 'Emergency contact', v: S.ecName.trim() ? S.ecName.trim() : 'Not added' }, { k: 'Reminders', v: list(S.reminders, 'None') }
     ];
-    if (S.hope.trim()) summary.splice(2, 0, { k: 'Hoping to', v: S.hope.trim() });
+    if (S.hope.trim()) summary.splice(4, 0, { k: 'Hoping to', v: S.hope.trim() });
     const val = e => (e && e.target ? e.target.value : '');
+    const okMail = m => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test((m || '').trim());
+    const returnTo = SHURA.get('shura.returnTo', '');
+    // existing account → straight in
+    const signInAs = (email, name, provider) => {
+      const U = SHURA.profile();
+      if (U && U.email === email && U.prefs) { SHURA.saveUser(Object.assign({}, U, { provider })); const r = SHURA.get('shura.returnTo', ''); SHURA.set('shura.returnTo', null); SHURA.go(r || 'my-space.html'); return; }
+      this.setState({ email, name: name || S.name, provider, step: provider === 'google' ? 2 : 1, gDlg: false, emErr: '', gErr: '' }); top();
+    };
+    const COMMON = ['Anxiety', 'Depression', 'Stress', 'Family conflict', 'Marital', 'Grief', 'Faith & doubts', 'Trauma', 'Anger management', 'Sleep or insomnia', 'Self-esteem', 'Relationship issues', 'Career guidance', 'School issues', 'Parenting'];
+    const ALL = ["ADHD", "Addiction", "Aggression management", "Alcohol use", "Anger management", "Antisocial personality", "Anxiety", "Asperger’s syndrome", "Autism", "Behavioural issues", "Bipolar disorder", "Borderline personality disorder (BPD)", "Bullying", "Career guidance", "Caste issues", "Child issues", "Chronic illness", "Chronic impulsivity", "Chronic pain", "Codependency", "Coping skills", "Depression", "Developmental disorders", "Dissociative disorders (DID)", "Divorce", "Domestic violence", "Drug use", "Eating disorders", "Education and learning disabilities", "Elderly persons’ disorders", "Emotional disturbance", "Faith & doubts", "Family conflict", "Gambling", "Grief", "Hoarding", "Impulse control disorders", "Infertility", "Infidelity", "Intellectual disability", "Internet addiction", "Lifestyle changes", "Marital", "Medication management", "Men’s issues", "Mood disorders", "Narcissistic personality disorder (NPD)", "Obesity", "Obsessive-compulsive disorder (OCD)", "Oppositional defiant disorder (ODD)", "Parenting", "Peer relationships", "Personality disorders", "Pornography", "Post-traumatic stress disorder (PTSD)", "Pregnancy, prenatal and postpartum", "Premarital", "Psychosis", "Relationship issues", "School issues", "Self-esteem", "Self-harming", "Sensory processing", "Sexual abuse", "Sleep or insomnia", "Spirituality", "Stress", "Substance use", "Suicidal thoughts", "Teen violence", "Trauma", "Traumatic brain injury (TBI)", "Video game addiction", "Weight issues", "Women’s issues"];
+    const shown = S.showAll ? ALL : COMMON.concat(S.topics.filter(x => !COMMON.includes(x)));
+    const U0 = SHURA.user();
+    const codeFull = S.code.every(d => /^\d$/.test(d));
     return {
       is, dots, next, back, stepLabel, zone, approaches, summary,
-      codeBoxes: ['Digit 1', 'Digit 2', 'Digit 3', 'Digit 4', 'Digit 5', 'Digit 6'],
-      topics: multi('topics', ['Anxiety', 'Low mood', 'Stress', 'Family', 'Marriage', 'Grief', 'Faith & doubts', 'Trauma', 'Anger', 'Sleep', 'Self-esteem', 'Loneliness', 'Work', 'School or college', 'Parenting']),
+      email: S.email || 'you@example.com', setEmail: e => this.setState({ email: val(e), emErr: '' }),
+      emailKey: e => { if (e && e.key === 'Enter') { e.preventDefault(); if (okMail(val(e))) signInAs(val(e).trim(), '', 'email'); else this.setState({ emErr: 'Please enter a valid email address.' }); } },
+      emErr: S.emErr, sendCode: () => okMail(S.email) ? signInAs(S.email.trim(), '', 'email') : this.setState({ emErr: 'Please enter a valid email address.' }),
+      gDlg: S.gDlg, gOpen: () => this.setState({ gDlg: true, gErr: '' }), gCancel: () => this.setState({ gDlg: false }),
+      gName: S.gName, gMail: S.gMail, gErr: S.gErr, setGName: e => this.setState({ gName: val(e) }), setGMail: e => this.setState({ gMail: val(e), gErr: '' }),
+      gGo: () => { if (!okMail(S.gMail)) return this.setState({ gErr: 'Please enter a valid email address.' }); signInAs(S.gMail.trim(), S.gName.trim(), 'google'); },
+      gKey: e => { if (e && e.key === 'Enter') { e.preventDefault(); if (!okMail(val(e))) return this.setState({ gErr: 'Please enter a valid email address.' }); signInAs(val(e).trim(), S.gName.trim(), 'google'); } },
+      signedInAs: !!U0 && is.signin, currentName: U0 ? (U0.name || U0.email) : '', signOutHere: () => { SHURA.signOut(); this.setState({ uTick: S.uTick + 1 }); },
+      codeBoxes: S.code.map((v, i) => ({ label: 'Digit ' + (i + 1), v, type: e => { const d = val(e).replace(/\D/g, '').slice(-1); const c = S.code.slice(); c[i] = d; this.setState({ code: c, codeErr: '' }); try { if (d) { const n = e.target.parentNode.querySelectorAll('input')[i + 1]; if (n) n.focus(); } } catch (x) {} } })),
+      codeErr: S.codeErr, verify: () => codeFull ? next() : this.setState({ codeErr: 'Please type all 6 digits.' }),
+      name: S.name, setName: e => this.setState({ name: val(e), aboutErr: '' }),
+      c1: S.c1, c2: S.c2, tC1: e => this.setState({ c1: e && e.target ? !!e.target.checked : !S.c1, aboutErr: '' }), tC2: e => this.setState({ c2: e && e.target ? !!e.target.checked : !S.c2, aboutErr: '' }),
+      aboutErr: S.aboutErr,
+      topics: multi('topics', shown), toggleAll: () => this.setState({ showAll: !S.showAll }), allExp: S.showAll ? 'true' : 'false', allLabel: S.showAll ? 'Show fewer' : 'Show all ' + ALL.length + ' concerns',
       before: single('before', ['Yes', 'No', 'I’d rather not say']),
       pref: single('pref', ['Sister', 'Brother', 'No preference']),
       langs: multi('langs', ['English', 'Arabic', 'Urdu', 'Hindi', 'Bengali', 'Malay', 'Indonesian', 'Turkish', 'French', 'Somali', 'Tamil']),
@@ -378,12 +456,13 @@ class Component extends DCLogic {
       setOther: e => this.setState({ other: val(e) }), setHope: e => this.setState({ hope: val(e) }), setEcName: e => this.setState({ ecName: val(e) }),
       setAdult: () => this.setState({ teen: false }), setTeen: () => this.setState({ teen: true }),
       adultOn: T ? 'false' : 'true', teenOn: T ? 'true' : 'false', adultRing: T ? '#D3C9B8' : '#2F5D50', teenRing: T ? '#2F5D50' : '#D3C9B8',
-      afterAbout: next,
-      doneTitle: T ? 'Request sent to your parent' : 'You’re all set',
-      doneText: T ? 'As soon as your parent confirms, we’ll show you therapists who match what you shared. Here is what you told us.' : 'Here is what you told us. We’ll use it to suggest therapists who fit, and your first session with any of them is free.',
-      doneCta: T ? 'Explore therapists' : 'See my matches',
-      doneHref: 'therapists.html',
-      restart: () => this.setState({ step: 0, teen: false, topics: [], other: '', before: '', hope: '', approach: 'Faith-integrated therapy', pref: 'No preference', langs: ['English'], modes: ['Video'], days: [], times: [], ecName: '', reminders: ['Email'] })
+      afterAbout: () => { if (!(S.name || '').trim()) return this.setState({ aboutErr: 'Please tell us what to call you.' }); if (!S.c1 || !S.c2) return this.setState({ aboutErr: 'Please tick both required consents to continue.' }); next(); },
+      doneTitle: S.editing ? 'Your preferences are updated' : (T ? 'Request sent to your parent' : 'You’re all set'),
+      doneText: S.editing ? 'Here is what you told us. Your matches now use these preferences.' : T ? 'As soon as your parent confirms, we’ll show you therapists who match what you shared. Here is what you told us.' : 'Here is what you told us. We’ll use it to suggest therapists who fit, and your first session with any of them is free.',
+      doneCta: returnTo === 'book-a-session.html' ? 'Continue booking' : (T ? 'Explore therapists' : 'See my matches'),
+      doneHref: returnTo || 'therapists.html',
+      finish: () => { save(); SHURA.set('shura.returnTo', null); if (!returnTo) SHURA.set('shura.matchNext', true); },
+      restart: () => { SHURA.saveUser(null); this.setState({ step: 0, teen: false, topics: [], other: '', before: '', hope: '', approach: 'Faith-integrated therapy', pref: 'No preference', langs: ['English'], modes: ['Video'], days: [], times: [], ecName: '', reminders: ['Email'], email: '', name: '', code: ['', '', '', '', '', ''], c1: false, c2: false, editing: false }); top(); }
     };
   }
 }

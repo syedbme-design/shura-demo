@@ -56,7 +56,7 @@ button{font:inherit;cursor:pointer}
 <script src="assets/dc-lite.js" defer></script>
 </head>
 <body>
-<div class="demo-bar" role="note">Design demo · sample content · sign-in, booking and payments are not live</div>
+<div class="demo-bar" role="note">Preview · everything works in your browser, but no real accounts, payments or video calls are created</div>
 <div id="dc-root"></div>
 <template id="dc">
 
@@ -79,8 +79,8 @@ button{font:inherit;cursor:pointer}
       <button type="button" onClick="{{toSukoon}}" aria-pressed="{{isSukoon}}" style="border: 0; border-radius: 999px; padding: 8px 13px; font-size: 13px; font-weight: 600; display: flex; gap: 6px; align-items: center; background: {{t.segS}}; color: {{t.segSInk}}"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path></svg>Noor <span class="thsub" style="font-weight: 500; opacity: .75">· Light</span></button>
       <button type="button" onClick="{{toNoor}}" aria-pressed="{{isNoor}}" style="border: 0; border-radius: 999px; padding: 8px 13px; font-size: 13px; font-weight: 600; display: flex; gap: 6px; align-items: center; background: {{t.segN}}; color: {{t.segNInk}}"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"></path></svg>Sukoon <span class="thsub" style="font-weight: 500; opacity: .75">· Dark</span></button>
     </div>
-    <a href="sign-in.html" style="padding: 11px 16px; border-radius: 999px; font-size: 15px; font-weight: 600; border: 1px solid {{t.line2}}">Log in</a>
-    <a href="sign-in.html" style="padding: 12px 18px; border-radius: 999px; font-size: 15px; font-weight: 600; background: {{t.btn}}; color: {{t.btnInk}}; box-shadow: {{t.btnShadow}}">Sign up</a>
+    <sc-if value="{{notSignedIn}}" hint-placeholder-val="{{ true }}"><a href="sign-in.html" style="padding: 11px 16px; border-radius: 999px; font-size: 15px; font-weight: 600; border: 1px solid {{t.line2}}">Log in</a>
+    <a href="sign-in.html" style="padding: 12px 18px; border-radius: 999px; font-size: 15px; font-weight: 600; background: {{t.btn}}; color: {{t.btnInk}}; box-shadow: {{t.btnShadow}}">Sign up</a></sc-if><sc-if value="{{signedIn}}" hint-placeholder-val="{{ false }}"><button type="button" onClick="{{signOut}}" aria-label="Sign out" style="padding: 11px 14px; border-radius: 999px; font-size: 15px; font-weight: 600; border: 1px solid {{t.line2}}; background: transparent; color: {{t.ink}}; cursor: pointer">Sign out</button><a href="my-space.html" style="padding: 12px 18px; border-radius: 999px; font-size: 15px; font-weight: 600; background: {{t.btn}}; color: {{t.btnInk}}; box-shadow: {{t.btnShadow}}">My space</a></sc-if>
   </div>
 </header>
 
@@ -164,6 +164,29 @@ button{font:inherit;cursor:pointer}
 </template>
 <script type="text/plain" id="dc-logic">
 // sakina:start
+// ---- Shura demo store: everything is kept in this browser only ----
+const SHURA = (() => {
+  const g = (k, d) => { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch (e) { return d; } };
+  const s = (k, v) => { try { if (v === null || v === undefined) localStorage.removeItem(k); else localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} };
+  const THER = [
+    { id: 'touseef', name: 'Touseef', role: 'Licensed therapist · Online', line: 'Supports clients with CBT through faith-centered care.', img: 'assets/img/therapist-brother.webp', fee: 1200, gender: 'Brother', chips: ['CBT', 'English', '50-minute sessions'] },
+    { id: 'sister', name: 'Sister therapist (sample)', role: 'Sample profile · Online', line: 'Family, child and couple support with faith-sensitive care.', img: 'assets/img/therapist-sister.webp', fee: 1500, gender: 'Sister', chips: ['Family', 'Arabic', '50-minute sessions'] }
+  ];
+  const api = {
+    get: g, set: s, therapists: THER,
+    therapist: (id) => THER.find(x => x.id === id || x.name === id) || THER[0],
+    user: () => { const u = g('shura.user', null); return u && u.signedIn !== false ? u : null; },
+    profile: () => g('shura.user', null),
+    saveUser: (u) => s('shura.user', u ? Object.assign({}, u, { signedIn: true }) : u),
+    signOut: () => { const u = g('shura.user', null); if (u) s('shura.user', Object.assign({}, u, { signedIn: false })); },
+    bookings: () => g('shura.bookings', []),
+    saveBookings: (b) => s('shura.bookings', b),
+    upcoming: () => g('shura.bookings', []).filter(b => b.status === 'booked' && new Date(b.start).getTime() > Date.now() - 50 * 60000).sort((a, b) => new Date(a.start) - new Date(b.start)),
+    go: (href) => { try { window.location.href = href; } catch (e) {} }
+  };
+  return api;
+})();
+
 // ---- Sakina: quick-answer assistant (built-in answers, no network) ----
 function sakinaVals(c) {
   const S = c.state || {};
@@ -227,7 +250,7 @@ function sakinaVals(c) {
 }
 // sakina:end
 class Component extends DCLogic {
-  constructor(p) { super(p); this.state = { skin: (() => { try { return localStorage.getItem('shura.skin'); } catch (e) { return null; } })(), mood: 'anxious', concern: 'Anxiety', svc: 0, faq: 0, f: {}, fopen: null, game: 'breathe', mBefore: 6, mAfter: 6, bOn: false, bPhase: 0, bCount: 0, bDone: false, popped: [], lText: '', lDone: false, sText: '', mine: [], allah: [], grStep: 0, grN: 0, tCount: 0, tRound: 0, hubTab: 'verses', hubTopic: 'All', hubN: 9, hubOpen: null, menu: false, nlName: '', nlEmail: '', nlPick: [], nlConsent: false, nlSent: false, nlErr: '' }; }
+  constructor(p) { super(p); this.state = { skin: (() => { try { return localStorage.getItem('shura.skin'); } catch (e) { return null; } })(), mood: 'anxious', concern: 'Anxiety', svc: 0, faq: 0, f: {}, fopen: null, game: 'breathe', mBefore: 6, mAfter: 6, bOn: false, bPhase: 0, bCount: 0, bDone: false, popped: [], lText: '', lDone: false, sText: '', mine: [], allah: [], grStep: 0, grN: 0, tCount: 0, tRound: 0, hubTab: 'verses', hubTopic: 'All', hubN: 9, hubOpen: null, menu: false, vidOn: false, nlName: '', nlEmail: '', nlPick: [], nlConsent: false, nlSent: false, nlErr: '' }; }
   renderVals() {
     const N = (this.state.skin || this.props.skin || 'light') === 'dark';
     const t = N ? {
@@ -252,6 +275,7 @@ class Component extends DCLogic {
       trustBg: '#1E2522', trustInk: '#F4EFE8', helpBg: '#F7DECF', heroShadow: '0 30px 60px rgba(120,70,20,.22)', heroDrop: '0 24px 36px rgba(120,70,20,.22)', starBack: 'rgba(47,93,80,.08)', heroRadius: '0px', heroBg1: '#FAF4EA', heroBg2: '#F2E9DC', artMain: '#6B5541', artAccent: '#8E8458', artFaint: '#D9C8AE', artText: '#3A2A1E', artSub: '#5A4A3C', heroInk: '#3A2A1E', heroSub: '#4A3A2C', heroBtn: '#A57D50', heroBtnInk: '#FFFFFF', heroBtnLine: '#A57D50', heroGhost: 'rgba(255,250,242,.55)', heroMask: 'linear-gradient(to right, transparent, #000 4%, #000 96%, transparent)', av1: '#DCE8DF', av2: '#E6E0F3',
       pal: ['#F3E6CF','#DCE8DF','#F7DECF','#DAE6F4','#E6E0F3','#E6E8EC','#F4D7D2','#D6EDE5']
     };
+    const U = SHURA.user();
     const P = t.pal;
     const S = this.state;
     const img = N ? { calm: 'assets/img/calm-night.webp', hub: 'assets/img/hub-night.webp' } : { calm: 'assets/img/calm-day.webp', hub: 'assets/img/hub-day.webp' };
@@ -310,20 +334,28 @@ class Component extends DCLogic {
 
     // ---- Therapist directory with working filters ----
     const THER = [
-      { name: 'Touseef', role: 'Licensed therapist · Online', line: 'Supports clients with CBT through faith-centered care.', img: 'assets/img/therapist-brother.webp', alt: 'Illustrated placeholder of a bearded brother counsellor', gender: 'Brother', type: ['Individual','Couple'], concern: ['Anxiety','Depression','Stress','Faith & doubts'], lang: ['English'], mode: ['Video'], fee: 1200, maghrib: true, chips: ['CBT','Individual','Video','English'] },
-      { name: '[Therapist name]', role: 'Sample profile · Online', line: '[One line on how they help, from their profile.]', img: 'assets/img/therapist-sister.webp', alt: 'Illustrated placeholder of a sister counsellor in hijab', gender: 'Sister', type: ['Individual','Family','Child'], concern: ['Anxiety','Grief','Family','Marriage'], lang: ['English','Arabic'], mode: ['Video','Audio'], fee: 1500, maghrib: false, chips: ['Family','Child','Audio','Arabic'] }
+      { name: 'Touseef', role: 'Licensed therapist · Online', line: 'Supports clients with CBT through faith-centered care.', img: 'assets/img/therapist-brother.webp', alt: 'Illustrated placeholder of a bearded brother counsellor', gender: 'Brother', type: ['Individual','Couple'], concern: ['Anxiety','Depression','Stress','Faith & doubts','Coping skills','Self-esteem','Sleep or insomnia','Spirituality','Career guidance','Men’s issues','Anger management','Internet addiction'], lang: ['English'], mode: ['Video'], fee: 1200, maghrib: true, chips: ['CBT','Individual','Video','English'] },
+      { name: '[Therapist name]', role: 'Sample profile · Online', line: '[One line on how they help, from their profile.]', img: 'assets/img/therapist-sister.webp', alt: 'Illustrated placeholder of a sister counsellor in hijab', gender: 'Sister', type: ['Individual','Family','Child'], concern: ['Anxiety','Grief','Family conflict','Marital','Parenting','Premarital','Child issues','School issues','Pregnancy, prenatal and postpartum','Women’s issues','Relationship issues','Trauma','Infertility','Divorce'], lang: ['English','Arabic'], mode: ['Video','Audio'], fee: 1500, maghrib: false, chips: ['Family','Child','Audio','Arabic'] }
     ];
+    const CONCERNS = ["ADHD", "Addiction", "Aggression management", "Alcohol use", "Anger management", "Antisocial personality", "Anxiety", "Asperger’s syndrome", "Autism", "Behavioural issues", "Bipolar disorder", "Borderline personality disorder (BPD)", "Bullying", "Career guidance", "Caste issues", "Child issues", "Chronic illness", "Chronic impulsivity", "Chronic pain", "Codependency", "Coping skills", "Depression", "Developmental disorders", "Dissociative disorders (DID)", "Divorce", "Domestic violence", "Drug use", "Eating disorders", "Education and learning disabilities", "Elderly persons’ disorders", "Emotional disturbance", "Faith & doubts", "Family conflict", "Gambling", "Grief", "Hoarding", "Impulse control disorders", "Infertility", "Infidelity", "Intellectual disability", "Internet addiction", "Lifestyle changes", "Marital", "Medication management", "Men’s issues", "Mood disorders", "Narcissistic personality disorder (NPD)", "Obesity", "Obsessive-compulsive disorder (OCD)", "Oppositional defiant disorder (ODD)", "Parenting", "Peer relationships", "Personality disorders", "Pornography", "Post-traumatic stress disorder (PTSD)", "Pregnancy, prenatal and postpartum", "Premarital", "Psychosis", "Relationship issues", "School issues", "Self-esteem", "Self-harming", "Sensory processing", "Sexual abuse", "Sleep or insomnia", "Spirituality", "Stress", "Substance use", "Suicidal thoughts", "Teen violence", "Trauma", "Traumatic brain injury (TBI)", "Video game addiction", "Weight issues", "Women’s issues"];
     const FDEF = [
       ['type', 'Therapy type', ['Individual','Couple','Family','Child']],
-      ['concern', 'Concern', ['Anxiety','Depression','Stress','Marriage','Family','Grief','Faith & doubts']],
+      ['concern', 'Concern', CONCERNS],
       ['lang', 'Language', ['English','Urdu','Arabic','Hindi','Malay','French']],
       ['mode', 'Session', ['Video','Audio']],
       ['price', 'Price', ['Up to ' + money(1000), money(1000) + ' – ' + money(1500), 'Over ' + money(1500)]],
       ['gender', 'Therapist', ['Sister','Brother']],
       ['maghrib', 'Evenings', ['Available after Maghrib']]
     ];
-    const F = S.f || {};
-    const setF = (k, v) => this.setState({ f: Object.assign({}, F, { [k]: v }), fopen: null });
+    let MP = null;
+    if (!S.fTouched && U && U.prefs && SHURA.get('shura.matchNext', false)) {
+      MP = {}; const pr = U.prefs;
+      if (pr.pref === 'Sister') MP.gender = 0; else if (pr.pref === 'Brother') MP.gender = 1;
+      const ci = (pr.topics || []).map(x => CONCERNS.indexOf(x)).find(i => i >= 0); if (ci !== undefined) MP.concern = ci;
+    }
+    const F = MP || S.f || {};
+    const setF = (k, v) => this.setState({ f: Object.assign({}, F, { [k]: v }), fopen: null, fTouched: true });
+    const matchOn = !!MP, showAllT = () => { SHURA.set('shura.matchNext', null); this.setState({ f: {}, fopen: null, fTouched: true }); };
     const fits = (p) => FDEF.every(([k, , opts]) => {
       const i = F[k]; if (i === undefined || i === null) return true;
       const o = opts[i];
@@ -339,12 +371,16 @@ class Component extends DCLogic {
     });
     const FD = FDEF.find(d => d[0] === S.fopen);
     const optStyle = (on) => ({ bg: on ? (N ? 'rgba(237,183,102,.2)' : '#1E2522') : 'transparent', ink: on ? (N ? '#EDB766' : '#FFFFFF') : t.ink2, border: on ? 'transparent' : t.line2 });
-    const fpanel = FD ? { show: true, name: FD[1], opts: [Object.assign({ label: 'Any', on: (F[FD[0]] === undefined || F[FD[0]] === null) ? 'true' : 'false', pick: () => setF(FD[0], null) }, optStyle(F[FD[0]] === undefined || F[FD[0]] === null))].concat(FD[2].map((o, i) => Object.assign({ label: o, on: F[FD[0]] === i ? 'true' : 'false', pick: () => setF(FD[0], i) }, optStyle(F[FD[0]] === i)))) } : { show: false, name: '', opts: [] };
+    const fqv = (S.fq || '').trim().toLowerCase();
+    const isConc = FD && FD[0] === 'concern';
+    const fopts = FD ? FD[2].map((o, i) => [o, i]).filter(([o]) => !isConc || !fqv || o.toLowerCase().includes(fqv)) : [];
+    const fpanel = FD ? { show: true, name: FD[1], search: isConc, total: FD[2].length, count: isConc ? (fqv ? fopts.length + ' found' : FD[2].length + ' concerns') : '', opts: [Object.assign({ label: 'Any', on: (F[FD[0]] === undefined || F[FD[0]] === null) ? 'true' : 'false', pick: () => setF(FD[0], null) }, optStyle(F[FD[0]] === undefined || F[FD[0]] === null))].concat(fopts.map(([o, i]) => Object.assign({ label: o, on: F[FD[0]] === i ? 'true' : 'false', pick: () => setF(FD[0], i) }, optStyle(F[FD[0]] === i)))) } : { show: false, name: '', opts: [] };
+    const fq = S.fq || '', setFq = (e) => this.setState({ fq: e && e.target ? e.target.value : '' });
     const matched = THER.filter(fits);
-    const tlist = matched.map(p => ({ name: p.name, role: p.role, line: p.line, img: p.img, alt: p.alt, chips: p.chips, price: 'From ' + money(p.fee) + ' per session' }));
+    const tlist = matched.map(p => ({ name: p.name, role: p.role, line: p.line, img: p.img, alt: p.alt, chips: p.chips, price: 'From ' + money(p.fee) + ' per session', book: () => SHURA.set('shura.pick', p.gender === 'Sister' ? 'sister' : 'touseef') }));
     const tcount = matched.length === 1 ? '1 therapist' : matched.length + ' therapists';
     const tnone = matched.length === 0;
-    const clearFilters = () => this.setState({ f: {}, fopen: null });
+    const clearFilters = () => { SHURA.set('shura.matchNext', null); this.setState({ f: {}, fopen: null, fq: '', fTouched: true }); };
 
     // ---- Services ----
     const SV = [
@@ -425,11 +461,6 @@ class Component extends DCLogic {
     const tProgress = tc >= 100 ? 'May Allah accept it from you. Round ' + ((S.tRound || 0) + 1) + ' complete.' : (tc < 33 ? '33' : tc < 66 ? '33' : '34') + ' times · ' + tc + ' of 100';
     const tTap = () => { if (tc >= 100) this.setState({ tCount: 0, tRound: (S.tRound || 0) + 1 }); else this.setState({ tCount: tc + 1 }); };
     const tReset = () => this.setState({ tCount: 0 });
-    const grow = [
-      { k: '3 minutes · private', t: 'Faith-coping self-check', d: 'A short reflection on how you lean on faith in hard times: your strengths, and where you may be struggling. Not a diagnosis.' },
-      { k: 'Seeds of knowledge', t: 'Prophets’ stories quiz', d: 'Every correct answer plants a seed in your garden: one new thing learnt from the Qur’an and Sunnah.' },
-      { k: 'Small daily steps', t: 'Goal tracker', d: 'Morning adhkār, a short walk, sleep before midnight. Synced between the app and website when you sign in.' }
-    ];
 
     // ---- Shura Hub ----
     const HUBD = [];
@@ -472,6 +503,86 @@ class Component extends DCLogic {
       { t: 'Professional community', d: 'Join a supportive network of like-minded Muslim mental health professionals for collaboration, support, and growth.' }
     ];
     const voiceDots = [P[0], P[1], P[3], P[4]];
+    // ---- Calm Corner tools ----
+    const LS = { get: (k, d) => { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch (e) { return d; } }, set: (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} } };
+    const CT = S.calmTool || '';
+    const ct = { check: CT === 'check', quiz: CT === 'quiz', goals: CT === 'goals' };
+    const GROW = [
+      ['check', '3 minutes · private', 'Faith-coping self-check', 'A short reflection on how you lean on faith in hard times: your strengths, and where you may be struggling. Not a diagnosis.', 'Start the check'],
+      ['quiz', 'Seeds of knowledge', 'Prophets’ stories quiz', 'Every correct answer plants a flower in your garden: one new thing learnt from the Qur’an.', 'Play the quiz'],
+      ['goals', 'Small daily steps', 'Goal tracker', 'Morning adhkār, a short walk, sleep before midnight. Tick off small steps and watch your week grow.', 'Open my goals']
+    ];
+    const grow = GROW.map(([id, k, tt, d, cta]) => ({ k, t: tt, d, cta: CT === id ? 'Close' : cta, exp: CT === id ? 'true' : 'false', ring: CT === id ? t.accent : 'transparent', open: () => this.setState({ calmTool: CT === id ? '' : id }) }));
+    const optLook = (on, good, bad) => ({ bg: good ? 'rgba(111,154,107,.22)' : bad ? 'rgba(201,118,94,.2)' : on ? t.chipBg : 'transparent', ink: t.ink, border: good ? '#6F9A6B' : bad ? '#C9765E' : t.line2 });
+    // self-check
+    const FCQ = [['I turn to Allah for strength when things get hard.', 'p'], ['I wonder whether Allah has abandoned me.', 'n'], ['I try to see my difficulties as part of a wider plan I can trust.', 'p'], ['I feel I am being punished for my sins.', 'n'], ['Prayer or dhikr helps me feel calmer.', 'p'], ['I question whether my prayers are heard.', 'n'], ['I look for forgiveness and try to let go of anger.', 'p'], ['I feel too ashamed or distant to turn to my faith.', 'n']];
+    const FCO = ['Not at all', 'A little', 'Quite a bit', 'A great deal'];
+    const fa = S.fcA || [];
+    const fcDone = fa.length >= FCQ.length;
+    const sum = (k) => fa.reduce((a, v, i) => a + (FCQ[i][1] === k ? v : 0), 0);
+    const pos = sum('p'), neg = sum('n');
+    const fc = {
+      asking: !fcDone, done: fcDone, num: 'Question ' + Math.min(fa.length + 1, FCQ.length) + ' of ' + FCQ.length, pct: Math.round(fa.length / FCQ.length * 100) + '%',
+      q: fcDone ? '' : FCQ[fa.length][0], canBack: fa.length > 0 && !fcDone,
+      opts: FCO.map((o, v) => Object.assign({ t: o, pick: () => this.setState({ fcA: fa.concat(v) }) }, optLook(false))),
+      back: () => this.setState({ fcA: fa.slice(0, -1) }), again: () => this.setState({ fcA: [] }),
+      bars: [
+        { name: 'Leaning on faith', pct: Math.round(pos / 12 * 100) + '%', col: '#6F9A6B', score: pos + ' of 12', say: pos >= 8 ? 'Your faith is a real source of strength for you right now. Hold on to the practices that help.' : pos >= 4 ? 'You draw on your faith some of the time. Small, steady practices can make it easier to lean on.' : 'Faith may feel hard to reach at the moment. That is more common than people think, and it can change.' },
+        { name: 'Struggles with faith', pct: Math.round(neg / 12 * 100) + '%', col: '#C9965E', score: neg + ' of 12', say: neg >= 6 ? 'You are carrying some heavy questions about your faith. Talking them through with a faith-aware therapist can really help.' : neg >= 3 ? 'Some spiritual struggles are showing up. Notice them gently; you don’t have to resolve them alone.' : 'There are few signs of spiritual struggle for you right now.' }
+      ]
+    };
+    // quiz
+    const PQ = [
+      ['Which prophet was swallowed by a great fish, and called on Allah from the darkness?', ['Yunus', 'Nuh', 'Musa', 'Lut'], 0, 'Yunus (peace be upon him) turned to Allah in the darkness, and Allah rescued him. No situation is beyond Allah’s mercy.', 'As-Saffat 37:139–148'],
+      ['Which prophet was told to build the Ark?', ['Ibrahim', 'Nuh', 'Hud', 'Salih'], 1, 'Nuh (peace be upon him) kept building and calling people to Allah for many years, even when he was mocked.', 'Hud 11:37–38'],
+      ['For which prophet did Allah make the fire cool and safe?', ['Ibrahim', 'Ismail', 'Yusuf', 'Isa'], 0, 'Ibrahim (peace be upon him) trusted Allah completely, and Allah said: “O fire, be coolness and safety.”', 'Al-Anbiya 21:69'],
+      ['Which prophet is remembered for his patience through illness and loss?', ['Dawud', 'Sulayman', 'Ayyub', 'Zakariya'], 2, 'Ayyub (peace be upon him) called on his Lord with patience, and Allah relieved his suffering and restored his family.', 'Al-Anbiya 21:83–84'],
+      ['Which prophet interpreted the king’s dream and was put in charge of Egypt’s storehouses?', ['Yaqub', 'Yusuf', 'Musa', 'Harun'], 1, 'Yusuf (peace be upon him) went from the well to prison to high office, without losing his trust or his good character.', 'Yusuf 12:47–55'],
+      ['Which prophet understood the speech of the ants?', ['Sulayman', 'Dawud', 'Idris', 'Yahya'], 0, 'Sulayman (peace be upon him) smiled at the ant’s words and thanked Allah for His favours.', 'An-Naml 27:18–19'],
+      ['Which two prophets raised the foundations of the Kaaba together?', ['Musa and Harun', 'Ibrahim and Ismail', 'Dawud and Sulayman', 'Zakariya and Yahya'], 1, 'Ibrahim and Ismail (peace be upon them) prayed as they built: “Our Lord, accept this from us.”', 'Al-Baqarah 2:127'],
+      ['Which prophet spoke as a baby in the cradle?', ['Yahya', 'Isa', 'Ismail', 'Yusuf'], 1, 'Isa (peace be upon him) spoke from the cradle to defend his mother Maryam.', 'Maryam 19:29–30']
+    ];
+    const seeds = LS.get('shura.garden', 0);
+    const qi = S.pqI || 0, qp = S.pqPick, qs = S.pqScore || 0;
+    const qfin = qi >= PQ.length;
+    const pqCur = PQ[Math.min(qi, PQ.length - 1)];
+    const answered = qp !== undefined && qp !== null;
+    const PAL = ['#E8A0A8', '#EDB766', '#B9A3E3', '#F2C1A0', '#9FC5E8', '#F4D06F'];
+    const pq = {
+      asking: !qfin, finished: qfin, num: 'Question ' + Math.min(qi + 1, PQ.length) + ' of ' + PQ.length, q: pqCur[0], answered,
+      opts: pqCur[1].map((o, i) => Object.assign({ t: o, on: qp === i ? 'true' : 'false', mark: answered && i === pqCur[2] ? '✓ ' : '', pick: () => { if (answered) return; const ok = i === pqCur[2]; if (ok) LS.set('shura.garden', seeds + 1); this.setState({ pqPick: i, pqScore: qs + (ok ? 1 : 0) }); } }, optLook(qp === i, answered && i === pqCur[2], answered && qp === i && i !== pqCur[2]))),
+      verdict: answered ? (qp === pqCur[2] ? 'Correct — a flower is planted.' : 'Not quite. The answer is ' + pqCur[1][pqCur[2]] + '.') : '', lesson: pqCur[3], ref: 'Qur’an · ' + pqCur[4],
+      fbBg: answered && qp === pqCur[2] ? 'rgba(111,154,107,.18)' : 'rgba(201,150,94,.16)',
+      next: () => this.setState({ pqI: qi + 1, pqPick: null }), nextLabel: qi + 1 >= PQ.length ? 'See my garden' : 'Next question',
+      summary: 'You answered ' + qs + ' of ' + PQ.length + ' correctly and planted ' + qs + (qs === 1 ? ' flower' : ' flowers') + ' this round. JazākAllāhu khayran for learning.',
+      again: () => this.setState({ pqI: 0, pqPick: null, pqScore: 0 }),
+      seedsLabel: seeds === 1 ? '1 flower in your garden' : seeds + ' flowers in your garden',
+      garden: Array.from({ length: Math.min(seeds, 40) }, (_, i) => ({ c: PAL[i % PAL.length], r: 4 + (i % 3) })),
+      emptyGarden: seeds === 0, gardenLabel: 'Your garden has ' + seeds + ' flowers', gardenBg: N ? 'rgba(111,154,107,.12)' : '#EEF3EA'
+    };
+    // goals
+    const dkey = (d) => d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+    const now = new Date(), today = dkey(now);
+    const GL = LS.get('shura.goals', { list: ['Morning adhkār', 'A 10-minute walk', 'Read one page of Qur’an', 'Sleep before midnight'], done: {} });
+    const saveG = (g) => { LS.set('shura.goals', g); this.setState({ calmTick: (S.calmTick || 0) + 1 }); };
+    const last7 = Array.from({ length: 7 }, (_, i) => { const d = new Date(now); d.setDate(d.getDate() - (6 - i)); return d; });
+    const doneOn = (k) => GL.done[k] || [];
+    let streak = 0; for (let i = 0; i < 365; i++) { const d = new Date(now); d.setDate(d.getDate() - i); const k = dkey(d); if (doneOn(k).length) streak++; else if (i > 0 || doneOn(today).length) break; }
+    const tdone = doneOn(today);
+    const addGoal = () => { const v = (S.gtDraft || '').trim(); if (!v || GL.list.includes(v)) return; GL.list = GL.list.concat(v); LS.set('shura.goals', GL); this.setState({ gtDraft: '' }); };
+    const gt = {
+      today: now.toLocaleDateString(undefined, { weekday: 'long', day: 'numeric', month: 'long' }), doneCount: tdone.filter(x => GL.list.includes(x)).length + ' of ' + GL.list.length + ' done today',
+      streak: streak === 1 ? '1-day streak' : streak + '-day streak',
+      items: GL.list.map(g => { const on = tdone.includes(g); return { t: g, on: on ? 'true' : 'false', tick: on ? '✓' : '', bg: on ? '#6F9A6B' : 'transparent', ring: on ? '#6F9A6B' : t.line2, strike: on ? 'line-through' : 'none',
+        week: last7.map(d => ({ day: d.toDateString(), c: doneOn(dkey(d)).includes(g) ? '#6F9A6B' : t.chipBg })), weekLabel: 'Done on ' + last7.filter(d => doneOn(dkey(d)).includes(g)).length + ' of the last 7 days',
+        toggle: () => { const pqCur = doneOn(today); GL.done[today] = on ? pqCur.filter(x => x !== g) : pqCur.concat(g); saveG(GL); },
+        remove: () => { GL.list = GL.list.filter(x => x !== g); saveG(GL); } }; }),
+      draft: S.gtDraft || '', type: (e) => this.setState({ gtDraft: e && e.target ? e.target.value : '' }),
+      key: (e) => { if (e && e.key === 'Enter') { e.preventDefault(); addGoal(); } }, add: addGoal
+    };
+    const calmVals = { ct, fc, pq, gt, grow };
+    // ---- Signed-in user (demo store) ----
+    const userVals = { signedIn: !!U, notSignedIn: !U, userFirst: U ? (U.name || 'me').split(' ')[0] : '', signOut: () => { SHURA.signOut(); this.setState({ uTick: (S.uTick || 0) + 1 }); } };
     // ---- Newsletter & social ----
     const NLT = ['Reflections & verses', 'Wellbeing tips', 'Events & workshops', 'New therapists & services', 'For therapists'];
     const nlTopics = NLT.map(x => { const on = (S.nlPick || []).includes(x); return { t: x, mark: on ? '✓ ' : '', on: on ? 'true' : 'false', bg: on ? t.ink : 'transparent', ink: on ? t.page2 : t.ink, border: on ? t.ink : t.line2, pick: () => this.setState({ nlPick: on ? S.nlPick.filter(y => y !== x) : (S.nlPick || []).concat(x) }) }; });
@@ -501,12 +612,12 @@ class Component extends DCLogic {
       nlReset: () => this.setState({ nlSent: false, nlEmail: '', nlConsent: false })
     };
     const menuOpen = !!S.menu;
-    return Object.assign(nlVals, { navCls: menuOpen ? 'mainnav open' : 'mainnav', menuExp: menuOpen ? 'true' : 'false', menuLabel: menuOpen ? 'Close' : 'Menu', menuIcon: menuOpen ? 'M6 6l12 12M18 6L6 18' : 'M4 7h16M4 12h16M4 17h16', toggleMenu: () => this.setState({ menu: !S.menu }), t, img, isSukoon: N ? 'false' : 'true', isNoor: N ? 'true' : 'false', toSukoon: () => this.setSkin('light'), toNoor: () => this.setSkin('dark'), moods, reply, concerns, steps, approach, priceRange,
+    return Object.assign(nlVals, calmVals, userVals, { navCls: menuOpen ? 'mainnav open' : 'mainnav', menuExp: menuOpen ? 'true' : 'false', menuLabel: menuOpen ? 'Close' : 'Menu', menuIcon: menuOpen ? 'M6 6l12 12M18 6L6 18' : 'M4 7h16M4 12h16M4 17h16', toggleMenu: () => this.setState({ menu: !S.menu }), t, img, isSukoon: N ? 'false' : 'true', isNoor: N ? 'true' : 'false', toSukoon: () => this.setSkin('light'), toNoor: () => this.setSkin('dark'), moods, reply, concerns, steps, approach, priceRange,
       fchips, fpanel, tlist, tcount, tnone, anyFilter, clearFilters, svc, serviceTabs,
       games, gameTitle, gBreathe: G === 'breathe', gPop: G === 'pop', gLantern: G === 'lantern', gSort: G === 'sort', gGround: G === 'ground', gTasbih: G === 'tasbih',
       mBefore, mAfter, mNote, setBefore, setAfter, bScale, bText, bCount, bBtn, bToggle, bubbles, popNote, popReset,
       lText, lWrite, lDone, lCant, lType, lRelease, lAgain, sText, sCant, sType, sMine, sAllah, mineList, allahList,
-      grActive, grDone, grNum: grCur[0], grPrompt: grCur[1], grDots, grTap, grReset, grLeft: grCur[0] - grN, tPhrase, tShown, tProgress, tTap, tReset, grow,
+      grActive, grDone, grNum: grCur[0], grPrompt: grCur[1], grDots, grTap, grReset, grLeft: grCur[0] - grN, tPhrase, tShown, tProgress, tTap, tReset, fq, setFq, matchOn, showAllT, vidOn: !!S.vidOn, playVid: () => this.setState({ vidOn: true }),
       hubTabs, hubTopics, hubIsVerses, hubEmpty, hubHas, hubWhat, hubCards, hubMore, hubLeft, hubShowMore, values, trust, faqs, partner, voiceDots });
   }
   setSkin(v) { this.setState({ skin: v }); try { localStorage.setItem('shura.skin', v); } catch (e) {} }
