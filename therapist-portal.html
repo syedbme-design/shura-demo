@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shura — Therapist portal</title>
+<meta name="description" content="Shura: faith-centred online therapy with qualified Muslim therapists. Design demo with sample content.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="assets/img/icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Lora:wght@600&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#2F5D50}
+button{font:inherit;cursor:pointer}
+textarea{font:inherit}
+</style>
+<style>.demo-bar{position:sticky;top:0;z-index:50;background:#1E2522;color:#F3EEE4;font:500 13px/1.4 Inter,system-ui,sans-serif;text-align:center;padding:7px 12px}</style>
+<script src="assets/dc-lite.js" defer></script>
+</head>
+<body>
+<div class="demo-bar" role="note">Preview · everything works in your browser, but no real accounts, payments or video calls are created</div>
+<div id="dc-root"></div>
+<template id="dc">
+
+<div style="min-height: 100vh; display: flex; flex-direction: column; background: #EEF2EF">
+<div style="flex: 1 0 auto; background: #EEF2EF; color: #1F2522; font-family: Inter, system-ui, sans-serif">
+  <header style="background: #1E2522; color: #E9E2D6; padding: 14px 28px; display: flex; flex-wrap: wrap; gap: 14px; align-items: center; justify-content: space-between">
+    <span style="display: flex; align-items: center; gap: 10px"><span style="display: inline-flex; flex-direction: column; align-items: center; gap: 2px"><img src="assets/img/logo-mark.png" alt="Shura" width="48" height="32" style="display: block; width: 48px; height: 32px"><span aria-hidden="true" style="font-family: Lora, serif; font-size: 11px; font-weight: 600; letter-spacing: 4px; padding-left: 4px; color: #E9E2D6">SHURA</span></span><span style="padding: 4px 10px; border-radius: 999px; background: rgba(237,183,102,.18); color: #EDB766; font-size: 12px; font-weight: 700">Therapist portal</span></span>
+    <nav aria-label="Therapist" style="display: flex; gap: 6px; flex-wrap: wrap">
+      <sc-for list="{{tabs}}" as="tb" hint-placeholder-count="4"><button type="button" onClick="{{tb.pick}}" aria-pressed="{{tb.on}}" style="padding: 9px 14px; border-radius: 999px; border: 0; background: {{tb.bg}}; color: {{tb.ink}}; font-size: 14px; font-weight: 600">{{tb.t}}</button></sc-for>
+    </nav>
+    <span style="font-size: 12px; color: #C9C2B5">Touseef · 2-step sign-in on · auto sign-out after 15 min idle</span>
+  </header>
+
+  <main style="max-width: 1240px; margin: 0 auto; padding: 24px 28px 48px; display: flex; flex-direction: column; gap: 18px">
+    <span style="align-self: flex-start; padding: 6px 12px; border-radius: 8px; background: #F7DECF; font-size: 12px; font-weight: 600; color: #7A3A28">Sample data for the design only</span>
+
+    <sc-if value="{{is.today}}" hint-placeholder-val="{{ true }}">
+      <div style="display: flex; flex-wrap: wrap; gap: 18px; align-items: flex-start">
+        <section style="flex: 2 1 520px; min-width: 0; padding: 22px; border-radius: 22px; background: #FFFFFF; display: flex; flex-direction: column; gap: 12px">
+          <h1 style="margin: 0; font-family: Lora, serif; font-size: 26px; font-weight: 600">Today · Tue 1 Dec</h1>
+          <sc-for list="{{today}}" as="s" hint-placeholder-count="3">
+            <div style="padding: 14px 16px; border-radius: 16px; background: #F6F8F6; display: flex; flex-wrap: wrap; gap: 10px; justify-content: space-between; align-items: center">
+              <span style="display: flex; flex-direction: column; gap: 2px"><strong style="font-size: 16px">{{s.time}} · {{s.who}}</strong><span style="font-size: 13px; color: #5F6662">{{s.info}}</span></span>
+              <span style="display: flex; gap: 8px"><button type="button" onClick="{{s.open}}" style="padding: 9px 14px; border-radius: 999px; border: 1px solid #C9D6CE; background: #FFFFFF; font-size: 13px; font-weight: 600">Open notes</button><button type="button" disabled style="padding: 9px 14px; border-radius: 999px; border: 0; background: #2F5D50; color: #FFFFFF; font-size: 13px; font-weight: 600; opacity: .5">Join (video coming later)</button></span>
+            </div>
+          </sc-for>
+        </section>
+        <aside style="flex: 1 1 280px; min-width: 0; display: flex; flex-direction: column; gap: 14px">
+          <section style="padding: 20px; border-radius: 22px; background: #FFFFFF; display: flex; flex-direction: column; gap: 6px"><span style="font-size: 12px; font-weight: 700; letter-spacing: .6px; text-transform: uppercase; color: #2F5D50">Unread messages</span><strong style="font-size: 28px">2</strong><span style="font-size: 13px; color: #5F6662">Personal contact details are blocked in chats, both ways.</span></section>
+          <section style="padding: 20px; border-radius: 22px; background: #F7DECF; display: flex; flex-direction: column; gap: 8px"><strong style="font-size: 16px; color: #5A2A1E">Concern about a client’s safety?</strong><span style="font-size: 13px; line-height: 1.5; color: #5A2A1E">Raise a risk flag. The admin on call is alerted at once, and you’ll see the escalation steps.</span><button type="button" onClick="{{flag}}" style="align-self: flex-start; padding: 10px 16px; border-radius: 999px; border: 0; background: #9B3B2A; color: #FFFFFF; font-size: 14px; font-weight: 600">Raise risk flag</button></section>
+        </aside>
+      </div>
+    </sc-if>
+
+    <sc-if value="{{showFlag}}" hint-placeholder-val="{{ false }}">
+      <section role="alertdialog" aria-label="Risk flag raised" style="padding: 20px 22px; border-radius: 20px; background: #FFFFFF; border: 2px solid #9B3B2A; display: flex; flex-direction: column; gap: 8px; font-size: 14px; line-height: 1.6">
+        <strong style="font-size: 17px; color: #9B3B2A">Risk flag raised for Client A.K. · admin on call alerted</strong>
+        <span>1. Stay with the client if you are in session. 2. If danger is immediate, guide them to call their local emergency number or crisis line (the Help page lists lines by country). 3. Contact their emergency contact if needed. 4. Write what happened in the notes; it’s time-stamped and logged.</span>
+        <button type="button" onClick="{{unflag}}" style="align-self: flex-start; padding: 8px 14px; border-radius: 999px; border: 1px solid #D3C9B8; background: #FFFFFF; font-size: 13px; font-weight: 600">Close</button>
+      </section>
+    </sc-if>
+
+    <sc-if value="{{is.notes}}" hint-placeholder-val="{{ false }}">
+      <section style="padding: 24px; border-radius: 22px; background: #FFFFFF; display: flex; flex-direction: column; gap: 14px">
+        <div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; align-items: center"><h1 style="margin: 0; font-family: Lora, serif; font-size: 26px; font-weight: 600">Client A.K. · session 2</h1><span style="font-size: 12px; font-weight: 600; color: #2F5D50">Encrypted · only you and the client’s current therapist can read</span></div>
+        <dl style="margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 10px 18px; font-size: 14px">
+          <sc-for list="{{facts}}" as="f" hint-placeholder-count="4"><div><dt style="font-size: 12px; font-weight: 600; color: #5F6662">{{f.k}}</dt><dd style="margin: 0; font-weight: 500">{{f.v}}</dd></div></sc-for>
+        </dl>
+        <label for="nt" style="font-size: 14px; font-weight: 600">Session note</label>
+        <textarea id="nt" rows="6" placeholder="Presenting concerns, interventions, client’s response, homework, risk review…" style="padding: 14px; border-radius: 14px; border: 1px solid #C9D6CE; background: #F6F8F6; font-size: 15px; resize: vertical"></textarea>
+        <div style="display: flex; gap: 10px; flex-wrap: wrap"><button type="button" style="padding: 12px 20px; border-radius: 999px; border: 0; background: #2F5D50; color: #FFFFFF; font-size: 14px; font-weight: 600">Save note</button><button type="button" onClick="{{backToday}}" style="padding: 12px 18px; border-radius: 999px; border: 1px solid #C9D6CE; background: #FFFFFF; font-size: 14px; font-weight: 600">Back to today</button></div>
+        <span style="font-size: 12px; color: #5F6662">Notes belong to the client’s care record. If the client moves to another therapist with their consent, the new therapist sees this history and your access ends.</span>
+      </section>
+    </sc-if>
+
+    <sc-if value="{{is.availability}}" hint-placeholder-val="{{ false }}">
+      <section style="padding: 24px; border-radius: 22px; background: #FFFFFF; display: flex; flex-direction: column; gap: 14px">
+        <h1 style="margin: 0; font-family: Lora, serif; font-size: 26px; font-weight: 600">My consulting hours</h1>
+        <p style="margin: 0; font-size: 14px; line-height: 1.55; color: #5F6662">Tap a slot to open or close it. Clients can book 50-minute sessions only in the slots you open. Leave out any times you want free, such as prayer times.</p>
+        <div style="overflow-x: auto"><div role="grid" aria-label="My consulting hours" style="display: flex; flex-direction: column; gap: 6px; font-size: 13px">
+          <div role="row" style="display: grid; grid-template-columns: 70px repeat(7, minmax(72px, 1fr)); gap: 6px; min-width: 640px"><span role="columnheader" style="padding: 4px 8px; color: #5F6662; font-weight: 600">Time</span><sc-for list="{{week}}" as="w" hint-placeholder-count="7"><span role="columnheader" style="padding: 4px 8px; color: #5F6662; font-weight: 600; text-align: center">{{w}}</span></sc-for></div>
+          <sc-for list="{{grid}}" as="r" hint-placeholder-count="6"><div role="row" style="display: grid; grid-template-columns: 70px repeat(7, minmax(72px, 1fr)); gap: 6px; min-width: 640px"><span role="rowheader" style="padding: 10px 8px; font-weight: 600">{{r.t}}</span><sc-for list="{{r.cells}}" as="c" hint-placeholder-count="7"><button type="button" role="gridcell" onClick="{{c.toggle}}" aria-pressed="{{c.on}}" aria-label="{{c.aria}}" style="width: 100%; padding: 10px 8px; border: 0; border-radius: 10px; text-align: center; background: {{c.bg}}; color: {{c.ink}}; font-size: 13px; font-weight: 600; cursor: pointer">{{c.l}}</button></sc-for></div></sc-for>
+        </div></div>
+        <span role="status" style="font-size: 14px; color: #3E4642">{{openCount}} slots open each week</span>
+        <div style="display: flex; gap: 10px; flex-wrap: wrap"><button type="button" style="padding: 11px 18px; border-radius: 999px; border: 0; background: #2F5D50; color: #FFFFFF; font-size: 14px; font-weight: 600">Save hours</button><button type="button" style="padding: 11px 18px; border-radius: 999px; border: 1px solid #C9D6CE; background: #FFFFFF; font-size: 14px; font-weight: 600">Add leave</button></div>
+      </section>
+    </sc-if>
+
+    <sc-if value="{{is.clients}}" hint-placeholder-val="{{ false }}">
+      <section style="padding: 24px; border-radius: 22px; background: #FFFFFF; display: flex; flex-direction: column; gap: 12px">
+        <h1 style="margin: 0; font-family: Lora, serif; font-size: 26px; font-weight: 600">My clients</h1>
+        <span style="font-size: 13px; color: #5F6662">You only see clients currently assigned to you. Names are shown as initials until you open a record.</span>
+        <sc-for list="{{clients}}" as="c" hint-placeholder-count="3">
+          <div style="padding: 14px 16px; border-radius: 16px; background: #F6F8F6; display: flex; flex-wrap: wrap; gap: 10px; justify-content: space-between; align-items: center"><span style="display: flex; flex-direction: column; gap: 2px"><strong>{{c.n}}</strong><span style="font-size: 13px; color: #5F6662">{{c.i}}</span></span><button type="button" onClick="{{c.open}}" style="padding: 9px 14px; border-radius: 999px; border: 1px solid #C9D6CE; background: #FFFFFF; font-size: 13px; font-weight: 600">Open record</button></div>
+        </sc-for>
+      </section>
+    </sc-if>
+
+    <sc-if value="{{is.earnings}}" hint-placeholder-val="{{ false }}">
+      <section style="padding: 24px; border-radius: 22px; background: #FFFFFF; display: flex; flex-direction: column; gap: 16px">
+        <h1 style="margin: 0; font-family: Lora, serif; font-size: 26px; font-weight: 600">Earnings · November</h1>
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px">
+          <sc-for list="{{earn}}" as="e" hint-placeholder-count="4"><div style="padding: 16px; border-radius: 16px; background: {{e.bg}}; display: flex; flex-direction: column; gap: 4px"><span style="font-size: 12px; font-weight: 700; color: #5F6662">{{e.k}}</span><strong style="font-size: 24px">{{e.v}}</strong></div></sc-for>
+        </div>
+        <span style="font-size: 13px; line-height: 1.6; color: #5F6662">You receive 70% of each paid session; Shura keeps 30% and pays the payment-gateway fee from its share. Free first sessions are not paid. Payouts go to your verified bank account every Monday.</span>
+      </section>
+    </sc-if>
+  </main>
+</div>
+<footer style="background: #1E2522; color: #C9C2B6; font-family: Inter, system-ui, sans-serif">
+  <div style="max-width: 1240px; margin: 0 auto; padding: 16px 28px; display: flex; flex-wrap: wrap; gap: 10px 28px; align-items: center; justify-content: space-between; font-size: 13px">
+    <span><strong style="color: #E9E2D6">Shura therapist portal</strong> · Confidential. Every action is recorded in the audit log.</span>
+    <nav aria-label="Footer" style="display: flex; flex-wrap: wrap; gap: 8px 20px"><a href="help.html" style="color: #E9E2D6">Help</a><a href="help.html" style="color: #E9E2D6">Privacy</a><span>security@shura.health</span><span>© 2026 Shura</span></nav>
+  </div>
+</footer>
+</div>
+</template>
+<script type="text/plain" id="dc-logic">
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { tab: 'today', flag: false, closed: ['Fri 09:00', 'Fri 12:00', 'Mon 12:00', 'Tue 12:00', 'Wed 12:00', 'Thu 12:00', 'Sat 12:00', 'Mon 18:00', 'Tue 18:00', 'Wed 18:00', 'Thu 18:00', 'Fri 18:00', 'Sat 18:00'] }; }
+  renderVals() {
+    const S = this.state;
+    const T = [['today', 'Today'], ['availability', 'Availability'], ['clients', 'Clients'], ['earnings', 'Earnings']];
+    const tabs = T.map(([k, t]) => { const on = S.tab === k || (k === 'clients' && S.tab === 'notes'); return { t, on: on ? 'true' : 'false', bg: on ? 'rgba(237,183,102,.2)' : 'transparent', ink: on ? '#EDB766' : '#E9E2D6', pick: () => this.setState({ tab: k }) }; });
+    const is = {}; ['today', 'availability', 'clients', 'earnings', 'notes'].forEach(k => { is[k] = S.tab === k; });
+    const open = () => this.setState({ tab: 'notes' });
+    const today = [
+      { time: '10:00', who: 'Client A.K.', info: 'Session 2 · anxiety, sleep · prefers English', open },
+      { time: '14:00', who: 'Client R.S.', info: 'First session (free) · intake shared', open },
+      { time: '20:15', who: 'Client M.F.', info: 'Session 6 · grief', open }
+    ];
+    const clients = [
+      { n: 'Client A.K.', i: '2 sessions · next Tue 10:00', open },
+      { n: 'Client R.S.', i: 'New · first session today', open },
+      { n: 'Client M.F.', i: '6 sessions · weekly', open }
+    ];
+    const facts = [{ k: 'Concerns (from intake)', v: 'Exam anxiety, poor sleep' }, { k: 'Faith integration', v: 'Welcomed' }, { k: 'Emergency contact', v: 'On file (hidden until needed)' }, { k: 'Last mood shared', v: 'Anxious, Sat' }];
+    const week = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
+    const rows = ['09:00', '10:00', '11:00', '12:00', '14:00', '15:00', '16:00', '18:00', '19:00', '20:00'];
+    const closed = S.closed || [];
+    let openCount = 0;
+    const grid = rows.map(t => ({ t, cells: week.map((w) => {
+      const key = w + ' ' + t;
+      const off = w === 'Sun' || closed.includes(key);
+      if (!off) openCount++;
+      const toggle = () => { if (w === 'Sun') return; this.setState({ closed: off ? closed.filter((k) => k !== key) : closed.concat([key]) }); };
+      if (w === 'Sun') return { l: 'Day off', bg: '#ECEFEC', ink: '#8A918D', on: 'false', aria: key + ', day off', toggle };
+      return off ? { l: 'Closed', bg: '#F1EEE8', ink: '#8A918D', on: 'false', aria: key + ', closed. Tap to open', toggle } : { l: 'Open', bg: '#DCE8DF', ink: '#2F5D50', on: 'true', aria: key + ', open. Tap to close', toggle };
+    }) }));
+    const earn = [{ k: 'Paid sessions', v: '18', bg: '#F6F8F6' }, { k: 'Session fees', v: '₹21,600', bg: '#F6F8F6' }, { k: 'Shura (30%)', v: '₹6,480', bg: '#F3E6CF' }, { k: 'Your share (70%)', v: '₹15,120', bg: '#DCE8DF' }];
+    return { tabs, is, today, clients, facts, week, grid, openCount, earn, showFlag: S.flag, flag: () => this.setState({ flag: true }), unflag: () => this.setState({ flag: false }), backToday: () => this.setState({ tab: 'today' }) };
+  }
+}
+</script>
+</body>
+</html>
