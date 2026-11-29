@@ -49,7 +49,7 @@ button{font:inherit;cursor:pointer}
 @media (prefers-reduced-motion:reduce){.lanternup{animation:none}.dust,.dust:hover{transform:none;transition:none}}
 @media (max-width:900px){.heroside{display:none}}
 @media (max-width:760px){header{gap:12px!important;padding:14px 18px!important}.hlogo img{width:50px!important;height:34px!important}.menubtn{display:flex!important}.mainnav{display:none!important}.mainnav.open{display:flex!important;order:3;width:100%;flex-direction:column;gap:0!important;font-size:17px!important}.mainnav.open a{padding:13px 4px;border-top:1px solid rgba(127,127,127,.22)}.hright{order:2;width:100%;justify-content:space-between}.thsub{display:none}.hright a{padding:9px 14px!important;font-size:14px!important}}
-@media (max-width:600px){.gamegrid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important}.gamedesc{display:none}.gamecard{padding:12px!important;gap:10px!important;border-radius:18px!important}.gamecard strong{font-size:14px!important}.gicon{width:38px!important;height:38px!important;border-radius:12px!important}}.hero2 .rise{animation-fill-mode:both}@media (max-width:900px){.hero2 .jrow ul{grid-template-columns:repeat(4,minmax(0,1fr))!important;row-gap:22px!important}.hero2 .jwave,.hero2 .jdot{display:none!important}.hero2 .hbr{display:none}}@media (max-width:560px){.hero2 .jrow ul{grid-template-columns:repeat(2,minmax(0,1fr))!important}.hero2{min-height:0!important}.hero2 .harch{width:120vw!important}}
+@media (max-width:600px){.gamegrid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important}.gamedesc{display:none}.gamecard{padding:12px!important;gap:10px!important;border-radius:18px!important}.gamecard strong{font-size:14px!important}.gicon{width:38px!important;height:38px!important;border-radius:12px!important}}.hero2 .rise{animation-fill-mode:both}@media (max-width:900px){.hero2 .jlabels{height:auto!important;display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px 10px;margin-top:14px!important}.hero2 .jlabels li{position:static!important;transform:none!important;width:auto!important}.hero2 .hbr{display:none}}@media (max-width:560px){.hero2 .jlabels{grid-template-columns:repeat(2,minmax(0,1fr))!important}.hero2{min-height:0!important}.hero2 .harch{width:120vw!important}}
 @media (prefers-reduced-motion:reduce){.kenburns,.ring,.twinkle,.starspin,.breath,.calmline,.rotb,.dota,.dotb,.logobreathe,.logowrap::before{animation:none}.rise{animation:none;opacity:1}}
 </style>
 <style>.demo-bar{position:sticky;top:0;z-index:50;background:#1E2522;color:#F3EEE4;font:500 13px/1.4 Inter,system-ui,sans-serif;text-align:center;padding:7px 12px}</style>
@@ -87,8 +87,8 @@ button{font:inherit;cursor:pointer}
 <!-- Opening hero (client artwork) -->
 <section id="top" class="hero2" aria-labelledby="hero-title" style="position: relative; overflow: hidden; min-height: calc(100vh - 78px); justify-content: center; box-sizing: border-box; display: flex; flex-direction: column; justify-content: center; gap: clamp(14px, 2.6vh, 30px); padding: clamp(10px, 2vh, 30px) 28px clamp(14px, 2.4vh, 30px); background: radial-gradient(42% 30% at 0% 45%, rgba(64,140,132,.11), transparent 70%), radial-gradient(42% 30% at 100% 45%, rgba(64,140,132,.08), transparent 70%), radial-gradient(70% 75% at 50% 38%, {{t.heroBg1}}, {{t.heroBg2}})">
   <div style="position: relative; max-width: 1240px; width: 100%; margin: 0 auto; display: flex; flex-direction: column; align-items: center; gap: clamp(14px, 2.6vh, 30px)">
-    <div style="position: relative; z-index: 1; display: flex; flex-direction: column; align-items: center; text-align: center; padding-top: clamp(10px, 3vh, 40px); color: {{t.heroInk}}">
-      <svg viewBox="-40 -40 80 80" aria-hidden="true" class="rise" style="width: clamp(46px, 6vh, 72px); height: auto; overflow: visible">
+    <div style="position: relative; z-index: 1; display: flex; flex-direction: column; align-items: center; text-align: center; padding-top: clamp(4px, 1.4vh, 24px); color: {{t.heroInk}}">
+      <svg viewBox="-40 -40 80 80" aria-hidden="true" class="rise" style="width: clamp(34px, 4.6vh, 58px); height: auto; overflow: visible">
         <defs><radialGradient id="hglow2"><stop offset="0" stop-color="#FFE3A3" stop-opacity=".9"></stop><stop offset="1" stop-color="#E8B865" stop-opacity="0"></stop></radialGradient></defs>
         <circle r="34" fill="url(#hglow2)"><animate attributeName="opacity" values=".55;1;.55" dur="5s" repeatCount="indefinite"></animate></circle>
         <g fill="none" stroke="{{t.artAccent}}" stroke-width="2" stroke-linejoin="round" stroke-linecap="round">
@@ -98,99 +98,23 @@ button{font:inherit;cursor:pointer}
           <path d="M-10 18 Q0 14 10 18"></path>
         </g>
       </svg>
-      <h1 id="hero-title" class="rise" style="margin: clamp(6px, 1.4vh, 14px) 0 0; font-family: Lora, serif; font-weight: 600; font-size: clamp(34px, min(4.4vw, 7vh), 76px); line-height: 1.06; letter-spacing: -.01em">Where faith<br>meets healing</h1>
+      <h1 id="hero-title" class="rise" style="margin: clamp(6px, 1.4vh, 14px) 0 0; font-family: Lora, serif; font-weight: 600; font-size: clamp(32px, min(4.2vw, 6.4vh), 72px); line-height: 1.06; letter-spacing: -.01em">Where faith<br>meets healing</h1>
       <p class="rise" style="margin: clamp(10px, 2vh, 20px) 0 0; font-size: clamp(15px, min(1.35vw, 2.4vh), 22px); line-height: 1.55; color: {{t.heroSub}}; animation-delay: .2s">Digital access to qualified Muslim therapists wherever you are,<br class="hbr"> grounded in care and guided by spirituality.</p>
       <div class="rise" style="margin-top: clamp(12px, 2.2vh, 26px); display: flex; gap: 18px; flex-wrap: wrap; justify-content: center; animation-delay: .4s">
         <a href="get-started.html" style="padding: 12px 28px; border-radius: 999px; background: {{t.heroBtn}}; color: {{t.heroBtnInk}}; font-size: clamp(15px, 1.2vw, 19px); font-weight: 600; display: flex; gap: 10px; align-items: center; box-shadow: 0 8px 24px rgba(237,183,102,.22)">Get started <span aria-hidden="true">→</span></a>
         <a href="about.html" style="padding: 12px 30px; border-radius: 999px; border: 1.5px solid {{t.heroBtnLine}}; color: {{t.heroInk}}; font-size: clamp(15px, 1.2vw, 19px); font-weight: 600; display: flex; gap: 10px; align-items: center; background: {{t.heroGhost}}">Learn more <span aria-hidden="true">→</span></a>
       </div>
     </div>
-    <div class="jrow" style="container-type: inline-size; position: relative; z-index: 1; width: 100%; max-width: 1140px">
-      <svg class="jwave" viewBox="0 0 1000 40" preserveAspectRatio="none" aria-hidden="true" style="position: absolute; left: 4%; right: 4%; width: 92%; top: calc(min(160px, 15.6vh, (100cqw - 48px) / 7) * .8375 - 15px); height: 34px; overflow: visible">
-        <path d="M0 20 C40 34 60 6 100 20 S160 34 200 20 S260 6 300 20 S360 34 400 20 S460 6 500 20 S560 34 600 20 S660 6 700 20 S760 34 800 20 S860 6 900 20 S960 34 1000 20" fill="none" stroke="{{t.artMain}}" stroke-width="1.4" vector-effect="non-scaling-stroke" opacity=".7"></path>
-      </svg>
-      <ul aria-label="The Shura journey" style="position: relative; margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 8px; align-items: start">
-      <li class="jstep" style="display: flex; flex-direction: column; align-items: center; text-align: center; gap: 6px; min-width: 0">
-        <svg viewBox="0 0 160 134" aria-hidden="true" style="width: 100%; max-width: min(160px, 15.6vh); height: auto; overflow: visible"><g fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" stroke="{{t.artMain}}">
-  <path d="M20 112 L110 62 L116 70 L28 120 Z"></path><path d="M44 62 L134 112 L128 120 L38 70 Z"></path>
-  <path d="M24 114 L18 122 M130 114 L136 122"></path>
-  <path d="M82 64 Q60 50 30 60 L30 36 Q58 24 82 40 Z"></path><path d="M82 64 Q104 50 134 58 L134 34 Q106 24 82 40 Z"></path>
-  <path d="M30 62 Q58 52 82 68 Q106 54 134 62"></path><path d="M30 66 Q58 56 82 72 Q106 58 134 66"></path>
-  <path d="M38 40 Q54 34 74 42 M38 47 Q54 41 74 49 M38 54 Q54 48 72 55"></path>
-</g>
-<g fill="none" stroke="{{t.artAccent}}" stroke-width="1.5" stroke-linejoin="round"><path d="M108 34 l3 6 6.5 1-4.7 4.6 1.1 6.5-5.9-3.1-5.9 3.1 1.1-6.5-4.7-4.6 6.5-1z"></path><circle cx="108" cy="44" r="12" opacity=".5"></circle></g></svg>
-        <span class="jdot" aria-hidden="true" style="width: 7px; height: 7px; border-radius: 50%; border: 1.5px solid {{t.artMain}}; background: {{t.heroBg2}}; position: relative; z-index: 1"></span>
-        <strong style="margin-top: 2px; font-size: clamp(14px, 1vw, 16px); font-weight: 700; color: {{t.artText}}">Qur’an</strong>
-        <span style="font-size: clamp(12px, .85vw, 13.5px); line-height: 1.45; color: {{t.artSub}}; max-width: 150px">Guidance from divine knowledge</span>
-      </li>
-      <li class="jstep" style="display: flex; flex-direction: column; align-items: center; text-align: center; gap: 6px; min-width: 0">
-        <svg viewBox="0 0 160 134" aria-hidden="true" style="width: 100%; max-width: min(160px, 15.6vh); height: auto; overflow: visible"><g fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" stroke="{{t.artMain}}">
-  <path d="M74 27 Q84 13 94 27 Z"></path><circle cx="84" cy="33" r="10"></circle><path d="M80 42 Q86 49 93 41"></path>
-  <path d="M78 43 Q66 48 62 64 Q58 82 62 100"></path><path d="M90 44 Q97 51 97 61"></path>
-  <path d="M87 49 Q99 63 105 83"></path><path d="M105 83 Q101 62 93 45"></path><path d="M93 45 Q98 41 100 46"></path>
-  <path d="M62 100 Q70 108 92 106 Q112 104 124 106 Q132 109 127 115 Q110 119 70 117 Q58 114 62 100 Z"></path><path d="M92 106 Q102 112 114 110"></path>
-  <path d="M40 124 H140" opacity=".5"></path>
-</g></svg>
-        <span class="jdot" aria-hidden="true" style="width: 7px; height: 7px; border-radius: 50%; border: 1.5px solid {{t.artMain}}; background: {{t.heroBg2}}; position: relative; z-index: 1"></span>
-        <strong style="margin-top: 2px; font-size: clamp(14px, 1vw, 16px); font-weight: 700; color: {{t.artText}}">Reflection</strong>
-        <span style="font-size: clamp(12px, .85vw, 13.5px); line-height: 1.45; color: {{t.artSub}}; max-width: 150px">Contemplation and self-awareness</span>
-      </li>
-      <li class="jstep" style="display: flex; flex-direction: column; align-items: center; text-align: center; gap: 6px; min-width: 0">
-        <svg viewBox="0 0 160 134" aria-hidden="true" style="width: 100%; max-width: min(160px, 15.6vh); height: auto; overflow: visible"><g fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" stroke="{{t.artMain}}">
-  <path d="M44 70 C36 56 44 38 60 36 C66 24 86 22 94 32 C108 28 122 38 120 52 C130 58 128 76 116 80 C112 92 96 96 86 90 C76 98 58 96 54 86 C44 86 40 78 44 70 Z"></path>
-  <path d="M60 50 Q70 43 78 50 Q85 57 95 50 Q102 45 110 50"></path><path d="M52 66 Q62 59 72 66 Q80 72 90 66 Q99 60 110 67"></path>
-  <path d="M64 80 Q74 73 84 80 Q92 85 102 79"></path><path d="M98 38 Q100 47 110 47"></path><path d="M72 36 Q73 44 66 48"></path><path d="M84 30 Q86 38 82 42"></path>
-  <path d="M98 88 Q110 92 116 82"></path><path d="M86 92 Q89 104 85 116"></path><path d="M93 91 Q95 104 92 116"></path>
-</g></svg>
-        <span class="jdot" aria-hidden="true" style="width: 7px; height: 7px; border-radius: 50%; border: 1.5px solid {{t.artMain}}; background: {{t.heroBg2}}; position: relative; z-index: 1"></span>
-        <strong style="margin-top: 2px; font-size: clamp(14px, 1vw, 16px); font-weight: 700; color: {{t.artText}}">Mind</strong>
-        <span style="font-size: clamp(12px, .85vw, 13.5px); line-height: 1.45; color: {{t.artSub}}; max-width: 150px">Understanding thoughts and patterns</span>
-      </li>
-      <li class="jstep" style="display: flex; flex-direction: column; align-items: center; text-align: center; gap: 6px; min-width: 0">
-        <svg viewBox="0 0 160 134" aria-hidden="true" style="width: 100%; max-width: min(160px, 15.6vh); height: auto; overflow: visible"><path d="M80 114 C50 94 36 76 40 58 C44 42 66 38 80 56 C94 38 116 42 120 58 C124 76 110 94 80 114 Z" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" stroke="{{t.artMain}}"></path>
-<g fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" stroke="{{t.artAccent}}"><path d="M80 106 Q78 88 86 74"></path><path d="M83 89 Q69 87 64 75 Q78 74 83 89 Z"></path><path d="M86 78 Q90 65 103 63 Q101 76 86 78 Z"></path></g>
-<circle cx="80" cy="110" r="12" fill="url(#hglow2)"></circle></svg>
-        <span class="jdot" aria-hidden="true" style="width: 7px; height: 7px; border-radius: 50%; border: 1.5px solid {{t.artMain}}; background: {{t.heroBg2}}; position: relative; z-index: 1"></span>
-        <strong style="margin-top: 2px; font-size: clamp(14px, 1vw, 16px); font-weight: 700; color: {{t.artText}}">Heart</strong>
-        <span style="font-size: clamp(12px, .85vw, 13.5px); line-height: 1.45; color: {{t.artSub}}; max-width: 150px">Nourishing faith, emotions and values</span>
-      </li>
-      <li class="jstep" style="display: flex; flex-direction: column; align-items: center; text-align: center; gap: 6px; min-width: 0">
-        <svg viewBox="0 0 160 134" aria-hidden="true" style="width: 100%; max-width: min(160px, 15.6vh); height: auto; overflow: visible"><g fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" stroke="{{t.artMain}}">
-  <path d="M48 62 C42 44 50 34 58 34 C68 34 74 44 71 56 C70 62 66 66 63 68"></path><path d="M63 46 Q67 51 64 57"></path>
-  <path d="M49 63 C39 70 36 86 36 112"></path><path d="M63 68 Q73 74 75 86"></path><path d="M73 84 Q79 92 87 94"></path><path d="M54 70 Q60 92 58 112"></path>
-  <circle cx="114" cy="51" r="10"></circle><path d="M104 48 Q112 38 124 46"></path><path d="M106 57 Q114 67 122 57"></path>
-  <path d="M120 70 Q131 76 128 112"></path><path d="M106 69 Q96 75 94 87"></path><path d="M96 85 Q90 92 84 94"></path><path d="M110 72 Q104 92 106 112"></path>
-  <path d="M30 116 H138" opacity=".5"></path>
-  <path d="M70 8 h26 a9 9 0 0 1 9 9 v7 a9 9 0 0 1-9 9 h-10 l-6 7 v-7 h-10 a9 9 0 0 1-9-9 v-7 a9 9 0 0 1 9-9 z"></path>
-</g>
-<g fill="{{t.artAccent}}"><circle cx="74" cy="20.5" r="2"></circle><circle cx="83" cy="20.5" r="2"></circle><circle cx="92" cy="20.5" r="2"></circle></g></svg>
-        <span class="jdot" aria-hidden="true" style="width: 7px; height: 7px; border-radius: 50%; border: 1.5px solid {{t.artMain}}; background: {{t.heroBg2}}; position: relative; z-index: 1"></span>
-        <strong style="margin-top: 2px; font-size: clamp(14px, 1vw, 16px); font-weight: 700; color: {{t.artText}}">Conversation</strong>
-        <span style="font-size: clamp(12px, .85vw, 13.5px); line-height: 1.45; color: {{t.artSub}}; max-width: 150px">Compassionate, faith-aligned support</span>
-      </li>
-      <li class="jstep" style="display: flex; flex-direction: column; align-items: center; text-align: center; gap: 6px; min-width: 0">
-        <svg viewBox="0 0 160 134" aria-hidden="true" style="width: 100%; max-width: min(160px, 15.6vh); height: auto; overflow: visible"><g fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" stroke="{{t.artMain}}">
-  <path d="M36 66 Q40 100 76 106 L84 106 Q120 100 124 66"></path>
-  <path d="M36 66 Q48 64 54 74 Q64 88 80 88 Q96 88 106 74 Q112 64 124 66"></path>
-  <path d="M36 66 Q31 57 38 55 Q43 55 45 64 M45 64 Q43 52 50 51 Q55 52 55 66 M55 66 Q55 56 61 56 Q65 58 64 72"></path>
-  <path d="M124 66 Q129 57 122 55 Q117 55 115 64 M115 64 Q117 52 110 51 Q105 52 105 66 M105 66 Q105 56 99 56 Q95 58 96 72"></path>
-  <path d="M68 106 Q66 116 60 124 M92 106 Q94 116 100 124"></path>
-</g>
-<g fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" stroke="{{t.artAccent}}"><path d="M80 86 V44"></path><path d="M80 70 Q66 68 60 54 Q75 54 80 70 Z"></path><path d="M80 62 Q92 58 99 44 Q85 44 80 62 Z"></path><path d="M80 50 Q74 40 80 28 Q86 40 80 50 Z"></path></g></svg>
-        <span class="jdot" aria-hidden="true" style="width: 7px; height: 7px; border-radius: 50%; border: 1.5px solid {{t.artMain}}; background: {{t.heroBg2}}; position: relative; z-index: 1"></span>
-        <strong style="margin-top: 2px; font-size: clamp(14px, 1vw, 16px); font-weight: 700; color: {{t.artText}}">Healing</strong>
-        <span style="font-size: clamp(12px, .85vw, 13.5px); line-height: 1.45; color: {{t.artSub}}; max-width: 150px">Inner peace, relief and clarity</span>
-      </li>
-      <li class="jstep" style="display: flex; flex-direction: column; align-items: center; text-align: center; gap: 6px; min-width: 0">
-        <svg viewBox="0 0 160 134" aria-hidden="true" style="width: 100%; max-width: min(160px, 15.6vh); height: auto; overflow: visible"><g fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" stroke="{{t.artAccent}}">
-  <path d="M80 120 Q78 96 80 66 M80 100 Q66 90 54 74 M80 92 Q94 82 106 66 M80 80 Q70 62 62 44 M80 78 Q92 60 98 42 M80 70 Q80 48 80 24 M66 84 Q50 82 38 70 M94 86 Q110 84 122 72 M62 56 Q50 50 44 40 M98 54 Q110 48 116 38"></path>
-  <path d="M80 120 Q68 122 56 128 M80 120 Q92 122 104 128 M78 121 Q74 126 70 132 M82 121 Q86 126 90 132 M70 123 Q60 122 48 124 M90 123 Q100 122 112 124"></path>
-</g>
-<g fill="{{t.artAccent}}" fill-opacity=".28" stroke="{{t.artAccent}}" stroke-width="1.1"><path d="M0 -6 Q4 0 0 6 Q-4 0 0 -6 Z" transform="translate(54 74) rotate(-50)"></path><path d="M0 -6 Q4 0 0 6 Q-4 0 0 -6 Z" transform="translate(46 70) rotate(-70)"></path><path d="M0 -6 Q4 0 0 6 Q-4 0 0 -6 Z" transform="translate(38 70) rotate(-80)"></path><path d="M0 -6 Q4 0 0 6 Q-4 0 0 -6 Z" transform="translate(106 66) rotate(50)"></path><path d="M0 -6 Q4 0 0 6 Q-4 0 0 -6 Z" transform="translate(114 64) rotate(70)"></path><path d="M0 -6 Q4 0 0 6 Q-4 0 0 -6 Z" transform="translate(122 72) rotate(80)"></path><path d="M0 -6 Q4 0 0 6 Q-4 0 0 -6 Z" transform="translate(62 44) rotate(-30)"></path><path d="M0 -6 Q4 0 0 6 Q-4 0 0 -6 Z" transform="translate(56 40) rotate(-60)"></path><path d="M0 -6 Q4 0 0 6 Q-4 0 0 -6 Z" transform="translate(44 40) rotate(-50)"></path><path d="M0 -6 Q4 0 0 6 Q-4 0 0 -6 Z" transform="translate(98 42) rotate(30)"></path><path d="M0 -6 Q4 0 0 6 Q-4 0 0 -6 Z" transform="translate(104 38) rotate(60)"></path><path d="M0 -6 Q4 0 0 6 Q-4 0 0 -6 Z" transform="translate(116 38) rotate(50)"></path><path d="M0 -6 Q4 0 0 6 Q-4 0 0 -6 Z" transform="translate(80 24) rotate(0)"></path><path d="M0 -6 Q4 0 0 6 Q-4 0 0 -6 Z" transform="translate(74 20) rotate(-30)"></path><path d="M0 -6 Q4 0 0 6 Q-4 0 0 -6 Z" transform="translate(86 20) rotate(30)"></path><path d="M0 -6 Q4 0 0 6 Q-4 0 0 -6 Z" transform="translate(70 30) rotate(-40)"></path><path d="M0 -6 Q4 0 0 6 Q-4 0 0 -6 Z" transform="translate(90 30) rotate(40)"></path><path d="M0 -6 Q4 0 0 6 Q-4 0 0 -6 Z" transform="translate(62 56) rotate(-70)"></path><path d="M0 -6 Q4 0 0 6 Q-4 0 0 -6 Z" transform="translate(98 54) rotate(70)"></path><path d="M0 -6 Q4 0 0 6 Q-4 0 0 -6 Z" transform="translate(50 60) rotate(-60)"></path><path d="M0 -6 Q4 0 0 6 Q-4 0 0 -6 Z" transform="translate(110 58) rotate(60)"></path><path d="M0 -6 Q4 0 0 6 Q-4 0 0 -6 Z" transform="translate(68 36) rotate(-20)"></path><path d="M0 -6 Q4 0 0 6 Q-4 0 0 -6 Z" transform="translate(92 36) rotate(20)"></path><path d="M0 -6 Q4 0 0 6 Q-4 0 0 -6 Z" transform="translate(80 36) rotate(0)"></path><path d="M0 -6 Q4 0 0 6 Q-4 0 0 -6 Z" transform="translate(58 30) rotate(-40)"></path><path d="M0 -6 Q4 0 0 6 Q-4 0 0 -6 Z" transform="translate(102 30) rotate(40)"></path><path d="M0 -6 Q4 0 0 6 Q-4 0 0 -6 Z" transform="translate(80 12) rotate(0)"></path><path d="M0 -6 Q4 0 0 6 Q-4 0 0 -6 Z" transform="translate(48 52) rotate(-80)"></path><path d="M0 -6 Q4 0 0 6 Q-4 0 0 -6 Z" transform="translate(112 50) rotate(80)"></path><path d="M0 -6 Q4 0 0 6 Q-4 0 0 -6 Z" transform="translate(72 48) rotate(-10)"></path><path d="M0 -6 Q4 0 0 6 Q-4 0 0 -6 Z" transform="translate(88 48) rotate(10)"></path></g></svg>
-        <span class="jdot" aria-hidden="true" style="width: 7px; height: 7px; border-radius: 50%; border: 1.5px solid {{t.artMain}}; background: {{t.heroBg2}}; position: relative; z-index: 1"></span>
-        <strong style="margin-top: 2px; font-size: clamp(14px, 1vw, 16px); font-weight: 700; color: {{t.artText}}">Growth</strong>
-        <span style="font-size: clamp(12px, .85vw, 13.5px); line-height: 1.45; color: {{t.artSub}}; max-width: 150px">Becoming your best self, for the sake of Allah</span>
-      </li>
+    <div class="jrow" style="position: relative; z-index: 1; width: min(1240px, 100%, calc(22.5vh * 5.234)); margin: 0 auto">
+      <img src="{{journeyImg}}" alt="" aria-hidden="true" width="2010" height="384" style="display: block; width: 100%; height: auto">
+      <ul class="jlabels" aria-label="The Shura journey" style="position: relative; margin: 6px 0 0; padding: 0; list-style: none; height: clamp(54px, 6.8vh, 64px)">
+        <li style="position: absolute; top: 0; left: 6.79%; transform: translateX(-50%); width: 15%; text-align: center; display: flex; flex-direction: column; gap: 3px"><strong style="font-size: clamp(13px, 1vw, 16px); font-weight: 700; color: {{t.artText}}">Qur’an</strong><span style="font-size: clamp(11px, .8vw, 13px); line-height: 1.4; color: {{t.artSub}}">Guidance from divine knowledge</span></li>
+        <li style="position: absolute; top: 0; left: 20.25%; transform: translateX(-50%); width: 15%; text-align: center; display: flex; flex-direction: column; gap: 3px"><strong style="font-size: clamp(13px, 1vw, 16px); font-weight: 700; color: {{t.artText}}">Reflection</strong><span style="font-size: clamp(11px, .8vw, 13px); line-height: 1.4; color: {{t.artSub}}">Contemplation and self-awareness</span></li>
+        <li style="position: absolute; top: 0; left: 34.65%; transform: translateX(-50%); width: 15%; text-align: center; display: flex; flex-direction: column; gap: 3px"><strong style="font-size: clamp(13px, 1vw, 16px); font-weight: 700; color: {{t.artText}}">Mind</strong><span style="font-size: clamp(11px, .8vw, 13px); line-height: 1.4; color: {{t.artSub}}">Understanding thoughts and patterns</span></li>
+        <li style="position: absolute; top: 0; left: 48.81%; transform: translateX(-50%); width: 15%; text-align: center; display: flex; flex-direction: column; gap: 3px"><strong style="font-size: clamp(13px, 1vw, 16px); font-weight: 700; color: {{t.artText}}">Heart</strong><span style="font-size: clamp(11px, .8vw, 13px); line-height: 1.4; color: {{t.artSub}}">Nourishing faith, emotions and values</span></li>
+        <li style="position: absolute; top: 0; left: 62.86%; transform: translateX(-50%); width: 15%; text-align: center; display: flex; flex-direction: column; gap: 3px"><strong style="font-size: clamp(13px, 1vw, 16px); font-weight: 700; color: {{t.artText}}">Conversation</strong><span style="font-size: clamp(11px, .8vw, 13px); line-height: 1.4; color: {{t.artSub}}">Compassionate, faith-aligned support</span></li>
+        <li style="position: absolute; top: 0; left: 77.81%; transform: translateX(-50%); width: 15%; text-align: center; display: flex; flex-direction: column; gap: 3px"><strong style="font-size: clamp(13px, 1vw, 16px); font-weight: 700; color: {{t.artText}}">Healing</strong><span style="font-size: clamp(11px, .8vw, 13px); line-height: 1.4; color: {{t.artSub}}">Inner peace, relief and clarity</span></li>
+        <li style="position: absolute; top: 0; left: 91.8%; transform: translateX(-50%); width: 15%; text-align: center; display: flex; flex-direction: column; gap: 3px"><strong style="font-size: clamp(13px, 1vw, 16px); font-weight: 700; color: {{t.artText}}">Growth</strong><span style="font-size: clamp(11px, .8vw, 13px); line-height: 1.4; color: {{t.artSub}}">Becoming your best self, for the sake of Allah</span></li>
       </ul>
     </div>
     <div class="nlbar" style="position: relative; z-index: 1; width: 100%; max-width: 1090px; box-sizing: border-box; padding: clamp(10px, 1.7vh, 20px) clamp(20px, 3vw, 42px); border-radius: 22px; border: 1px solid {{t.heroBtnLine}}; background: {{t.heroBg2}}; display: flex; flex-wrap: wrap; gap: 14px 24px; align-items: center; justify-content: space-between">
@@ -692,7 +616,7 @@ class Component extends DCLogic {
       games, gameTitle, gBreathe: G === 'breathe', gPop: G === 'pop', gLantern: G === 'lantern', gSort: G === 'sort', gGround: G === 'ground', gTasbih: G === 'tasbih',
       mBefore, mAfter, mNote, setBefore, setAfter, bScale, bText, bCount, bBtn, bToggle, bubbles, popNote, popReset,
       lText, lWrite, lDone, lCant, lType, lRelease, lAgain, sText, sCant, sType, sMine, sAllah, mineList, allahList,
-      grActive, grDone, grNum: grCur[0], grPrompt: grCur[1], grDots, grTap, grReset, grLeft: grCur[0] - grN, tPhrase, tShown, tProgress, tTap, tReset, fq, setFq, matchOn, showAllT, vidOn: !!S.vidOn, playVid: () => this.setState({ vidOn: true }),
+      grActive, grDone, grNum: grCur[0], grPrompt: grCur[1], grDots, grTap, grReset, grLeft: grCur[0] - grN, tPhrase, tShown, tProgress, tTap, tReset, fq, setFq, matchOn, showAllT, journeyImg: N ? 'assets/img/journey-dark.png' : 'assets/img/journey-light.png', vidOn: !!S.vidOn, playVid: () => this.setState({ vidOn: true }),
       hubTabs, hubTopics, hubIsVerses, hubEmpty, hubHas, hubWhat, hubCards, hubMore, hubLeft, hubShowMore, values, trust, faqs, partner, voiceDots });
   }
   setSkin(v) { this.setState({ skin: v }); try { localStorage.setItem('shura.skin', v); } catch (e) {} }
