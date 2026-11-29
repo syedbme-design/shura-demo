@@ -136,9 +136,9 @@ input,select{font:inherit}
         <p style="margin: 0 0 4px; font-size: 15px; line-height: 1.6; color: #3E4642">Choose as many as you like. This helps us suggest the right therapist. Only you and your therapist will see it.</p>
         <span style="font-size: 15px; font-weight: 600">Things on my mind</span>
         <div role="group" style="display: flex; gap: 8px; flex-wrap: wrap"><sc-for list="{{topics}}" as="c" hint-placeholder-count="6"><button type="button" onClick="{{c.pick}}" aria-pressed="{{c.on}}" style="padding: 10px 16px; border-radius: 999px; border: 1px solid {{c.border}}; background: {{c.bg}}; color: {{c.ink}}; font-size: 14px; font-weight: 600">{{c.mark}}{{c.t}}</button></sc-for></div>
-        <button type="button" onClick="{{toggleAll}}" aria-expanded="{{allExp}}" style="align-self: flex-start; padding: 0; border: 0; background: transparent; color: #2F5D50; font-size: 14px; font-weight: 600; text-decoration: underline; cursor: pointer">{{allLabel}}</button>
         <label for="oth" style="font-size: 15px; font-weight: 600">Something else? <span style="font-weight: 400; color: #5F6662">(optional)</span></label>
         <input id="oth" type="text" value="{{other}}" onInput="{{setOther}}" placeholder="In a few words" style="padding: 14px 16px; border-radius: 14px; border: 1px solid #D3C9B8; background: #FFFFFF; font-size: 16px">
+        <sc-if value="{{otherCrisis}}" hint-placeholder-val="{{ false }}"><div role="alert" style="padding: 14px 16px; border-radius: 14px; background: #F7DECF; font-size: 14px; line-height: 1.55; color: #5A2A1E"><strong>You don’t have to carry this alone.</strong> If you might act on these thoughts, please call your local emergency number now, or reach a free helpline. <a href="help.html" style="font-weight: 600; text-decoration: underline">Helplines by country</a></div></sc-if>
         <span style="font-size: 15px; font-weight: 600">Have you spoken with a therapist or counsellor before?</span>
         <div role="group" style="display: flex; gap: 8px; flex-wrap: wrap"><sc-for list="{{before}}" as="c" hint-placeholder-count="6"><button type="button" onClick="{{c.pick}}" aria-pressed="{{c.on}}" style="padding: 10px 16px; border-radius: 999px; border: 1px solid {{c.border}}; background: {{c.bg}}; color: {{c.ink}}; font-size: 14px; font-weight: 600">{{c.mark}}{{c.t}}</button></sc-for></div>
         <label for="hope" style="font-size: 15px; font-weight: 600">What would you like to feel or change? <span style="font-weight: 400; color: #5F6662">(optional)</span></label>
@@ -307,6 +307,85 @@ const SHURA = (() => {
   return api;
 })();
 
+// ---- Concern mapping: everyday words → specialisations (kept private, never shown as a list) ----
+const SHURA_MAP = [
+  [/marri|husband|wife|spouse|nikah|my partner|couple/, ['Marital', 'Relationship issues']],
+  [/divorc|separat|talaq|khula|split up|break ?up/, ['Divorce', 'Marital']],
+  [/pre.?marital|engaged|engagement|getting married|rishta|proposal|before (the )?wedding/, ['Premarital']],
+  [/cheat|affair|unfaithful|infidelity|betray/, ['Infidelity']],
+  [/relationship|boyfriend|girlfriend|friendship/, ['Relationship issues']],
+  [/anxi|panic|worr|nervous|scared|fear|phobia/, ['Anxiety']],
+  [/depress|low mood|feeling low|sad|hopeless|empty|numb|no energy|no motivation|crying/, ['Depression', 'Mood disorders']],
+  [/mood swing|up and down/, ['Mood disorders']],
+  [/stress|pressure|burn.?out|overwhelm|too much on/, ['Stress', 'Coping skills']],
+  [/cope|coping|can.?t handle/, ['Coping skills']],
+  [/grief|griev|loss|lost my|died|death|passed away|bereave|mourn|miscarri/, ['Grief']],
+  [/anger|angry|temper|rage|shout|lose my cool/, ['Anger management']],
+  [/aggress|violent|fight(ing)? a lot/, ['Aggression management']],
+  [/sleep|insomnia|nightmare|awake at night/, ['Sleep or insomnia']],
+  [/parent|my (child|son|daughter|kid)|children|toddler|raising/, ['Parenting', 'Child issues']],
+  [/family|in.?laws?|mother.?in.?law|sibling|brother|sister|home is/, ['Family conflict']],
+  [/school|exam|study|studies|college|university|grades|homework/, ['School issues', 'Education and learning disabilities']],
+  [/learning (difficult|disab)|dyslexi/, ['Education and learning disabilities']],
+  [/job|career|work|boss|office|unemploy|business/, ['Career guidance', 'Stress']],
+  [/faith|iman|imaan|doubt|religio|islam|deen|prayer|salah|spiritual|allah|god/, ['Faith & doubts', 'Spirituality']],
+  [/waswas|wasw|intrusive thought|ocd|obsess|compuls|checking again|keep washing/, ['Obsessive-compulsive disorder (OCD)']],
+  [/trauma|ptsd|flashback|accident|war|refugee/, ['Trauma', 'Post-traumatic stress disorder (PTSD)']],
+  [/sexual abuse|molest|rape|assault/, ['Sexual abuse', 'Trauma']],
+  [/domestic|hits me|beats me|abusive|abuse/, ['Domestic violence', 'Trauma']],
+  [/self.?esteem|confiden|worthless|not good enough|hate myself|insecur/, ['Self-esteem']],
+  [/lonel|alone|isolat|no friends|left out/, ['Peer relationships', 'Self-esteem']],
+  [/bully|bullied/, ['Bullying']],
+  [/porn/, ['Pornography', 'Addiction']],
+  [/drug|weed|cannabis|cocaine|substance/, ['Drug use', 'Substance use', 'Addiction']],
+  [/alcohol|drink(ing)?|drunk/, ['Alcohol use', 'Substance use']],
+  [/gambl|betting|casino/, ['Gambling', 'Addiction']],
+  [/gaming|video game/, ['Video game addiction']],
+  [/phone|social media|internet|scrolling|screen time/, ['Internet addiction']],
+  [/addict/, ['Addiction']],
+  [/eating|food|binge|purg|anorexi|bulimi|starv/, ['Eating disorders']],
+  [/weight/, ['Weight issues']],
+  [/obes/, ['Obesity', 'Weight issues']],
+  [/adhd|attention|can.?t focus|hyperactiv/, ['ADHD']],
+  [/autis|asperger/, ['Autism', 'Asperger’s syndrome']],
+  [/sensory/, ['Sensory processing']],
+  [/develop(ment)?al|delay/, ['Developmental disorders']],
+  [/intellectual/, ['Intellectual disability']],
+  [/bipolar|mania|manic/, ['Bipolar disorder']],
+  [/psychos|hearing voices|hallucinat|paranoi/, ['Psychosis']],
+  [/borderline|bpd/, ['Borderline personality disorder (BPD)', 'Personality disorders']],
+  [/narcissis/, ['Narcissistic personality disorder (NPD)']],
+  [/personality/, ['Personality disorders']],
+  [/antisocial/, ['Antisocial personality']],
+  [/dissociat|feel unreal|out of my body/, ['Dissociative disorders (DID)']],
+  [/pregnan|postpartum|post.?natal|after (the )?birth|baby blues|new (mum|mom|mother)/, ['Pregnancy, prenatal and postpartum']],
+  [/infertil|conceiv|ivf/, ['Infertility']],
+  [/chronic pain|back pain|migraine|pain/, ['Chronic pain']],
+  [/illness|diagnos|cancer|diabet|sick/, ['Chronic illness']],
+  [/elder|old age|ageing|aging|dementia/, ['Elderly persons’ disorders']],
+  [/medicat|medicine|pills|antidepress/, ['Medication management']],
+  [/brain injury|head injury|concussion/, ['Traumatic brain injury (TBI)']],
+  [/impuls/, ['Impulse control disorders', 'Chronic impulsivity']],
+  [/hoard/, ['Hoarding']],
+  [/codependen|people.?pleas/, ['Codependency']],
+  [/caste/, ['Caste issues']],
+  [/habit|routine|lifestyle|healthier/, ['Lifestyle changes']],
+  [/behaviou?r/, ['Behavioural issues']],
+  [/teen|teenager|adolescen/, ['Teen violence', 'Child issues']],
+  [/emotion/, ['Emotional disturbance']],
+  [/\bmen\b|as a man|brother(hood)?/, ['Men’s issues']],
+  [/\bwomen\b|as a woman|sisterhood/, ['Women’s issues']],
+  [/suicid|kill myself|end (my|it all)|want to die|don.?t want to (live|be here)|no reason to live/, ['Suicidal thoughts'], true],
+  [/self.?harm|cutting|cut myself|hurt(ing)? myself|burn myself/, ['Self-harming'], true]
+];
+const shuraMapConcerns = (text) => {
+  const t = ' ' + (text || '').toLowerCase() + ' ';
+  const out = []; let crisis = false;
+  if (!t.trim()) return { concerns: out, crisis };
+  for (const [re, list, c] of SHURA_MAP) if (re.test(t)) { list.forEach(x => { if (!out.includes(x)) out.push(x); }); if (c) crisis = true; }
+  return { concerns: out, crisis };
+};
+
 // ---- Sakina: quick-answer assistant (built-in answers, no network) ----
 function sakinaVals(c) {
   const S = c.state || {};
@@ -387,7 +466,7 @@ class Component extends DCLogic {
     const is = {}; ['signin', 'code', 'about', 'parent', 'concerns', 'approach', 'match', 'schedule', 'safety', 'done'].forEach(k => { is[k] = cur === k; });
     const dots = flow.slice(0, -1).map((k, i) => ({ label: 'Step ' + (i + 1) + (i < step ? ' done' : ''), bg: i <= step ? '#2F5D50' : '#D9D0C1' }));
     const top = () => { try { window.scrollTo(0, 0); } catch (e) {} };
-    const prefsOf = () => ({ topics: S.topics, other: S.other, before: S.before, hope: S.hope, approach: S.approach, pref: S.pref, langs: S.langs, modes: S.modes, days: S.days, times: S.times, ecName: S.ecName, reminders: S.reminders });
+    const prefsOf = () => ({ concerns: S.topics.concat(shuraMapConcerns(S.other).concerns).filter((x, i, a) => a.indexOf(x) === i), topics: S.topics, other: S.other, before: S.before, hope: S.hope, approach: S.approach, pref: S.pref, langs: S.langs, modes: S.modes, days: S.days, times: S.times, ecName: S.ecName, reminders: S.reminders });
     const save = () => { const prev = SHURA.get('shura.lastEmail', ''); if (prev && prev !== S.email) ['shura.bookings', 'shura.msgs', 'shura.moods'].forEach(k => SHURA.set(k, null)); SHURA.set('shura.lastEmail', S.email); const old = SHURA.user() || {}; SHURA.saveUser(Object.assign({}, old, { name: (S.name || '').trim() || old.name || S.email.split('@')[0], email: S.email, provider: S.provider, teen: S.teen, prefs: prefsOf(), joined: old.joined || new Date().toISOString() })); };
     const go = n => { if (flow[n] === 'done') save(); this.setState({ step: n }); top(); };
     const next = () => go(step + 1), back = () => go(Math.max(S.editing ? flow.indexOf('concerns') : 0, step - 1));
@@ -425,8 +504,7 @@ class Component extends DCLogic {
       this.setState({ email, name: name || S.name, provider, step: provider === 'google' ? 2 : 1, gDlg: false, emErr: '', gErr: '' }); top();
     };
     const COMMON = ['Anxiety', 'Depression', 'Stress', 'Family conflict', 'Marital', 'Grief', 'Faith & doubts', 'Trauma', 'Anger management', 'Sleep or insomnia', 'Self-esteem', 'Relationship issues', 'Career guidance', 'School issues', 'Parenting'];
-    const ALL = ["ADHD", "Addiction", "Aggression management", "Alcohol use", "Anger management", "Antisocial personality", "Anxiety", "Asperger’s syndrome", "Autism", "Behavioural issues", "Bipolar disorder", "Borderline personality disorder (BPD)", "Bullying", "Career guidance", "Caste issues", "Child issues", "Chronic illness", "Chronic impulsivity", "Chronic pain", "Codependency", "Coping skills", "Depression", "Developmental disorders", "Dissociative disorders (DID)", "Divorce", "Domestic violence", "Drug use", "Eating disorders", "Education and learning disabilities", "Elderly persons’ disorders", "Emotional disturbance", "Faith & doubts", "Family conflict", "Gambling", "Grief", "Hoarding", "Impulse control disorders", "Infertility", "Infidelity", "Intellectual disability", "Internet addiction", "Lifestyle changes", "Marital", "Medication management", "Men’s issues", "Mood disorders", "Narcissistic personality disorder (NPD)", "Obesity", "Obsessive-compulsive disorder (OCD)", "Oppositional defiant disorder (ODD)", "Parenting", "Peer relationships", "Personality disorders", "Pornography", "Post-traumatic stress disorder (PTSD)", "Pregnancy, prenatal and postpartum", "Premarital", "Psychosis", "Relationship issues", "School issues", "Self-esteem", "Self-harming", "Sensory processing", "Sexual abuse", "Sleep or insomnia", "Spirituality", "Stress", "Substance use", "Suicidal thoughts", "Teen violence", "Trauma", "Traumatic brain injury (TBI)", "Video game addiction", "Weight issues", "Women’s issues"];
-    const shown = S.showAll ? ALL : COMMON.concat(S.topics.filter(x => !COMMON.includes(x)));
+    const shown = COMMON.concat(S.topics.filter(x => !COMMON.includes(x)));
     const U0 = SHURA.user();
     const codeFull = S.code.every(d => /^\d$/.test(d));
     return {
@@ -444,7 +522,7 @@ class Component extends DCLogic {
       name: S.name, setName: e => this.setState({ name: val(e), aboutErr: '' }),
       c1: S.c1, c2: S.c2, tC1: e => this.setState({ c1: e && e.target ? !!e.target.checked : !S.c1, aboutErr: '' }), tC2: e => this.setState({ c2: e && e.target ? !!e.target.checked : !S.c2, aboutErr: '' }),
       aboutErr: S.aboutErr,
-      topics: multi('topics', shown), toggleAll: () => this.setState({ showAll: !S.showAll }), allExp: S.showAll ? 'true' : 'false', allLabel: S.showAll ? 'Show fewer' : 'Show all ' + ALL.length + ' concerns',
+      topics: multi('topics', shown),
       before: single('before', ['Yes', 'No', 'I’d rather not say']),
       pref: single('pref', ['Sister', 'Brother', 'No preference']),
       langs: multi('langs', ['English', 'Arabic', 'Urdu', 'Hindi', 'Bengali', 'Malay', 'Indonesian', 'Turkish', 'French', 'Somali', 'Tamil']),
@@ -452,7 +530,7 @@ class Component extends DCLogic {
       days: multi('days', ['Weekdays', 'Weekends']),
       times: multi('times', ['Morning', 'Afternoon', 'Evening', 'After Maghrib', 'Late night']),
       reminders: multi('reminders', ['Email', 'SMS', 'WhatsApp']),
-      other: S.other, hope: S.hope, ecName: S.ecName,
+      other: S.other, hope: S.hope, ecName: S.ecName, otherCrisis: shuraMapConcerns(S.other + ' ' + S.hope).crisis,
       setOther: e => this.setState({ other: val(e) }), setHope: e => this.setState({ hope: val(e) }), setEcName: e => this.setState({ ecName: val(e) }),
       setAdult: () => this.setState({ teen: false }), setTeen: () => this.setState({ teen: true }),
       adultOn: T ? 'false' : 'true', teenOn: T ? 'true' : 'false', adultRing: T ? '#D3C9B8' : '#2F5D50', teenRing: T ? '#2F5D50' : '#D3C9B8',

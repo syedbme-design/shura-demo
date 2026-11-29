@@ -178,6 +178,85 @@ const SHURA = (() => {
   return api;
 })();
 
+// ---- Concern mapping: everyday words → specialisations (kept private, never shown as a list) ----
+const SHURA_MAP = [
+  [/marri|husband|wife|spouse|nikah|my partner|couple/, ['Marital', 'Relationship issues']],
+  [/divorc|separat|talaq|khula|split up|break ?up/, ['Divorce', 'Marital']],
+  [/pre.?marital|engaged|engagement|getting married|rishta|proposal|before (the )?wedding/, ['Premarital']],
+  [/cheat|affair|unfaithful|infidelity|betray/, ['Infidelity']],
+  [/relationship|boyfriend|girlfriend|friendship/, ['Relationship issues']],
+  [/anxi|panic|worr|nervous|scared|fear|phobia/, ['Anxiety']],
+  [/depress|low mood|feeling low|sad|hopeless|empty|numb|no energy|no motivation|crying/, ['Depression', 'Mood disorders']],
+  [/mood swing|up and down/, ['Mood disorders']],
+  [/stress|pressure|burn.?out|overwhelm|too much on/, ['Stress', 'Coping skills']],
+  [/cope|coping|can.?t handle/, ['Coping skills']],
+  [/grief|griev|loss|lost my|died|death|passed away|bereave|mourn|miscarri/, ['Grief']],
+  [/anger|angry|temper|rage|shout|lose my cool/, ['Anger management']],
+  [/aggress|violent|fight(ing)? a lot/, ['Aggression management']],
+  [/sleep|insomnia|nightmare|awake at night/, ['Sleep or insomnia']],
+  [/parent|my (child|son|daughter|kid)|children|toddler|raising/, ['Parenting', 'Child issues']],
+  [/family|in.?laws?|mother.?in.?law|sibling|brother|sister|home is/, ['Family conflict']],
+  [/school|exam|study|studies|college|university|grades|homework/, ['School issues', 'Education and learning disabilities']],
+  [/learning (difficult|disab)|dyslexi/, ['Education and learning disabilities']],
+  [/job|career|work|boss|office|unemploy|business/, ['Career guidance', 'Stress']],
+  [/faith|iman|imaan|doubt|religio|islam|deen|prayer|salah|spiritual|allah|god/, ['Faith & doubts', 'Spirituality']],
+  [/waswas|wasw|intrusive thought|ocd|obsess|compuls|checking again|keep washing/, ['Obsessive-compulsive disorder (OCD)']],
+  [/trauma|ptsd|flashback|accident|war|refugee/, ['Trauma', 'Post-traumatic stress disorder (PTSD)']],
+  [/sexual abuse|molest|rape|assault/, ['Sexual abuse', 'Trauma']],
+  [/domestic|hits me|beats me|abusive|abuse/, ['Domestic violence', 'Trauma']],
+  [/self.?esteem|confiden|worthless|not good enough|hate myself|insecur/, ['Self-esteem']],
+  [/lonel|alone|isolat|no friends|left out/, ['Peer relationships', 'Self-esteem']],
+  [/bully|bullied/, ['Bullying']],
+  [/porn/, ['Pornography', 'Addiction']],
+  [/drug|weed|cannabis|cocaine|substance/, ['Drug use', 'Substance use', 'Addiction']],
+  [/alcohol|drink(ing)?|drunk/, ['Alcohol use', 'Substance use']],
+  [/gambl|betting|casino/, ['Gambling', 'Addiction']],
+  [/gaming|video game/, ['Video game addiction']],
+  [/phone|social media|internet|scrolling|screen time/, ['Internet addiction']],
+  [/addict/, ['Addiction']],
+  [/eating|food|binge|purg|anorexi|bulimi|starv/, ['Eating disorders']],
+  [/weight/, ['Weight issues']],
+  [/obes/, ['Obesity', 'Weight issues']],
+  [/adhd|attention|can.?t focus|hyperactiv/, ['ADHD']],
+  [/autis|asperger/, ['Autism', 'Asperger’s syndrome']],
+  [/sensory/, ['Sensory processing']],
+  [/develop(ment)?al|delay/, ['Developmental disorders']],
+  [/intellectual/, ['Intellectual disability']],
+  [/bipolar|mania|manic/, ['Bipolar disorder']],
+  [/psychos|hearing voices|hallucinat|paranoi/, ['Psychosis']],
+  [/borderline|bpd/, ['Borderline personality disorder (BPD)', 'Personality disorders']],
+  [/narcissis/, ['Narcissistic personality disorder (NPD)']],
+  [/personality/, ['Personality disorders']],
+  [/antisocial/, ['Antisocial personality']],
+  [/dissociat|feel unreal|out of my body/, ['Dissociative disorders (DID)']],
+  [/pregnan|postpartum|post.?natal|after (the )?birth|baby blues|new (mum|mom|mother)/, ['Pregnancy, prenatal and postpartum']],
+  [/infertil|conceiv|ivf/, ['Infertility']],
+  [/chronic pain|back pain|migraine|pain/, ['Chronic pain']],
+  [/illness|diagnos|cancer|diabet|sick/, ['Chronic illness']],
+  [/elder|old age|ageing|aging|dementia/, ['Elderly persons’ disorders']],
+  [/medicat|medicine|pills|antidepress/, ['Medication management']],
+  [/brain injury|head injury|concussion/, ['Traumatic brain injury (TBI)']],
+  [/impuls/, ['Impulse control disorders', 'Chronic impulsivity']],
+  [/hoard/, ['Hoarding']],
+  [/codependen|people.?pleas/, ['Codependency']],
+  [/caste/, ['Caste issues']],
+  [/habit|routine|lifestyle|healthier/, ['Lifestyle changes']],
+  [/behaviou?r/, ['Behavioural issues']],
+  [/teen|teenager|adolescen/, ['Teen violence', 'Child issues']],
+  [/emotion/, ['Emotional disturbance']],
+  [/\bmen\b|as a man|brother(hood)?/, ['Men’s issues']],
+  [/\bwomen\b|as a woman|sisterhood/, ['Women’s issues']],
+  [/suicid|kill myself|end (my|it all)|want to die|don.?t want to (live|be here)|no reason to live/, ['Suicidal thoughts'], true],
+  [/self.?harm|cutting|cut myself|hurt(ing)? myself|burn myself/, ['Self-harming'], true]
+];
+const shuraMapConcerns = (text) => {
+  const t = ' ' + (text || '').toLowerCase() + ' ';
+  const out = []; let crisis = false;
+  if (!t.trim()) return { concerns: out, crisis };
+  for (const [re, list, c] of SHURA_MAP) if (re.test(t)) { list.forEach(x => { if (!out.includes(x)) out.push(x); }); if (c) crisis = true; }
+  return { concerns: out, crisis };
+};
+
 // ---- Sakina: quick-answer assistant (built-in answers, no network) ----
 function sakinaVals(c) {
   const S = c.state || {};
@@ -331,7 +410,6 @@ class Component extends DCLogic {
     const CONCERNS = ["ADHD", "Addiction", "Aggression management", "Alcohol use", "Anger management", "Antisocial personality", "Anxiety", "Asperger’s syndrome", "Autism", "Behavioural issues", "Bipolar disorder", "Borderline personality disorder (BPD)", "Bullying", "Career guidance", "Caste issues", "Child issues", "Chronic illness", "Chronic impulsivity", "Chronic pain", "Codependency", "Coping skills", "Depression", "Developmental disorders", "Dissociative disorders (DID)", "Divorce", "Domestic violence", "Drug use", "Eating disorders", "Education and learning disabilities", "Elderly persons’ disorders", "Emotional disturbance", "Faith & doubts", "Family conflict", "Gambling", "Grief", "Hoarding", "Impulse control disorders", "Infertility", "Infidelity", "Intellectual disability", "Internet addiction", "Lifestyle changes", "Marital", "Medication management", "Men’s issues", "Mood disorders", "Narcissistic personality disorder (NPD)", "Obesity", "Obsessive-compulsive disorder (OCD)", "Oppositional defiant disorder (ODD)", "Parenting", "Peer relationships", "Personality disorders", "Pornography", "Post-traumatic stress disorder (PTSD)", "Pregnancy, prenatal and postpartum", "Premarital", "Psychosis", "Relationship issues", "School issues", "Self-esteem", "Self-harming", "Sensory processing", "Sexual abuse", "Sleep or insomnia", "Spirituality", "Stress", "Substance use", "Suicidal thoughts", "Teen violence", "Trauma", "Traumatic brain injury (TBI)", "Video game addiction", "Weight issues", "Women’s issues"];
     const FDEF = [
       ['type', 'Therapy type', ['Individual','Couple','Family','Child']],
-      ['concern', 'Concern', CONCERNS],
       ['lang', 'Language', ['English','Urdu','Arabic','Hindi','Malay','French']],
       ['mode', 'Session', ['Video','Audio']],
       ['price', 'Price', ['Up to ' + money(1000), money(1000) + ' – ' + money(1500), 'Over ' + money(1500)]],
@@ -342,12 +420,16 @@ class Component extends DCLogic {
     if (!S.fTouched && U && U.prefs && SHURA.get('shura.matchNext', false)) {
       MP = {}; const pr = U.prefs;
       if (pr.pref === 'Sister') MP.gender = 0; else if (pr.pref === 'Brother') MP.gender = 1;
-      const ci = (pr.topics || []).map(x => CONCERNS.indexOf(x)).find(i => i >= 0); if (ci !== undefined) MP.concern = ci;
     }
     const F = MP || S.f || {};
     const setF = (k, v) => this.setState({ f: Object.assign({}, F, { [k]: v }), fopen: null, fTouched: true });
     const matchOn = !!MP, showAllT = () => { SHURA.set('shura.matchNext', null); this.setState({ f: {}, fopen: null, fTouched: true }); };
-    const fits = (p) => FDEF.every(([k, , opts]) => {
+    const needTxt = S.need || '';
+    const prefConc = (MP && U && U.prefs) ? (U.prefs.concerns || (U.prefs.topics || []).concat(shuraMapConcerns(U.prefs.other || '').concerns)) : [];
+    const mapped = shuraMapConcerns(needTxt);
+    const wantC = needTxt.trim() ? mapped.concerns : prefConc;
+    const byNeed = (p) => !wantC.length || (p.concern || []).some(c => wantC.includes(c));
+    const fitsF = (p) => FDEF.every(([k, , opts]) => {
       const i = F[k]; if (i === undefined || i === null) return true;
       const o = opts[i];
       if (k === 'price') return i === 0 ? p.fee <= 1000 : i === 1 ? (p.fee > 1000 && p.fee <= 1500) : p.fee > 1500;
@@ -355,7 +437,7 @@ class Component extends DCLogic {
       if (k === 'maghrib') return p.maghrib;
       return (p[k] || []).includes(o);
     });
-    const anyFilter = Object.values(F).some(v => v !== undefined && v !== null);
+    const anyFilter = Object.values(F).some(v => v !== undefined && v !== null) || !!(S.need || '').trim();
     const fchips = FDEF.map(([k, name, opts]) => {
       const sel = F[k] !== undefined && F[k] !== null; const open = S.fopen === k;
       return { label: sel ? (k === 'maghrib' ? opts[0] : name + ': ' + opts[F[k]]) : name, caret: open ? '▴' : '▾', exp: open ? 'true' : 'false', bg: sel ? (N ? 'rgba(237,183,102,.2)' : '#1E2522') : 'transparent', ink: sel ? (N ? '#EDB766' : '#FFFFFF') : t.ink2, border: sel ? 'transparent' : t.line2, toggle: () => this.setState({ fopen: open ? null : k }) };
@@ -367,11 +449,16 @@ class Component extends DCLogic {
     const fopts = FD ? FD[2].map((o, i) => [o, i]).filter(([o]) => !isConc || !fqv || o.toLowerCase().includes(fqv)) : [];
     const fpanel = FD ? { show: true, name: FD[1], search: isConc, total: FD[2].length, count: isConc ? (fqv ? fopts.length + ' found' : FD[2].length + ' concerns') : '', opts: [Object.assign({ label: 'Any', on: (F[FD[0]] === undefined || F[FD[0]] === null) ? 'true' : 'false', pick: () => setF(FD[0], null) }, optStyle(F[FD[0]] === undefined || F[FD[0]] === null))].concat(fopts.map(([o, i]) => Object.assign({ label: o, on: F[FD[0]] === i ? 'true' : 'false', pick: () => setF(FD[0], i) }, optStyle(F[FD[0]] === i)))) } : { show: false, name: '', opts: [] };
     const fq = S.fq || '', setFq = (e) => this.setState({ fq: e && e.target ? e.target.value : '' });
-    const matched = THER.filter(fits);
+    const fits = (p) => fitsF(p) && byNeed(p);
+    let matched = THER.filter(fits);
+    const needFallback = !!needTxt.trim() && mapped.concerns.length > 0 && matched.length === 0;
+    if (needFallback) matched = THER.filter(fitsF);
     const tlist = matched.map(p => ({ name: p.name, role: p.role, line: p.line, img: p.img, alt: p.alt, chips: p.chips, price: 'From ' + money(p.fee) + ' per session', book: () => SHURA.set('shura.pick', p.gender === 'Sister' ? 'sister' : 'touseef') }));
     const tcount = matched.length === 1 ? '1 therapist' : matched.length + ' therapists';
     const tnone = matched.length === 0;
-    const clearFilters = () => { SHURA.set('shura.matchNext', null); this.setState({ f: {}, fopen: null, fq: '', fTouched: true }); };
+    const clearFilters = () => { SHURA.set('shura.matchNext', null); this.setState({ f: {}, fopen: null, fq: '', need: '', fTouched: true }); };
+    const needWords = needTxt.trim();
+    const needNote = !needWords ? '' : mapped.crisis ? 'Any of our therapists can support you with this. If you’re in danger right now, please reach a helpline first.' : !mapped.concerns.length ? (needWords.length > 3 ? 'Thank you for sharing. We’re showing all therapists; any of them can talk this through with you and guide you to the right support.' : '') : needFallback ? 'No exact match yet, so we’re showing all therapists. Any of them can help you take the first step.' : 'Showing therapists who support what you described.';
 
     // ---- Services ----
     const SV = [
@@ -608,7 +695,7 @@ class Component extends DCLogic {
       games, gameTitle, gBreathe: G === 'breathe', gPop: G === 'pop', gLantern: G === 'lantern', gSort: G === 'sort', gGround: G === 'ground', gTasbih: G === 'tasbih',
       mBefore, mAfter, mNote, setBefore, setAfter, bScale, bText, bCount, bBtn, bToggle, bubbles, popNote, popReset,
       lText, lWrite, lDone, lCant, lType, lRelease, lAgain, sText, sCant, sType, sMine, sAllah, mineList, allahList,
-      grActive, grDone, grNum: grCur[0], grPrompt: grCur[1], grDots, grTap, grReset, grLeft: grCur[0] - grN, tPhrase, tShown, tProgress, tTap, tReset, fq, setFq, matchOn, showAllT, journeyImg: N ? 'assets/img/journey-dark.png' : 'assets/img/journey-light.png', vidOn: !!S.vidOn, playVid: () => this.setState({ vidOn: true }),
+      grActive, grDone, grNum: grCur[0], grPrompt: grCur[1], grDots, grTap, grReset, grLeft: grCur[0] - grN, tPhrase, tShown, tProgress, tTap, tReset, fq, setFq, matchOn, showAllT, need: S.need || '', setNeed: (e) => this.setState({ need: e && e.target ? e.target.value : '' }), needOn: !!(S.need || '').trim(), clearNeed: () => this.setState({ need: '' }), needNote, needCrisis: mapped.crisis, journeyImg: N ? 'assets/img/journey-dark.png' : 'assets/img/journey-light.png', vidOn: !!S.vidOn, playVid: () => this.setState({ vidOn: true }),
       hubTabs, hubTopics, hubIsVerses, hubEmpty, hubHas, hubWhat, hubCards, hubMore, hubLeft, hubShowMore, values, trust, faqs, partner, voiceDots });
   }
   setSkin(v) { this.setState({ skin: v }); try { localStorage.setItem('shura.skin', v); } catch (e) {} }
