@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-eval'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self'; connect-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-eval'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Shura — Admin · Therapist onboarding</title>
@@ -150,7 +150,7 @@ button:disabled{cursor:not-allowed;opacity:.45}
       <aside style="flex: 1 1 300px; min-width: 0; display: flex; flex-direction: column; gap: 16px">
         <section style="padding: 22px; border-radius: 24px; background: #FFFFFF; box-shadow: 0 1px 2px rgba(40,30,10,.04), 0 10px 28px rgba(40,30,10,.07); display: flex; flex-direction: column; gap: 12px">
           <strong style="font-size: 15px">Profile preview</strong>
-          <div style="display: flex; gap: 14px; align-items: center"><img src="{{sel.img}}" alt="{{sel.alt}}" width="88" height="88" style="width: 88px; height: 88px; border-radius: 18px; object-fit: cover; background: #EFE8DC"><span style="display: flex; flex-direction: column; gap: 6px; align-items: flex-start"><label style="cursor: pointer; padding: 8px 14px; border-radius: 999px; border: 1px solid #D3C9B8; background: #FFFFFF; font-size: 13px; font-weight: 600">{{sel.upLabel}}<input type="file" accept="image/jpeg,image/png,image/webp" onChange="{{sel.upload}}" style="position: absolute; width: 1px; height: 1px; opacity: 0"></label><sc-if value="{{sel.hasPhoto}}" hint-placeholder-val="{{ false }}"><button type="button" onClick="{{sel.removePhoto}}" style="cursor: pointer; padding: 0; border: 0; background: transparent; color: #9B3B2A; font-size: 12px; font-weight: 600">Remove photo</button></sc-if><span style="font-size: 11px; color: #5F6662">JPG, PNG or WebP · cropped to a square</span></span></div>
+          <div style="display: flex; gap: 14px; align-items: center"><img src="{{sel.img}}" alt="{{sel.alt}}" width="88" height="88" style="width: 88px; height: 88px; border-radius: 18px; object-fit: cover; background: #EFE8DC"><span style="display: flex; flex-direction: column; gap: 6px; align-items: flex-start"><label style="cursor: pointer; padding: 8px 14px; border-radius: 999px; border: 1px solid #D3C9B8; background: #FFFFFF; font-size: 13px; font-weight: 600">{{sel.upLabel}}<input type="file" accept="image/jpeg,image/png,image/webp" onChange="{{sel.upload}}" style="position: absolute; width: 1px; height: 1px; opacity: 0"></label><sc-if value="{{sel.hasPhoto}}" hint-placeholder-val="{{ false }}"><span style="display: flex; gap: 12px"><button type="button" onClick="{{sel.adjust}}" style="cursor: pointer; padding: 0; border: 0; background: transparent; color: #2F5D50; font-size: 12px; font-weight: 600">Adjust crop</button><button type="button" onClick="{{sel.removePhoto}}" style="cursor: pointer; padding: 0; border: 0; background: transparent; color: #9B3B2A; font-size: 12px; font-weight: 600">Remove photo</button></span></sc-if><span style="font-size: 11px; color: #5F6662">JPG, PNG or WebP · you crop it before saving</span></span></div>
           <div style="padding: 16px; border-radius: 18px; background: #DCE8DF; display: flex; flex-direction: column; gap: 6px">
             <strong style="font-size: 16px">{{sel.name}}</strong>
             <span style="font-size: 13px; color: #3E4642">{{sel.headline}}</span>
@@ -173,7 +173,7 @@ button:disabled{cursor:not-allowed;opacity:.45}
     <sc-if value="{{is.ther}}" hint-placeholder-val="{{ false }}">
       <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 16px">
         <sc-for list="{{ther}}" as="t" hint-placeholder-count="3"><section style="padding: 22px; border-radius: 24px; background: #FFFFFF; display: flex; flex-direction: column; gap: 10px">
-          <div style="display: flex; gap: 14px; align-items: center"><img src="{{t.img}}" alt="{{t.alt}}" width="88" height="88" style="width: 88px; height: 88px; border-radius: 18px; object-fit: cover; background: #EFE8DC"><span style="display: flex; flex-direction: column; gap: 6px; align-items: flex-start"><label style="cursor: pointer; padding: 8px 14px; border-radius: 999px; border: 1px solid #D3C9B8; background: #FFFFFF; font-size: 13px; font-weight: 600">{{t.upLabel}}<input type="file" accept="image/jpeg,image/png,image/webp" onChange="{{t.upload}}" style="position: absolute; width: 1px; height: 1px; opacity: 0"></label><sc-if value="{{t.hasPhoto}}" hint-placeholder-val="{{ false }}"><button type="button" onClick="{{t.removePhoto}}" style="cursor: pointer; padding: 0; border: 0; background: transparent; color: #9B3B2A; font-size: 12px; font-weight: 600">Remove photo</button></sc-if><span style="font-size: 11px; color: #5F6662">JPG, PNG or WebP · cropped to a square</span></span></div>
+          <div style="display: flex; gap: 14px; align-items: center"><img src="{{t.img}}" alt="{{t.alt}}" width="88" height="88" style="width: 88px; height: 88px; border-radius: 18px; object-fit: cover; background: #EFE8DC"><span style="display: flex; flex-direction: column; gap: 6px; align-items: flex-start"><label style="cursor: pointer; padding: 8px 14px; border-radius: 999px; border: 1px solid #D3C9B8; background: #FFFFFF; font-size: 13px; font-weight: 600">{{t.upLabel}}<input type="file" accept="image/jpeg,image/png,image/webp" onChange="{{t.upload}}" style="position: absolute; width: 1px; height: 1px; opacity: 0"></label><sc-if value="{{t.hasPhoto}}" hint-placeholder-val="{{ false }}"><span style="display: flex; gap: 12px"><button type="button" onClick="{{t.adjust}}" style="cursor: pointer; padding: 0; border: 0; background: transparent; color: #2F5D50; font-size: 12px; font-weight: 600">Adjust crop</button><button type="button" onClick="{{t.removePhoto}}" style="cursor: pointer; padding: 0; border: 0; background: transparent; color: #9B3B2A; font-size: 12px; font-weight: 600">Remove photo</button></span></sc-if><span style="font-size: 11px; color: #5F6662">JPG, PNG or WebP · you crop it before saving</span></span></div>
           <div style="display: flex; justify-content: space-between; gap: 10px; align-items: center"><strong style="font-size: 18px">{{t.name}}</strong><span style="padding: 4px 10px; border-radius: 999px; font-size: 12px; font-weight: 700; background: {{t.bg}}">{{t.status}}</span></div>
           <span style="font-size: 14px; color: #5F6662">{{t.line}}</span>
           <span style="font-size: 13px; color: #3E4642">{{t.meta}}</span>
@@ -215,22 +215,74 @@ button:disabled{cursor:not-allowed;opacity:.45}
 
     <!-- HUB -->
     <sc-if value="{{is.hub}}" hint-placeholder-val="{{ false }}">
-      <section style="padding: 22px; border-radius: 24px; background: #FFFFFF; display: flex; flex-direction: column; gap: 12px">
-        <strong style="font-size: 17px">Add a draft</strong>
-        <div style="display: flex; flex-wrap: wrap; gap: 10px">
-          <label for="hub-t" style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">Title</label>
-          <input id="hub-t" type="text" value="{{hubTitle}}" onInput="{{setHubTitle}}" placeholder="Title, e.g. Finding calm before exams" style="flex: 2 1 280px; padding: 11px 14px; border-radius: 12px; border: 1px solid #D3C9B8; background: #FAF7F2; font-size: 14px">
-          <sc-for list="{{hubTypes}}" as="h" hint-placeholder-count="3"><button type="button" onClick="{{h.pick}}" aria-pressed="{{h.on}}" style="cursor: pointer; padding: 9px 14px; border-radius: 999px; border: 1px solid {{h.ring}}; background: {{h.bg}}; color: {{h.ink}}; font-size: 13px; font-weight: 600">{{h.t}}</button></sc-for>
-          <button type="button" onClick="{{addHub}}" style="cursor: pointer; padding: 10px 16px; border-radius: 999px; border: 0; background: #1E2522; color: #FFFFFF; font-size: 14px; font-weight: 600">Save draft</button>
+      <sc-if value="{{hubClosed}}" hint-placeholder-val="{{ true }}">
+        <div style="display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between; padding: 18px 22px; border-radius: 24px; background: #FFFFFF">
+          <span style="font-size: 14px; color: #3E4642">Write an article, add a podcast or video, or share a verse. Attach pictures, PDFs, videos or audio. Published posts appear on the Shura Hub straight away.</span>
+          <span style="display: flex; gap: 8px"><a href="shura-hub.html" style="cursor: pointer; padding: 9px 14px; border-radius: 999px; border: 1px solid #D3C9B8; background: #FFFFFF; color: #1F2522; font-size: 13px; font-weight: 600; text-decoration: none">Open the Hub</a><button type="button" onClick="{{newPost}}" style="cursor: pointer; padding: 10px 16px; border-radius: 999px; border: 0; background: #1E2522; color: #FFFFFF; font-size: 14px; font-weight: 600">New post</button></span>
         </div>
-        <span style="font-size: 12px; color: #5F6662">Qur’an verses and hadith need a second admin to check the wording and reference before they go live.</span>
-      </section>
+      </sc-if>
+      <sc-if value="{{hubOpenEd}}" hint-placeholder-val="{{ false }}">
+        <section aria-labelledby="hub-ed-t" style="padding: 24px; border-radius: 24px; background: #FFFFFF; display: flex; flex-direction: column; gap: 14px">
+          <h2 id="hub-ed-t" style="margin: 0; font-family: Lora, serif; font-size: 22px; font-weight: 600">{{edTitle}}</h2>
+          <div role="group" aria-label="Type of post" style="display: flex; flex-wrap: wrap; gap: 8px"><sc-for list="{{edTypes}}" as="h" hint-placeholder-count="4"><button type="button" onClick="{{h.pick}}" aria-pressed="{{h.on}}" style="cursor: pointer; padding: 8px 14px; border-radius: 999px; border: 1px solid {{h.ring}}; background: {{h.bg}}; color: {{h.ink}}; font-size: 13px; font-weight: 600">{{h.t}}</button></sc-for></div>
+          <label style="display: flex; flex-direction: column; gap: 6px"><span style="font-size: 12px; font-weight: 600; color: #5F6662">Title</span><input type="text" maxlength="140" value="{{hf.t}}" onInput="{{setHf.t}}" placeholder="e.g. Finding calm before exams" style="width: 100%; box-sizing: border-box; padding: 11px 14px; border-radius: 12px; border: 1px solid #D3C9B8; background: #FAF7F2; font-size: 14px; font-family: inherit"></label>
+          <div style="display: flex; flex-direction: column; gap: 6px"><span style="font-size: 12px; font-weight: 600; color: #5F6662">Topic</span><div role="group" aria-label="Topic" style="display: flex; flex-wrap: wrap; gap: 8px"><sc-for list="{{edTopics}}" as="h" hint-placeholder-count="6"><button type="button" onClick="{{h.pick}}" aria-pressed="{{h.on}}" style="cursor: pointer; padding: 8px 14px; border-radius: 999px; border: 1px solid {{h.ring}}; background: {{h.bg}}; color: {{h.ink}}; font-size: 13px; font-weight: 600">{{h.t}}</button></sc-for></div></div>
+          <sc-if value="{{edVerse}}" hint-placeholder-val="{{ false }}">
+            <label style="display: flex; flex-direction: column; gap: 6px"><span style="font-size: 12px; font-weight: 600; color: #5F6662">Verse (translation)</span><textarea rows="3" maxlength="1200" onInput="{{setHf.verse}}" style="width: 100%; box-sizing: border-box; padding: 11px 14px; border-radius: 12px; border: 1px solid #D3C9B8; background: #FAF7F2; font-size: 14px; font-family: inherit; resize: vertical">{{hf.verse}}</textarea></label>
+            <label style="display: flex; flex-direction: column; gap: 6px"><span style="font-size: 12px; font-weight: 600; color: #5F6662">Reference</span><input type="text" maxlength="80" value="{{hf.ref}}" onInput="{{setHf.ref}}" placeholder="e.g. Al-Baqarah 2:153" style="width: 100%; box-sizing: border-box; padding: 11px 14px; border-radius: 12px; border: 1px solid #D3C9B8; background: #FAF7F2; font-size: 14px; font-family: inherit"></label>
+          </sc-if>
+          <label style="display: flex; flex-direction: column; gap: 6px"><span style="font-size: 12px; font-weight: 600; color: #5F6662">{{sumLabel}}</span><textarea rows="2" maxlength="300" onInput="{{setHf.sum}}" style="width: 100%; box-sizing: border-box; padding: 11px 14px; border-radius: 12px; border: 1px solid #D3C9B8; background: #FAF7F2; font-size: 14px; font-family: inherit; resize: vertical">{{hf.sum}}</textarea></label>
+          <label style="display: flex; flex-direction: column; gap: 6px"><span style="font-size: 12px; font-weight: 600; color: #5F6662">Full text (shown when a reader opens the post; leave a blank line between paragraphs)</span><textarea rows="7" maxlength="20000" onInput="{{setHf.body}}" style="width: 100%; box-sizing: border-box; padding: 11px 14px; border-radius: 12px; border: 1px solid #D3C9B8; background: #FAF7F2; font-size: 14px; font-family: inherit; resize: vertical">{{hf.body}}</textarea></label>
+          <div style="display: flex; flex-direction: column; gap: 8px; padding: 16px; border-radius: 18px; border: 1.5px dashed #D3C9B8">
+            <span style="display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between"><strong style="font-size: 14px">Pictures, PDFs, videos and audio</strong><label style="cursor: pointer; position: relative; cursor: pointer; padding: 9px 14px; border-radius: 999px; border: 1px solid #D3C9B8; background: #FFFFFF; color: #1F2522; font-size: 13px; font-weight: 600; text-decoration: none">Add files<input type="file" multiple accept="{{mediaAccept}}" onChange="{{addFiles}}" style="position: absolute; width: 1px; height: 1px; opacity: 0"></label></span>
+            <span style="font-size: 12px; color: #5F6662">{{mediaLimits}}. The first picture becomes the cover. Up to 12 files per post.</span>
+            <sc-if value="{{hubBusy}}" hint-placeholder-val="{{ false }}"><span role="status" style="font-size: 13px; font-weight: 600; color: #2F5D50">Uploading…</span></sc-if>
+            <sc-for list="{{edMedia}}" as="m" hint-placeholder-count="2"><div style="display: flex; gap: 12px; align-items: center; padding: 8px; border-radius: 12px; background: #FAF7F2">
+              <sc-if value="{{m.isImg}}" hint-placeholder-val="{{ false }}"><img src="{{m.url}}" alt="" width="56" height="42" style="width: 56px; height: 42px; object-fit: cover; border-radius: 8px; background: #EFE8DC"></sc-if>
+              <sc-if value="{{m.notImg}}" hint-placeholder-val="{{ true }}"><span aria-hidden="true" style="width: 56px; height: 42px; border-radius: 8px; background: #E6E0F3; display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 700">{{m.kind}}</span></sc-if>
+              <span style="flex: 1; min-width: 0; font-size: 13px"><strong style="display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap">{{m.name}}</strong>{{m.kind}} · {{m.size}}{{m.cover}}</span>
+              <button type="button" onClick="{{m.remove}}" aria-label="{{m.rmLabel}}" style="cursor: pointer; padding: 6px 10px; border-radius: 999px; border: 1px solid #E8B4A6; background: #FFFFFF; color: #9B3B2A; font-size: 12px; font-weight: 600">Remove</button>
+            </div></sc-for>
+          </div>
+          <sc-if value="{{hubErr}}" hint-placeholder-val="{{ false }}"><span role="alert" style="font-size: 13px; font-weight: 600; color: #9B3B2A">{{hubErr}}</span></sc-if>
+          <div style="display: flex; flex-wrap: wrap; gap: 8px; align-items: center"><button type="button" onClick="{{saveEd}}" style="cursor: pointer; padding: 10px 16px; border-radius: 999px; border: 0; background: #1E2522; color: #FFFFFF; font-size: 14px; font-weight: 600">{{saveLabel}}</button><button type="button" onClick="{{cancelEd}}" style="cursor: pointer; padding: 9px 14px; border-radius: 999px; border: 1px solid #D3C9B8; background: #FFFFFF; color: #1F2522; font-size: 13px; font-weight: 600; text-decoration: none">Cancel</button><span style="font-size: 12px; color: #5F6662">{{edNote}}</span></div>
+        </section>
+      </sc-if>
       <section style="padding: 22px; border-radius: 24px; background: #FFFFFF; display: flex; flex-direction: column; gap: 6px">
-        <sc-for list="{{hub}}" as="h" hint-placeholder-count="3"><div style="display: flex; flex-wrap: wrap; gap: 10px; justify-content: space-between; align-items: center; padding: 12px 6px; border-top: 1px solid #EFE8DC; font-size: 14px">
-          <span><strong>{{h.t}}</strong><span style="display: block; font-size: 12px; color: #5F6662">{{h.meta}}</span></span>
-          <span style="display: flex; gap: 8px; align-items: center"><span style="padding: 3px 9px; border-radius: 999px; font-size: 12px; font-weight: 600; background: {{h.bg}}">{{h.status}}</span><sc-if value="{{h.canPublish}}" hint-placeholder-val="{{ false }}"><button type="button" onClick="{{h.publish}}" style="cursor: pointer; padding: 7px 12px; border-radius: 999px; border: 0; background: #2F5D50; color: #FFFFFF; font-size: 12px; font-weight: 600">{{h.pubLabel}}</button></sc-if><sc-if value="{{h.canUnpublish}}" hint-placeholder-val="{{ false }}"><button type="button" onClick="{{h.unpublish}}" style="cursor: pointer; padding: 7px 12px; border-radius: 999px; border: 1px solid #D3C9B8; background: #FFFFFF; font-size: 12px; font-weight: 600">Unpublish</button></sc-if></span>
+        <sc-for list="{{hub}}" as="h" hint-placeholder-count="3"><div style="display: flex; flex-wrap: wrap; gap: 12px; justify-content: space-between; align-items: center; padding: 12px 6px; border-top: 1px solid #EFE8DC; font-size: 14px">
+          <span style="display: flex; gap: 12px; align-items: center; min-width: 0; flex: 1 1 280px">
+            <sc-if value="{{h.hasCover}}" hint-placeholder-val="{{ false }}"><img src="{{h.cover}}" alt="" width="64" height="48" style="flex: none; width: 64px; height: 48px; object-fit: cover; border-radius: 10px"></sc-if>
+            <span style="min-width: 0"><strong>{{h.t}}</strong><span style="display: block; font-size: 12px; color: #5F6662">{{h.meta}}</span></span>
+          </span>
+          <span style="display: flex; flex-wrap: wrap; gap: 8px; align-items: center"><span style="padding: 3px 9px; border-radius: 999px; font-size: 12px; font-weight: 600; background: {{h.bg}}">{{h.status}}</span>
+            <button type="button" onClick="{{h.edit}}" style="cursor: pointer; padding: 7px 12px; border-radius: 999px; border: 1px solid #D3C9B8; background: #FFFFFF; color: #1F2522; font-size: 12px; font-weight: 600; text-decoration: none">Edit</button>
+            <sc-if value="{{h.canPublish}}" hint-placeholder-val="{{ false }}"><button type="button" onClick="{{h.publish}}" style="cursor: pointer; padding: 7px 12px; border-radius: 999px; border: 0; background: #2F5D50; color: #FFFFFF; font-size: 12px; font-weight: 600">{{h.pubLabel}}</button></sc-if>
+            <sc-if value="{{h.canUnpublish}}" hint-placeholder-val="{{ false }}"><a href="shura-hub.html" style="cursor: pointer; padding: 7px 12px; border-radius: 999px; border: 1px solid #D3C9B8; background: #FFFFFF; color: #1F2522; font-size: 12px; font-weight: 600; text-decoration: none">View on Hub</a><button type="button" onClick="{{h.unpublish}}" style="cursor: pointer; padding: 7px 12px; border-radius: 999px; border: 1px solid #D3C9B8; background: #FFFFFF; color: #1F2522; font-size: 12px; font-weight: 600; text-decoration: none">Unpublish</button></sc-if>
+            <button type="button" onClick="{{h.del}}" style="cursor: pointer; padding: 7px 12px; border-radius: 999px; border: 1px solid #E8B4A6; background: {{h.delBg}}; color: {{h.delInk}}; font-size: 12px; font-weight: 600">{{h.delLabel}}</button>
+          </span>
         </div></sc-for>
       </section>
+      <span style="font-size: 13px; color: #5F6662">Qur’an verses and hadith need a second admin to check the wording and reference before they go live. Upload pictures and recordings only if Shura owns them or has permission to use them.</span>
+    </sc-if>
+
+    <!-- WEBSITE -->
+    <sc-if value="{{is.site}}" hint-placeholder-val="{{ false }}">
+      <section style="padding: 22px; border-radius: 24px; background: #FFFFFF; display: flex; flex-direction: column; gap: 14px">
+        <strong style="font-size: 17px">Choose a page to edit</strong>
+        <span style="font-size: 14px; line-height: 1.55; color: #3E4642">The page opens in edit mode. Click any words to change them, click a picture to replace it, or remove text, pictures or whole blocks. Changes go live as soon as you save, and each one is recorded in the audit log.</span>
+        <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 10px">
+          <sc-for list="{{sitePages}}" as="p" hint-placeholder-count="8"><a href="{{p.href}}" style="padding: 14px 16px; border-radius: 16px; border: 1px solid #E5DCCB; background: #FAF7F2; color: #1F2522; text-decoration: none; display: flex; flex-direction: column; gap: 2px"><strong style="font-size: 15px">Edit {{p.n}} →</strong><span style="font-size: 12px; color: #5F6662">{{p.count}}</span></a></sc-for>
+        </div>
+      </section>
+      <section style="padding: 22px; border-radius: 24px; background: #FFFFFF; display: flex; flex-direction: column; gap: 6px">
+        <span style="display: flex; flex-wrap: wrap; gap: 10px; justify-content: space-between; align-items: center"><strong style="font-size: 17px">Changes on the website · {{siteCount}}</strong><sc-if value="{{siteHas}}" hint-placeholder-val="{{ false }}"><button type="button" onClick="{{siteResetAll}}" style="cursor: pointer; padding: 8px 14px; border-radius: 999px; border: 1px solid #E8B4A6; background: {{siteResetBg}}; color: {{siteResetInk}}; font-size: 13px; font-weight: 600">{{siteResetLabel}}</button></sc-if></span>
+        <sc-if value="{{siteNone}}" hint-placeholder-val="{{ true }}"><span style="font-size: 14px; color: #5F6662">No changes yet. The website shows the original wording and pictures.</span></sc-if>
+        <sc-for list="{{siteList}}" as="c" hint-placeholder-count="3"><div style="display: flex; flex-wrap: wrap; gap: 10px; justify-content: space-between; align-items: center; padding: 12px 6px; border-top: 1px solid #EFE8DC; font-size: 14px">
+          <span style="min-width: 0; flex: 1 1 320px"><strong>{{c.where}}</strong> · {{c.what}}<span style="display: block; font-size: 12px; color: #5F6662">{{c.by}} · {{c.when}}</span></span>
+          <span style="display: flex; gap: 8px"><a href="{{c.href}}" style="cursor: pointer; padding: 7px 12px; border-radius: 999px; border: 1px solid #D3C9B8; background: #FFFFFF; color: #1F2522; font-size: 12px; font-weight: 600; text-decoration: none">View</a><button type="button" onClick="{{c.undo}}" style="cursor: pointer; padding: 7px 12px; border-radius: 999px; border: 1px solid #D3C9B8; background: #FFFFFF; color: #1F2522; font-size: 12px; font-weight: 600; text-decoration: none">Undo</button></span>
+        </div></sc-for>
+      </section>
+      <span style="font-size: 13px; color: #5F6662">In this preview, changes are saved in this browser only. On the live site they’ll be saved to the content database with full version history, and only the Super admin and Content editor can make them.</span>
     </sc-if>
 
     <!-- DATA REQUESTS -->
@@ -315,36 +367,321 @@ const SHURA = (() => {
       { email: 'touseef.ahmed@shura.health', name: 'Touseef Ahmed', role: 'security', title: 'Security', hash: '396c508f945b41f2db5dab63299eb3fe2365fc13ad1aebf0b34c28050079ad78' },
       { email: 'touseef@shura.health', name: 'Touseef', role: 'therapist', title: 'Therapist', hash: '396c508f945b41f2db5dab63299eb3fe2365fc13ad1aebf0b34c28050079ad78' }
     ],
-    PERMS: { super: ['onb', 'ther', 'book', 'pay', 'hub', 'data', 'log', 'settings'], ops: ['onb', 'ther', 'book', 'pay', 'data'], content: ['hub'], security: ['log'], therapist: ['portal'] },
+    PERMS: { super: ['onb', 'ther', 'book', 'pay', 'hub', 'site', 'data', 'log', 'settings'], ops: ['onb', 'ther', 'book', 'pay', 'data'], content: ['hub', 'site'], security: ['log'], therapist: ['portal'] },
     staff: () => { const x = g('shura.staff', null); if (!x) return null; const n = Date.now(); if (n - x.last > 15 * 60000 || n - x.started > 8 * 3600000) { s('shura.staff', null); s('shura.staffExpired', true); return null; } return x; },
     touchStaff: () => { const x = g('shura.staff', null); if (x) { x.last = Date.now(); s('shura.staff', x); } },
     staffSignOut: () => { s('shura.staff', null); },
     can: (perm) => { const x = api.staff(); return !!x && (api.PERMS[x.role] || []).includes(perm); },
     photo: (id) => g('shura.photos', {})[id] || '',
-    readPhoto: (file, done) => {
+    // Checks the file, then opens the cropper. done(dataUrl, error, original); done(null, '') means the person cancelled.
+    readPhoto: (file, done, title) => {
       if (!file) return done(null, 'No file chosen.');
       if (!/^image\/(jpeg|png|webp)$/.test(file.type)) return done(null, 'Please choose a JPG, PNG or WebP photo.');
       if (file.size > 10 * 1024 * 1024) return done(null, 'That photo is over 10 MB. Please choose a smaller one.');
-      const r = new FileReader();
-      r.onload = () => { const im = new Image(); im.onload = () => { const S2 = 480, c = document.createElement('canvas'); c.width = S2; c.height = S2; const k = Math.min(im.width, im.height); const sx = (im.width - k) / 2, sy = Math.max(0, (im.height - k) / 2 - (im.height - k) * 0.15); c.getContext('2d').drawImage(im, sx, sy, k, k, 0, 0, S2, S2); done(c.toDataURL('image/jpeg', 0.85), ''); }; im.onerror = () => done(null, 'That file could not be read as a photo.'); im.src = r.result; };
-      r.onerror = () => done(null, 'That file could not be read.'); r.readAsDataURL(file);
+      const u = URL.createObjectURL(file);
+      SHURA_CROP.open(u, { title }).then(url => { URL.revokeObjectURL(u); done(url, ''); }).catch(() => { URL.revokeObjectURL(u); done(null, 'That file could not be read as a photo.'); });
     },
+    // Re-crop: keeps the uncropped original in this browser's media store
+    keepOriginal: (id, file) => { try { SHURA_MEDIA.put('photo-orig-' + id, file); } catch (e) {} },
+    recrop: (id, done, title) => { SHURA_MEDIA.url('photo-orig-' + id).then(u => { if (!u) return done(null, 'The original photo isn’t on this device. Please upload it again.'); SHURA_CROP.open(u, { title }).then(url => done(url, '')); }); },
+    hubPosts: () => g('shura.admin.hub', null) || [
+      { id: 'H1', t: 'Finding calm before exams', type: 'Article', status: 'Draft', by: 'Syed Arshad Aakhil', checks: [], topic: 'Anxiety', sum: 'Simple, faith-centred steps for the night before an exam.', body: 'Draft in progress.', media: [] },
+      { id: 'H2', t: 'Patience in hardship', type: 'Verse', status: 'Needs 2nd check', by: 'Syed Arshad Aakhil', checks: ['Owais Ahmed'], topic: 'Patience', verse: 'O you who have believed, seek help through patience and prayer. Indeed, Allah is with the patient.', ref: 'Al-Baqarah 2:153', sum: 'Patience is not silence; it is steady trust while we keep going.', body: '', media: [] },
+      { id: 'H3', t: 'Faith and anxiety: you are not weak for struggling', type: 'Article', status: 'Published', by: 'Syed Arshad Aakhil', checks: [], topic: 'Anxiety', sum: 'Feeling anxious does not mean your faith is weak. Here is how faith and therapy can work together.', body: 'Many people tell us they feel guilty for being anxious, as if a stronger faith would make the worry disappear. Anxiety is a human experience, and the Prophets themselves felt fear and grief.\n\nTherapy gives you practical tools: noticing anxious thoughts, slowing your breathing and taking small steps towards what you avoid. Faith gives those tools meaning: trust in Allah, duʿāʾ and the comfort of remembrance.\n\nIf anxiety is getting in the way of your daily life, you don’t have to carry it alone. A Shura therapist can help.', media: [] }
+    ],
     savePhoto: (id, url) => { const ph = g('shura.photos', {}); if (url) ph[id] = url; else delete ph[id]; s('shura.photos', ph); },
     go: (href) => { try { window.location.href = href; } catch (e) {} }
   };
   return api;
 })();
+
+// ---- Shura extras: media store, photo cropper, website editor (demo: all in this browser) ----
+const SHURA_MEDIA = (() => {
+  const DB = 'shura-media', OS = 'files'; let dbp = null; const urls = {}; const waiting = {};
+  const open = () => dbp || (dbp = new Promise((res, rej) => { try { const r = indexedDB.open(DB, 1); r.onupgradeneeded = () => r.result.createObjectStore(OS); r.onsuccess = () => res(r.result); r.onerror = () => rej(r.error); } catch (e) { rej(e); } }));
+  const run = (mode, fn) => open().then(db => new Promise((res, rej) => { const t = db.transaction(OS, mode); const q = fn(t.objectStore(OS)); t.oncomplete = () => res(q ? q.result : undefined); t.onerror = () => rej(t.error); t.onabort = () => rej(t.error || new Error('Storage is full')); }));
+  const forget = (id) => { if (urls[id]) { try { URL.revokeObjectURL(urls[id]); } catch (e) {} delete urls[id]; } };
+  const head = (file, n) => new Promise((res) => { const r = new FileReader(); r.onload = () => res(new Uint8Array(r.result)); r.onerror = () => res(new Uint8Array(0)); r.readAsArrayBuffer(file.slice(0, n)); });
+  const asc = (b, from, to) => String.fromCharCode.apply(null, Array.from(b.slice(from, to)));
+  const MB = 1024 * 1024;
+  const reencode = (file, max) => new Promise((res, rej) => { const u = URL.createObjectURL(file); const im = new Image(); im.onload = () => { const k = Math.min(1, max / Math.max(im.width, im.height)); const c = document.createElement('canvas'); c.width = Math.round(im.width * k); c.height = Math.round(im.height * k); const x = c.getContext('2d'); x.fillStyle = '#FFFFFF'; x.fillRect(0, 0, c.width, c.height); x.drawImage(im, 0, 0, c.width, c.height); URL.revokeObjectURL(u); c.toBlob(b => b ? res(b) : rej(new Error('That picture could not be read.')), 'image/jpeg', 0.86); }; im.onerror = () => { URL.revokeObjectURL(u); rej(new Error('That picture could not be read.')); }; im.src = u; });
+  const api = {
+    LIMITS: 'Pictures (JPG, PNG, WebP) up to 15 MB · PDF up to 20 MB · Video (MP4, WebM) up to 200 MB · Audio (MP3, M4A) up to 100 MB',
+    ACCEPT: 'image/jpeg,image/png,image/webp,application/pdf,video/mp4,video/webm,audio/mpeg,audio/mp4,audio/x-m4a,.m4a,.mp3',
+    // Checks type, size and the file's first bytes, so a renamed file can't slip through. Pictures are redrawn, which strips hidden data.
+    accept: (file) => (async () => {
+      if (!file) throw new Error('No file chosen.');
+      const name = String(file.name || 'file').replace(/[^\w .()\-]+/g, '').slice(-80) || 'file';
+      const ext = (name.split('.').pop() || '').toLowerCase();
+      const b = await head(file, 16);
+      const isMp4 = asc(b, 4, 8) === 'ftyp';
+      if (/^image\/(jpeg|png|webp)$/.test(file.type)) { if (file.size > 15 * MB) throw new Error(name + ' is over 15 MB.'); const blob = await reencode(file, 1800); return { kind: 'image', name, size: blob.size, blob }; }
+      if (file.type === 'application/pdf' || ext === 'pdf') { if (file.size > 20 * MB) throw new Error(name + ' is over 20 MB.'); if (asc(b, 0, 5) !== '%PDF-') throw new Error(name + ' is not a real PDF.'); return { kind: 'pdf', name, size: file.size, blob: new Blob([file], { type: 'application/pdf' }) }; }
+      if (/^video\/(mp4|webm)$/.test(file.type) || ext === 'mp4' || ext === 'webm') { if (file.size > 200 * MB) throw new Error(name + ' is over 200 MB.'); const webm = b[0] === 0x1A && b[1] === 0x45 && b[2] === 0xDF && b[3] === 0xA3; if (!isMp4 && !webm) throw new Error(name + ' is not an MP4 or WebM video.'); return { kind: 'video', name, size: file.size, blob: new Blob([file], { type: webm ? 'video/webm' : 'video/mp4' }) }; }
+      if (/^audio\/(mpeg|mp4|x-m4a)$/.test(file.type) || ext === 'mp3' || ext === 'm4a') { if (file.size > 100 * MB) throw new Error(name + ' is over 100 MB.'); const mp3 = asc(b, 0, 3) === 'ID3' || (b[0] === 0xFF && (b[1] & 0xE0) === 0xE0); if (!mp3 && !isMp4) throw new Error(name + ' is not an MP3 or M4A file.'); return { kind: 'audio', name, size: file.size, blob: new Blob([file], { type: mp3 ? 'audio/mpeg' : 'audio/mp4' }) }; }
+      throw new Error(name + ': please upload a picture, PDF, video or audio file.');
+    })(),
+    put: (id, blob) => run('readwrite', s => s.put(blob, id)).then(() => { forget(id); return id; }),
+    del: (id) => run('readwrite', s => s.delete(id)).then(() => forget(id)).catch(() => {}),
+    get: (id) => run('readonly', s => s.get(id)),
+    url: (id) => urls[id] ? Promise.resolve(urls[id]) : (waiting[id] || (waiting[id] = run('readonly', s => s.get(id)).then(b => { delete waiting[id]; if (b) urls[id] = URL.createObjectURL(b); return urls[id] || ''; }).catch(() => { delete waiting[id]; return ''; }))),
+    cached: (id) => urls[id] || '',
+    load: (ids) => Promise.all((ids || []).filter(Boolean).map(id => api.url(id))),
+    size: (n) => n > MB ? (n / MB).toFixed(1) + ' MB' : Math.max(1, Math.round(n / 1024)) + ' KB'
+  };
+  return api;
+})();
+
+// ---- Photo cropper: drag to move, slider or wheel to zoom, rotate; keyboard works too ----
+const SHURA_CROP = (() => {
+  const css = (el, s) => { el.setAttribute('style', s); return el; };
+  const mk = (tag, s, txt) => { const e = document.createElement(tag); if (s) css(e, s); if (txt) e.textContent = txt; return e; };
+  return {
+    open: (src, opts) => new Promise((resolve) => {
+      opts = opts || {}; const OUT = opts.size || 480; const V = Math.min(320, window.innerWidth - 80);
+      const im = new Image();
+      im.onerror = () => resolve(null);
+      im.onload = () => {
+        let rot = 0, zoom = 1, ox = 0, oy = 0, pic = im;
+        const back = document.activeElement;
+        const wrap = mk('div', 'position:fixed;inset:0;z-index:2147483000;background:rgba(20,26,24,.62);display:flex;align-items:center;justify-content:center;padding:16px;font-family:Inter,system-ui,sans-serif');
+        wrap.setAttribute('data-shura-ui', '1');
+        const card = mk('div', 'width:' + (V + 48) + 'px;max-width:100%;background:#FFFFFF;color:#1F2522;border-radius:22px;padding:22px 24px;display:flex;flex-direction:column;gap:12px;box-shadow:0 20px 60px rgba(0,0,0,.3)');
+        card.setAttribute('role', 'dialog'); card.setAttribute('aria-modal', 'true'); card.setAttribute('aria-labelledby', 'shura-crop-t');
+        const h = mk('h2', 'margin:0;font-family:Lora,serif;font-size:22px;font-weight:600', opts.title || 'Crop the photo'); h.id = 'shura-crop-t';
+        const p = mk('p', 'margin:0;font-size:13px;line-height:1.5;color:#5F6662', 'Drag the photo to centre the face in the circle. Zoom with the slider. Arrow keys move it; + and − zoom.');
+        const cv = mk('canvas', 'width:' + V + 'px;height:' + V + 'px;border-radius:16px;background:#EFE8DC;cursor:grab;touch-action:none;align-self:center');
+        const dpr = window.devicePixelRatio || 1; cv.width = V * dpr; cv.height = V * dpr; cv.tabIndex = 0; cv.setAttribute('role', 'img'); cv.setAttribute('aria-label', 'Crop area. Use arrow keys to move and plus or minus to zoom.');
+        const zl = mk('label', 'display:flex;align-items:center;gap:10px;font-size:13px;font-weight:600', 'Zoom');
+        const zr = mk('input', 'flex:1;accent-color:#2F5D50'); zr.type = 'range'; zr.min = '1'; zr.max = '4'; zr.step = '0.01'; zr.value = '1'; zl.appendChild(zr);
+        const row = mk('div', 'display:flex;gap:8px;flex-wrap:wrap;justify-content:space-between;align-items:center');
+        const bR = mk('button', 'cursor:pointer;padding:9px 14px;border-radius:999px;border:1px solid #D3C9B8;background:#FFFFFF;font-size:13px;font-weight:600', 'Rotate ↻'); bR.type = 'button';
+        const right = mk('span', 'display:flex;gap:8px');
+        const bC = mk('button', 'cursor:pointer;padding:9px 14px;border-radius:999px;border:1px solid #D3C9B8;background:#FFFFFF;font-size:13px;font-weight:600', 'Cancel'); bC.type = 'button';
+        const bS = mk('button', 'cursor:pointer;padding:9px 16px;border-radius:999px;border:0;background:#1E2522;color:#FFFFFF;font-size:13px;font-weight:600', 'Save photo'); bS.type = 'button';
+        right.append(bC, bS); row.append(bR, right); card.append(h, p, cv, zl, row); wrap.appendChild(card); document.body.appendChild(wrap);
+        const ctx = cv.getContext('2d');
+        const dims = () => { const w = pic.width, hh = pic.height; const base = Math.max(V / w, V / hh); return { w, h: hh, s: base * zoom }; };
+        const clamp = () => { const d = dims(); const mx = Math.max(0, (d.w * d.s - V) / 2), my = Math.max(0, (d.h * d.s - V) / 2); ox = Math.max(-mx, Math.min(mx, ox)); oy = Math.max(-my, Math.min(my, oy)); };
+        const paint = (c, size, guide) => { const d = dims(); const k = size / V; c.clearRect(0, 0, size, size); c.fillStyle = '#FFFFFF'; c.fillRect(0, 0, size, size); c.drawImage(pic, (V / 2 - d.w * d.s / 2 + ox) * k, (V / 2 - d.h * d.s / 2 + oy) * k, d.w * d.s * k, d.h * d.s * k); if (guide) { c.save(); c.fillStyle = 'rgba(20,26,24,.45)'; c.beginPath(); c.rect(0, 0, size, size); c.arc(size / 2, size / 2, size * 0.46, 0, Math.PI * 2, true); c.fill('evenodd'); c.strokeStyle = 'rgba(255,255,255,.9)'; c.lineWidth = 2 * dpr; c.beginPath(); c.arc(size / 2, size / 2, size * 0.46, 0, Math.PI * 2); c.stroke(); c.restore(); } };
+        const draw = () => { clamp(); paint(ctx, V * dpr, true); };
+        const rotate = () => { rot = (rot + 90) % 360; const c = document.createElement('canvas'); const w = im.width, hh = im.height; const side = rot % 180 !== 0; c.width = side ? hh : w; c.height = side ? w : hh; const x = c.getContext('2d'); x.translate(c.width / 2, c.height / 2); x.rotate(rot * Math.PI / 180); x.drawImage(im, -w / 2, -hh / 2); pic = c; ox = 0; oy = 0; draw(); };
+        let drag = null;
+        cv.addEventListener('pointerdown', (e) => { drag = { x: e.clientX, y: e.clientY, ox, oy }; cv.setPointerCapture(e.pointerId); cv.style.cursor = 'grabbing'; });
+        cv.addEventListener('pointermove', (e) => { if (!drag) return; ox = drag.ox + (e.clientX - drag.x); oy = drag.oy + (e.clientY - drag.y); draw(); });
+        const up = () => { drag = null; cv.style.cursor = 'grab'; };
+        cv.addEventListener('pointerup', up); cv.addEventListener('pointercancel', up);
+        const setZoom = (z) => { zoom = Math.max(1, Math.min(4, z)); zr.value = String(zoom); draw(); };
+        cv.addEventListener('wheel', (e) => { e.preventDefault(); setZoom(zoom * (e.deltaY < 0 ? 1.06 : 1 / 1.06)); }, { passive: false });
+        zr.addEventListener('input', () => setZoom(parseFloat(zr.value)));
+        const done = (val) => { document.removeEventListener('keydown', key, true); wrap.remove(); try { back && back.focus && back.focus(); } catch (e) {} resolve(val); };
+        const key = (e) => {
+          if (e.key === 'Escape') { e.preventDefault(); return done(null); }
+          if (e.key === 'Tab') { const f = [cv, zr, bR, bC, bS]; const i = f.indexOf(document.activeElement); if (e.shiftKey && i <= 0) { e.preventDefault(); bS.focus(); } else if (!e.shiftKey && i === f.length - 1) { e.preventDefault(); cv.focus(); } return; }
+          if (document.activeElement !== cv) return;
+          const st = e.shiftKey ? 20 : 6;
+          if (e.key === 'ArrowLeft') ox -= st; else if (e.key === 'ArrowRight') ox += st; else if (e.key === 'ArrowUp') oy -= st; else if (e.key === 'ArrowDown') oy += st; else if (e.key === '+' || e.key === '=') return setZoom(zoom * 1.08); else if (e.key === '-') return setZoom(zoom / 1.08); else return;
+          e.preventDefault(); draw();
+        };
+        document.addEventListener('keydown', key, true);
+        bR.addEventListener('click', rotate); bC.addEventListener('click', () => done(null));
+        bS.addEventListener('click', () => { const c = document.createElement('canvas'); c.width = OUT; c.height = OUT; paint(c.getContext('2d'), OUT, false); done(c.toDataURL('image/jpeg', 0.86)); });
+        wrap.addEventListener('click', (e) => { if (e.target === wrap) done(null); });
+        draw(); cv.focus();
+      };
+      im.src = src;
+    })
+  };
+})();
+
+// ---- Website editor: Super admin and Content editor can change words, swap pictures and remove parts of public pages ----
+const SHURA_EDIT = (() => {
+  const KEY = 'shura.site.edits';
+  const ALIAS = { Main: 'index', About: 'about', Services: 'services', Therapists: 'therapists', Hub: 'shura-hub', Calm: 'calm-corner', Help: 'help', Newsletter: 'newsletter', Start: 'get-started', Begin: 'welcome', Auth: 'sign-in', Booking: 'book-a-session', Client: 'my-space', Join: 'for-therapists' };
+  const NAMES = { index: 'Home', about: 'About us', services: 'Services', therapists: 'Therapists', 'shura-hub': 'Shura Hub', 'calm-corner': 'Calm Corner', help: 'Help', newsletter: 'Newsletter', 'get-started': 'Get started', welcome: 'Client welcome', 'sign-in': 'Sign in', 'book-a-session': 'Book a session', 'my-space': 'My space', 'for-therapists': 'For therapists', '*': 'Every page' };
+  const STAFFPG = /^(admin|admin-team|staff-sign-in|therapist-portal|Admin|AdminTeam|StaffLogin|Therapist)$/;
+  const page = () => { let f = ''; try { f = decodeURIComponent(location.pathname.split('/').pop() || ''); } catch (e) {} f = f.replace(/\.dc\.html$|\.html$/, '') || 'index'; return ALIAS[f] || f; };
+  const norm = (s) => String(s || '').replace(/\s+/g, ' ').trim();
+  const all = () => SHURA.get(KEY, []);
+  const LEAF = 'h1,h2,h3,h4,h5,h6,p,span,a,button,li,strong,em,b,i,label,small,figcaption,blockquote,dt,dd,td,th,summary,cite';
+  const isUI = (n) => !!(n && n.closest && n.closest('[data-shura-ui]'));
+  const isLeaf = (el) => { if (!el || el.nodeType !== 1 || !el.matches(LEAF) || isUI(el)) return false; let txt = false; for (const c of el.childNodes) { if (c.nodeType === 3) { if (c.nodeValue.trim()) txt = true; } else if (!(c.nodeType === 1 && c.tagName === 'BR')) return false; } return txt; };
+  const rootEl = () => document.getElementById('dc-root') || document.body;
+  const origOf = (el) => (el.dataset.sedit !== undefined && norm(el.textContent) === el.dataset.sedit) ? el.dataset.sorig : norm(el.textContent);
+  const imgOrig = (el) => (el.dataset.simg && el.getAttribute('src') === el.dataset.simgnow) ? el.dataset.simg : el.getAttribute('src');
+  const sectionOf = (el) => el.closest('section, header, footer') || el;
+  const cardOf = (el) => { const stop = sectionOf(el); let n = el.parentElement; while (n && n !== stop && n !== document.body) { if (n.matches('article, li, [role=listitem]')) return n; const cs = getComputedStyle(n); const bg = cs.backgroundColor; if ((bg && bg !== 'transparent' && !/rgba\(.*,\s*0\)$/.test(bg)) || parseFloat(cs.borderTopWidth) > 0 || cs.boxShadow !== 'none') return n; n = n.parentElement; } return null; };
+  const blockOf = (el, scope) => scope === 'card' ? (cardOf(el) || el) : sectionOf(el);
+  const who = () => { const s = SHURA.staff(); return s ? s.name : ''; };
+  const audit = (a) => { const L = SHURA.get('shura.admin.audit', []) || []; L.unshift({ when: new Date().toISOString(), who: who(), a, ref: 'site' }); SHURA.set('shura.admin.audit', L.slice(0, 300)); };
+  let editing = false, obs = null, busy = false, ui = null, hl = null, pop = null;
+  const canEdit = () => { try { return SHURA.can('site'); } catch (e) { return false; } };
+
+  const index = () => { const pk = page(); const L = all().filter(e => e.page === pk || e.page === '*'); return L; };
+  function apply() {
+    if (busy || STAFFPG.test(page())) return; busy = true;
+    try {
+      const L = index(); const root = rootEl();
+      const leaves = Array.from(root.querySelectorAll(LEAF)).filter(isLeaf);
+      const cnt = {};
+      const loadImgs = [];
+      leaves.forEach(el => {
+        const o = origOf(el); const i = cnt[o] = (cnt[o] || 0) + 1; const occ = i - 1;
+        const hits = L.filter(e => (e.kind === 'text' || e.kind === 'hide') && e.orig === o && (e.occ === -1 || e.occ === occ));
+        const t = hits.find(e => e.kind === 'text');
+        if (t) { if (norm(el.textContent) !== t.val) { el.dataset.sorig = o; el.dataset.sedit = t.val; el.textContent = t.val; } }
+        else if (el.dataset.sedit !== undefined && norm(el.textContent) === el.dataset.sedit) { el.textContent = el.dataset.sorig; delete el.dataset.sedit; }
+        hide(el, hits.find(e => e.kind === 'hide'));
+      });
+      const icnt = {};
+      Array.from(root.querySelectorAll('img')).filter(el => !isUI(el)).forEach(el => {
+        const o = imgOrig(el); const i = icnt[o] = (icnt[o] || 0) + 1; const occ = i - 1;
+        const hits = L.filter(e => (e.kind === 'img' || e.kind === 'hideimg') && e.orig === o && (e.occ === -1 || e.occ === occ));
+        const im = hits.find(e => e.kind === 'img');
+        if (im) { const u = SHURA_MEDIA.cached(im.media); if (u) { if (el.getAttribute('src') !== u) { el.dataset.simg = o; el.dataset.simgnow = u; el.setAttribute('src', u); el.removeAttribute('srcset'); } if (im.alt && el.getAttribute('alt') !== im.alt) el.setAttribute('alt', im.alt); } else loadImgs.push(im.media); }
+        else if (el.dataset.simg && el.getAttribute('src') === el.dataset.simgnow) { el.setAttribute('src', el.dataset.simg); delete el.dataset.simg; delete el.dataset.simgnow; }
+        hide(el, hits.find(e => e.kind === 'hideimg'));
+      });
+      if (loadImgs.length) SHURA_MEDIA.load(loadImgs).then(() => schedule());
+    } finally { busy = false; }
+  }
+  function hide(el, h) {
+    const tgt = h ? (h.scope === 'self' ? el : blockOf(el, h.scope)) : null;
+    if (el.__shuraHid && el.__shuraHid !== tgt) { unhideEl(el.__shuraHid); el.__shuraHid = null; }
+    if (!tgt) return;
+    el.__shuraHid = tgt;
+    if (editing) { tgt.style.setProperty('opacity', '.35', 'important'); tgt.style.setProperty('outline', '2px dashed #9B3B2A', 'important'); tgt.style.removeProperty('display'); tgt.dataset.shid = '1'; }
+    else { tgt.style.setProperty('display', 'none', 'important'); tgt.dataset.shid = '1'; }
+  }
+  function unhideEl(t) { if (!t) return; ['display', 'opacity', 'outline'].forEach(p => t.style.removeProperty(p)); delete t.dataset.shid; }
+  let raf = 0;
+  const schedule = () => { if (raf) return; raf = requestAnimationFrame(() => { raf = 0; if (obs) obs.disconnect(); apply(); watch(); }); };
+  const watch = () => { if (!obs) obs = new MutationObserver((recs) => { if (recs.every(r => isUI(r.target))) return; schedule(); }); obs.observe(rootEl(), { childList: true, subtree: true, characterData: true, attributes: true, attributeFilter: ['src', 'style'] }); };
+
+  const save = (L) => { try { localStorage.setItem(KEY, JSON.stringify(L)); return true; } catch (e) { alertBar('This device is out of space for edits. Remove a picture change and try again.'); return false; } };
+  const add = (e, msg) => { const L = all().filter(x => !(x.page === e.page && x.kind === e.kind && x.orig === e.orig && x.occ === e.occ)); e.id = 'E' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6); e.by = who(); e.when = new Date().toISOString(); L.unshift(e); if (save(L)) { audit(msg); refreshAll(); } };
+  const remove = (pred, msg) => { const L = all(); const gone = L.filter(pred); if (!gone.length) return; save(L.filter(x => !pred(x))); gone.forEach(g => { if (g.media && !L.some(x => x !== g && x.media === g.media)) SHURA_MEDIA.del(g.media); }); audit(msg); refreshAll(); };
+  const refreshAll = () => { const root = rootEl(); root.querySelectorAll('[data-shid]').forEach(unhideEl); root.querySelectorAll('*').forEach(n => { if (n.__shuraHid) n.__shuraHid = null; }); schedule(); updateBar(); };
+
+  // ---- editing UI ----
+  const B = 'cursor:pointer;padding:8px 14px;border-radius:999px;font:600 13px Inter,system-ui,sans-serif;';
+  const mk = (tag, s, txt) => { const e = document.createElement(tag); if (s) e.setAttribute('style', s); if (txt !== undefined) e.textContent = txt; return e; };
+  const btn = (txt, primary, danger) => { const b = mk('button', B + (primary ? 'border:0;background:#1E2522;color:#FFFFFF' : danger ? 'border:1px solid #E8B4A6;background:#FFFFFF;color:#9B3B2A' : 'border:1px solid #D3C9B8;background:#FFFFFF;color:#1F2522'), txt); b.type = 'button'; return b; };
+  let barMsg = null;
+  const alertBar = (m) => { if (barMsg) { barMsg.textContent = m; barMsg.style.color = '#F7C9B8'; } };
+  function updateBar() { if (!ui) return; const n = index().length; ui.querySelector('[data-n]').textContent = n === 1 ? '1 change on this page' : n + ' changes on this page'; }
+  function bar() {
+    ui = mk('div', 'position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:2147482000;width:min(860px,calc(100% - 24px));background:#1E2522;color:#F3EEE4;border-radius:20px;padding:12px 16px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;box-shadow:0 12px 40px rgba(0,0,0,.35);font:500 13px/1.45 Inter,system-ui,sans-serif');
+    ui.setAttribute('data-shura-ui', '1'); ui.setAttribute('role', 'region'); ui.setAttribute('aria-label', 'Website editor');
+    const left = mk('span', 'display:flex;flex-direction:column;gap:2px;min-width:0');
+    const t = mk('strong', 'color:#EDB766;font-size:14px', 'Editing ' + (NAMES[page()] || page()) + ' as ' + who());
+    barMsg = mk('span', '', 'Click any words or picture to change or remove them. Links and buttons don’t open while you edit.');
+    barMsg.setAttribute('role', 'status');
+    left.append(t, barMsg);
+    const right = mk('span', 'display:flex;gap:8px;flex-wrap:wrap;align-items:center');
+    const n = mk('span', 'font-size:12px;opacity:.8'); n.setAttribute('data-n', '1');
+    const undo = btn('Undo last'); undo.addEventListener('click', () => { const L = index(); if (!L.length) return alertBar('Nothing to undo on this page.'); const last = L.slice().sort((a, b) => b.when < a.when ? -1 : 1)[0]; remove(x => x.id === last.id, 'Undid a website change on ' + (NAMES[last.page] || last.page)); alertBar('Last change undone.'); });
+    const adm = mk('a', B + 'border:1px solid rgba(255,255,255,.25);color:#F3EEE4;text-decoration:none', 'All changes'); adm.href = 'admin.html#site';
+    const done = btn('Finish editing', true); done.style.background = '#EDB766'; done.style.color = '#1E2522';
+    done.addEventListener('click', () => stop());
+    right.append(n, undo, adm, done); ui.append(left, right); document.body.appendChild(ui);
+    hl = mk('div', 'position:fixed;z-index:2147481000;pointer-events:none;border:2px solid #C98B2F;border-radius:6px;background:rgba(237,183,102,.12);display:none'); hl.setAttribute('data-shura-ui', '1'); document.body.appendChild(hl);
+    updateBar();
+  }
+  const target = (n) => { if (!n || isUI(n)) return null; if (n.nodeType === 1 && n.tagName === 'IMG') return n; let el = n.nodeType === 1 ? n : n.parentElement; while (el && el !== document.body) { if (el.tagName === 'IMG') return el; if (isLeaf(el)) return el; el = el.parentElement; } return null; };
+  const onOver = (e) => { if (pop) return; const el = target(e.target); if (!el) { hl.style.display = 'none'; return; } const r = el.getBoundingClientRect(); Object.assign(hl.style, { display: 'block', left: (r.left - 3) + 'px', top: (r.top - 3) + 'px', width: (r.width + 6) + 'px', height: (r.height + 6) + 'px' }); };
+  const block = (e) => { if (isUI(e.target)) return; e.preventDefault(); e.stopPropagation(); if (e.stopImmediatePropagation) e.stopImmediatePropagation(); };
+  const onClick = (e) => { if (isUI(e.target)) return; block(e); const el = target(e.target); if (el) openPop(el); };
+  const onKey = (e) => { if (isUI(e.target)) return; if (e.key === 'Enter' && !pop) { const el = target(document.activeElement); if (el) { block(e); openPop(el); } } };
+  const occOf = (el, isImg) => { const root = rootEl(); if (isImg) { const o = imgOrig(el); return Array.from(root.querySelectorAll('img')).filter(x => !isUI(x) && imgOrig(x) === o).indexOf(el); } const o = origOf(el); return Array.from(root.querySelectorAll(LEAF)).filter(isLeaf).filter(x => origOf(x) === o).indexOf(el); };
+  const short = (s) => { s = norm(s); return s.length > 60 ? s.slice(0, 57) + '…' : s; };
+
+  function closePop() { if (pop) { pop.remove(); pop = null; } }
+  function openPop(el) {
+    closePop(); hl.style.display = 'none';
+    const isImg = el.tagName === 'IMG'; const pk = page();
+    const inChrome = !!el.closest('header, footer, nav');
+    const o = isImg ? imgOrig(el) : origOf(el); const occ = occOf(el, isImg);
+    const mine = all().filter(x => (x.page === pk || x.page === '*') && x.orig === o && (x.occ === -1 || x.occ === occ));
+    pop = mk('div', 'position:fixed;z-index:2147482500;width:min(440px,calc(100% - 24px));background:#FFFFFF;color:#1F2522;border-radius:18px;padding:18px;display:flex;flex-direction:column;gap:10px;box-shadow:0 16px 50px rgba(0,0,0,.3);font:400 14px/1.5 Inter,system-ui,sans-serif');
+    pop.setAttribute('data-shura-ui', '1'); pop.setAttribute('role', 'dialog'); pop.setAttribute('aria-label', isImg ? 'Change picture' : 'Change text');
+    const r = el.getBoundingClientRect(); const top = r.bottom + 10 + 330 < window.innerHeight ? r.bottom + 10 : Math.max(12, r.top - 340); pop.style.top = Math.max(12, top) + 'px'; pop.style.left = Math.max(12, Math.min(window.innerWidth - 452, r.left)) + 'px';
+    const h = mk('strong', 'font-size:15px', isImg ? 'Picture' : 'Text'); pop.appendChild(h);
+    const every = mk('label', 'display:flex;gap:8px;align-items:center;font-size:13px'); const cb = mk('input'); cb.type = 'checkbox'; cb.checked = inChrome || mine.some(x => x.page === '*'); every.append(cb, document.createTextNode('Apply on every page (menus and footer)'));
+    const scopeOf = () => cb.checked ? { page: '*', occ: -1 } : { page: pk, occ };
+    const where = () => cb.checked ? 'every page' : (NAMES[pk] || pk);
+    const msg = mk('span', 'font-size:12px;color:#9B3B2A'); msg.setAttribute('role', 'alert');
+    const row = mk('div', 'display:flex;gap:8px;flex-wrap:wrap');
+    const row2 = mk('div', 'display:flex;gap:8px;flex-wrap:wrap;padding-top:6px;border-top:1px solid #EFE8DC');
+    const cancel = btn('Close'); cancel.addEventListener('click', closePop);
+    if (!isImg) {
+      const lab = mk('label', 'font-size:12px;font-weight:600;color:#5F6662', 'Words'); const ta = mk('textarea', 'width:100%;min-height:90px;box-sizing:border-box;padding:10px 12px;border-radius:12px;border:1px solid #D3C9B8;background:#FAF7F2;font:400 14px/1.5 Inter,system-ui,sans-serif;resize:vertical'); ta.maxLength = 2000; ta.value = norm(el.textContent); ta.id = 'shura-ed-ta'; lab.htmlFor = 'shura-ed-ta';
+      const sv = btn('Save', true); sv.addEventListener('click', () => { const v = norm(ta.value); if (!v) return (msg.textContent = 'Type the new words, or use “Remove this text”.'); if (v === o) { remove(x => x.kind === 'text' && x.orig === o && mine.includes(x), 'Restored original text on ' + where()); return closePop(); } add(Object.assign({ kind: 'text', orig: o, val: v }, scopeOf()), 'Changed text on ' + where() + ': “' + short(o) + '” → “' + short(v) + '”'); closePop(); });
+      row.append(sv, cancel);
+      const rm = btn('Remove this text', false, true); rm.addEventListener('click', () => { add(Object.assign({ kind: 'hide', scope: 'self', orig: o }, scopeOf()), 'Removed text on ' + where() + ': “' + short(o) + '”'); closePop(); });
+      const hov = (b, getEl) => { b.addEventListener('mouseenter', () => { const t = getEl(); if (!t) return; const r2 = t.getBoundingClientRect(); Object.assign(hl.style, { display: 'block', left: r2.left + 'px', top: r2.top + 'px', width: r2.width + 'px', height: r2.height + 'px', borderColor: '#9B3B2A', background: 'rgba(155,59,42,.08)' }); }); b.addEventListener('mouseleave', () => { hl.style.display = 'none'; hl.style.borderColor = '#C98B2F'; hl.style.background = 'rgba(237,183,102,.12)'; }); };
+      const card = cardOf(el);
+      const rc = btn('Remove this card', false, true); hov(rc, () => card);
+      rc.addEventListener('click', () => { add(Object.assign({ kind: 'hide', scope: 'card', orig: o }, scopeOf()), 'Removed a card on ' + where() + ' (with “' + short(o) + '”)'); hl.style.display = 'none'; closePop(); });
+      const rb = btn('Remove the whole section', false, true); hov(rb, () => sectionOf(el));
+      rb.addEventListener('click', () => { add(Object.assign({ kind: 'hide', scope: 'block', orig: o }, scopeOf()), 'Removed a section on ' + where() + ' (with “' + short(o) + '”)'); hl.style.display = 'none'; closePop(); });
+      row2.append(rm); if (card) row2.append(rc); row2.append(rb);
+      pop.append(lab, ta, every, row, row2);
+    } else {
+      const pv = mk('img', 'width:100%;max-height:160px;object-fit:contain;border-radius:12px;background:#EFE8DC'); pv.src = el.getAttribute('src'); pv.alt = '';
+      const al = mk('label', 'font-size:12px;font-weight:600;color:#5F6662', 'Describe the picture for people using screen readers'); const ai = mk('input', 'padding:9px 12px;border-radius:12px;border:1px solid #D3C9B8;background:#FAF7F2;font-size:14px'); ai.id = 'shura-ed-alt'; al.htmlFor = 'shura-ed-alt'; ai.value = el.getAttribute('alt') || ''; ai.maxLength = 200;
+      const up = mk('label', B + 'border:0;background:#1E2522;color:#FFFFFF;position:relative', 'Choose a new picture'); const fi = mk('input', 'position:absolute;width:1px;height:1px;opacity:0'); fi.type = 'file'; fi.accept = 'image/jpeg,image/png,image/webp'; up.appendChild(fi);
+      fi.addEventListener('change', () => { const f = fi.files && fi.files[0]; if (!f) return; if (!/^image\//.test(f.type)) return (msg.textContent = 'Please choose a JPG, PNG or WebP picture.'); msg.style.color = '#5F6662'; msg.textContent = 'Saving…'; SHURA_MEDIA.accept(f).then(m => { const id = 'site-' + Date.now().toString(36); return SHURA_MEDIA.put(id, m.blob).then(() => SHURA_MEDIA.url(id)).then(() => { add(Object.assign({ kind: 'img', orig: o, media: id, alt: norm(ai.value) || el.getAttribute('alt') || '' }, scopeOf()), 'Replaced a picture on ' + where()); closePop(); }); }).catch(err => { msg.style.color = '#9B3B2A'; msg.textContent = err.message || 'That picture could not be saved.'; }); });
+      const sa = btn('Save description'); sa.addEventListener('click', () => { const ex = mine.find(x => x.kind === 'img'); if (!ex) { msg.textContent = 'Choose a new picture first; the description is saved with it.'; return; } add(Object.assign({}, ex, { alt: norm(ai.value) }), 'Changed a picture description on ' + where()); closePop(); });
+      row.append(up, sa, cancel);
+      const rm = btn('Remove this picture', false, true); rm.addEventListener('click', () => { add(Object.assign({ kind: 'hideimg', scope: 'self', orig: o }, scopeOf()), 'Removed a picture on ' + where()); closePop(); });
+      row2.append(rm);
+      pop.append(pv, al, ai, every, row, row2);
+    }
+    if (mine.length) { const rs = btn('Restore original'); rs.addEventListener('click', () => { remove(x => mine.includes(x), 'Restored the original on ' + (NAMES[pk] || pk)); closePop(); }); row2.append(rs); const note = mk('span', 'font-size:12px;color:#5F6662', 'Changed by ' + (mine[0].by || 'staff') + '.'); pop.append(note); }
+    pop.append(msg); document.body.appendChild(pop);
+    const first = pop.querySelector('textarea, input[type=text], input:not([type])') || pop.querySelector('button'); if (first) first.focus();
+  }
+  const esc = (e) => { if (e.key === 'Escape' && pop) { e.preventDefault(); closePop(); } };
+  function start() {
+    if (editing || !canEdit()) return; editing = true; try { sessionStorage.setItem('shura.editing', '1'); } catch (e) {}
+    bar(); document.addEventListener('mouseover', onOver, true);
+    ['click', 'submit', 'auxclick'].forEach(t => document.addEventListener(t, onClick, true));
+    ['mousedown', 'pointerdown', 'input', 'change'].forEach(t => document.addEventListener(t, (e) => { if (editing && !isUI(e.target) && t !== 'mousedown' && t !== 'pointerdown') block(e); }, true));
+    document.addEventListener('keydown', onKey, true); document.addEventListener('keydown', esc, true);
+    audit('Opened the website editor on ' + (NAMES[page()] || page()));
+    refreshAll();
+  }
+  function stop() {
+    editing = false; try { sessionStorage.removeItem('shura.editing'); } catch (e) {}
+    closePop(); if (ui) ui.remove(); if (hl) hl.remove(); ui = hl = null;
+    document.removeEventListener('mouseover', onOver, true); ['click', 'submit', 'auxclick'].forEach(t => document.removeEventListener(t, onClick, true)); document.removeEventListener('keydown', onKey, true); document.removeEventListener('keydown', esc, true);
+    try { history.replaceState(null, '', location.pathname); } catch (e) {}
+    refreshAll();
+  }
+  function boot() {
+    if (STAFFPG.test(page())) return;
+    watch(); schedule();
+    const want = /[?&]edit=1\b/.test(location.search) || (() => { try { return sessionStorage.getItem('shura.editing') === '1'; } catch (e) { return false; } })();
+    if (want) { if (canEdit()) setTimeout(start, 50); else { try { sessionStorage.removeItem('shura.editing'); } catch (e) {} } }
+    window.addEventListener('storage', (e) => { if (e.key === KEY) refreshAll(); });
+  }
+  if (typeof document !== 'undefined') { if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', () => setTimeout(boot, 0)); else setTimeout(boot, 0); }
+  return { all, NAMES, ALIAS, page, remove, start, stop, refresh: refreshAll,
+    describe: (e) => e.kind === 'text' ? 'Changed “' + short(e.orig) + '” to “' + short(e.val) + '”' : e.kind === 'hide' ? (e.scope === 'block' ? 'Removed the section with “' + short(e.orig) + '”' : e.scope === 'card' ? 'Removed the card with “' + short(e.orig) + '”' : 'Removed “' + short(e.orig) + '”') : e.kind === 'img' ? 'Replaced a picture' + (e.alt ? ' (' + short(e.alt) + ')' : '') : 'Removed a picture' };
+})();
+
 // sakina:end
 class Component extends DCLogic {
   componentDidMount() { this._iv = setInterval(() => this.setState({ tick: (this.state.tick || 0) + 1 }), 30000); }
   componentWillUnmount() { clearInterval(this._iv); }
-  constructor(p) { super(p); this.state = { sec: 'onb', sel: null, note: '', flash: '', flashBad: false, inviteOpen: false, invName: '', invEmail: '', invG: 'Sister', invErr: '', docLink: '', bookTab: 'all', hubTitle: '', hubType: 'Article', tick: 0 }; }
+  constructor(p) { super(p); this.state = { sec: 'onb', sel: null, note: '', flash: '', flashBad: false, inviteOpen: false, invName: '', invEmail: '', invG: 'Sister', invErr: '', docLink: '', bookTab: 'all', hubEd: null, hf: null, hubErr: '', hubBusy: false, hubDel: null, siteConfirm: false, tick: 0 }; try { if (location.hash === '#site') this.state.sec = 'site'; else if (location.hash === '#hub') this.state.sec = 'hub'; } catch (e) {} }
   renderVals() {
     const S = this.state, ST = SHURA;
 
     // ---- staff access guard ----
     const STAFF = SHURA.staff();
-    const NEED = ['onb', 'ther', 'book', 'pay', 'hub', 'data', 'log'];
+    const NEED = ['onb', 'ther', 'book', 'pay', 'hub', 'site', 'data', 'log'];
     const okRole = !!STAFF && NEED.some(p => (SHURA.PERMS[STAFF.role] || []).includes(p));
     if (okRole) SHURA.touchStaff();
     const HOMEOF = { super: 'admin.html', ops: 'admin.html', content: 'admin.html', security: 'admin.html', therapist: 'therapist-portal.html' };
@@ -356,8 +693,9 @@ class Component extends DCLogic {
     const PH = ST.get('shura.photos', {});
     const PLACE = { Brother: 'assets/img/therapist-brother.webp', Sister: 'assets/img/therapist-sister.webp' };
     const photoUI = (id, name, gender) => ({ img: PH[id] || PLACE[gender] || PLACE.Sister, alt: PH[id] ? 'Photo of ' + name : 'Placeholder portrait', hasPhoto: !!PH[id], upLabel: PH[id] ? 'Replace photo' : 'Upload photo',
-      upload: (e) => { const f = e && e.target && e.target.files && e.target.files[0]; ST.readPhoto(f, (url, err) => { if (!url) return this.setState({ flash: err, flashBad: true }); try { ST.savePhoto(id, url); } catch (x) { return this.setState({ flash: 'The photo could not be saved on this device. Try a smaller one.', flashBad: true }); } this.logPhoto && this.logPhoto('Uploaded a photo for ' + name); this.setState({ tick: this.state.tick + 1, flash: 'Photo saved for ' + name + '.', flashBad: false }); }); try { e.target.value = ''; } catch (x) {} },
-      removePhoto: () => { ST.savePhoto(id, null); this.logPhoto && this.logPhoto('Removed the photo for ' + name); this.setState({ tick: this.state.tick + 1, flash: 'Photo removed for ' + name + '.', flashBad: false }); } });
+      upload: (e) => { const f = e && e.target && e.target.files && e.target.files[0]; try { e.target.value = ''; } catch (x) {} ST.readPhoto(f, (url, err) => { if (!url) return err ? this.setState({ flash: err, flashBad: true }) : null; try { ST.savePhoto(id, url); } catch (x) { return this.setState({ flash: 'The photo could not be saved on this device. Try a smaller one.', flashBad: true }); } ST.keepOriginal(id, f); this.logPhoto && this.logPhoto('Uploaded and cropped a photo for ' + name); this.setState({ tick: this.state.tick + 1, flash: 'Photo saved for ' + name + '.', flashBad: false }); }, 'Crop the photo of ' + name); },
+      adjust: () => ST.recrop(id, (url, err) => { if (!url) return err ? this.setState({ flash: err, flashBad: true }) : null; ST.savePhoto(id, url); this.logPhoto && this.logPhoto('Re-cropped the photo of ' + name); this.setState({ tick: this.state.tick + 1, flash: 'New crop saved for ' + name + '.', flashBad: false }); }, 'Adjust the crop for ' + name),
+      removePhoto: () => { ST.savePhoto(id, null); SHURA_MEDIA.del('photo-orig-' + id); this.logPhoto && this.logPhoto('Removed the photo for ' + name); this.setState({ tick: this.state.tick + 1, flash: 'Photo removed for ' + name + '.', flashBad: false }); } });
     const ADM = [{ n: 'Asma Fathima', r: 'CEO · Super admin' }, { n: 'Owais Ahmed', r: 'Operations admin' }];
     const me = STAFF ? STAFF.name : '';
     const MYP = STAFF ? (ST.PERMS[STAFF.role] || []) : [];
@@ -398,7 +736,7 @@ class Component extends DCLogic {
     const A = active.find(a => a.id === selId) || null;
     const stages = STAGES.map((st, i) => { const items = active.filter(a => a.stage === st).map(a => ({ name: a.name, id: a.id, type: a.type, days: a.flag || (a.stage === 'Approved' ? 'Waiting for 2nd approval' : a.stage === 'Live' ? 'Live on site' : 'Applied ' + a.applied), noteInk: a.flag ? '#9B3B2A' : '#5F6662', on: selId === a.id ? 'true' : 'false', ring: selId === a.id ? '#2F5D50' : 'transparent', pick: () => this.setState({ sel: a.id, note: '', flash: '' }) })); if (st === 'Live') ['Touseef', 'Sister therapist (sample)'].forEach(n => items.push({ name: n, id: 'LIVE', type: 'Individual', days: 'Live on site', noteInk: '#5F6662', on: 'false', ring: 'transparent', pick: () => this.setState({ sec: 'ther' }) })); return { t: st, bg: BG[i], items, count: String(items.length) }; });
     const declined = apps.filter(a => a.stage === 'Declined');
-    let sel = { img: PLACE.Sister, alt: '', hasPhoto: false, upLabel: 'Upload photo', upload: () => {}, removePhoto: () => {}, name: 'No applicant selected', id: '', applied: '', stage: '', stageBg: '#EEE', progress: '0 of 8', facts: [], feeWarn: false, docs: [], checks: [], headline: '', tags: '', approvals: '', locked: true, canAdvance: false };
+    let sel = { img: PLACE.Sister, alt: '', hasPhoto: false, upLabel: 'Upload photo', upload: () => {}, adjust: () => {}, removePhoto: () => {}, name: 'No applicant selected', id: '', applied: '', stage: '', stageBg: '#EEE', progress: '0 of 8', facts: [], feeWarn: false, docs: [], checks: [], headline: '', tags: '', approvals: '', locked: true, canAdvance: false };
     let cantApprove = true, approveLabel = 'Approve', approveHint = '', approve = () => {};
     if (A) {
       const D = A.done || {};
@@ -477,13 +815,60 @@ class Component extends DCLogic {
     const payTiles = [{ k: 'Collected', v: inr(collected), n: paidB.length + ' paid sessions', bg: '#FFFFFF' }, { k: 'Refunded', v: inr(refunded), n: refundList.length + ' refunds', bg: '#F7DECF' }, { k: 'Shura commission (' + Math.round(cp * 100) + '%)', v: inr(net * cp), n: 'Gateway fee paid from this share', bg: '#F3E6CF' }, { k: 'Therapist payouts (' + Math.round((1 - cp) * 100) + '%)', v: inr(net * (1 - cp)), n: 'Paid weekly on Monday', bg: '#DCE8DF' }];
     const refunds = refundList.map(b => { const done = doneR.includes(b.id); return { amount: inr(b.fee), client: b.client, tname: b.tname, why: b.why || (b.byShura ? 'Cancelled by Shura' : 'Client cancelled more than 4 hours before'), status: done ? 'Processed · 5–7 business days' : 'Pending', bg: done ? '#DCE8DF' : '#F3E6CF', pending: !done, done: () => { save('shura.admin.refundsDone', doneR.concat(b.id)); log('Marked refund for ' + b.id + ' as processed (' + inr(b.fee) + ')'); this.setState({ tick: S.tick + 1, flash: 'Refund marked as processed.', flashBad: false }); } }; });
     // hub
-    const hubAll = ST.get('shura.admin.hub', null) || [{ id: 'H1', t: 'Finding calm before exams', type: 'Article', status: 'Draft', by: 'Syed Arshad Aakhil', checks: [] }, { id: 'H2', t: 'Patience in hardship (Al-Baqarah 2:153)', type: 'Verse', status: 'Needs 2nd check', by: 'Syed Arshad Aakhil', checks: ['Owais Ahmed'] }, { id: 'H3', t: 'Episode 1: Faith and anxiety', type: 'Podcast', status: 'Published', by: 'Syed Arshad Aakhil', checks: [] }];
-    const saveHub = (m) => { save('shura.admin.hub', hubAll); log(m); this.setState({ tick: S.tick + 1, flash: m + '.', flashBad: false, hubTitle: '' }); };
-    const hub = hubAll.map(h => { const verse = h.type === 'Verse'; const pub = h.status === 'Published'; const checked = (h.checks || []).includes(me); return { t: h.t, meta: h.type + ' · by ' + h.by + (verse && (h.checks || []).length ? ' · checked by ' + h.checks.join(', ') : ''), status: h.status, bg: pub ? '#DCE8DF' : '#F3E6CF', canPublish: !pub && !(verse && checked && (h.checks || []).length < 2), pubLabel: verse && (h.checks || []).length < 1 ? 'Check wording & reference' : 'Publish', canUnpublish: pub,
-      publish: () => { if (verse && (h.checks || []).length < 1) { h.checks = (h.checks || []).concat(me); h.status = 'Needs 2nd check'; return saveHub('Checked wording and reference of “' + h.t + '”'); } if (verse && h.checks.includes(me)) return; h.status = 'Published'; saveHub('Published “' + h.t + '” to Shura Hub'); },
+    const hubAll = ST.hubPosts();
+    const TOPICS = ['General', 'Strength', 'Forgiveness', 'Patience', 'Depression', 'Anxiety'];
+    const HTYPES = ['Article', 'Podcast', 'Video', 'Verse'];
+    const KIND = { image: 'Picture', pdf: 'PDF', video: 'Video', audio: 'Audio' };
+    const want = []; this._mtried = this._mtried || {};
+    const murl = (id) => { const u = SHURA_MEDIA.cached(id); if (!u && !this._mtried[id]) { this._mtried[id] = 1; want.push(id); } return u; };
+    const saveHub = (m, extra) => { save('shura.admin.hub', hubAll); log(m); this.setState(Object.assign({ tick: S.tick + 1, flash: m + '.', flashBad: false, hubDel: null }, extra || {})); };
+    const pill = (on, t, pick) => ({ t, on: on ? 'true' : 'false', bg: on ? '#1E2522' : '#FFFFFF', ink: on ? '#FFFFFF' : '#1F2522', ring: on ? '#1E2522' : '#D3C9B8', pick });
+    const blank = () => ({ t: '', type: 'Article', topic: 'General', sum: '', body: '', verse: '', ref: '', media: [] });
+    const openEd = (h) => this.setState({ hubEd: h ? h.id : 'new', hubErr: '', hubDel: null, flash: '', hf: h ? { t: h.t || '', type: h.type || 'Article', topic: h.topic || 'General', sum: h.sum || '', body: h.body || '', verse: h.verse || '', ref: h.ref || '', media: (h.media || []).slice() } : blank() });
+    const hub = hubAll.map(h => { const verse = h.type === 'Verse'; const pub = h.status === 'Published'; const checked = (h.checks || []).includes(me); const cover = (() => { const m = (h.media || []).find(x => x.kind === 'image'); return m ? murl(m.id) : ''; })(); const nm = (h.media || []).length; const delArm = S.hubDel === h.id;
+      return { t: h.t, meta: h.type + (h.topic && h.topic !== 'General' ? ' · ' + h.topic : '') + ' · by ' + h.by + (nm ? ' · ' + nm + (nm === 1 ? ' file' : ' files') : '') + (verse && (h.checks || []).length ? ' · checked by ' + h.checks.join(', ') : ''), status: h.status, bg: pub ? '#DCE8DF' : '#F3E6CF', cover, hasCover: !!cover, canPublish: !pub && !(verse && checked && (h.checks || []).length < 2), pubLabel: verse && (h.checks || []).length < 1 ? 'Check wording & reference' : 'Publish', canUnpublish: pub,
+      edit: () => openEd(h),
+      delLabel: delArm ? 'Confirm delete' : 'Delete', delBg: delArm ? '#9B3B2A' : '#FFFFFF', delInk: delArm ? '#FFFFFF' : '#9B3B2A',
+      del: () => { if (!delArm) return this.setState({ hubDel: h.id, flash: 'Press “Confirm delete” to remove “' + h.t + '” and its files for good.', flashBad: true }); (h.media || []).forEach(m => SHURA_MEDIA.del(m.id)); hubAll.splice(hubAll.indexOf(h), 1); saveHub('Deleted “' + h.t + '” from Shura Hub', S.hubEd === h.id ? { hubEd: null, hf: null } : null); },
+      publish: () => { if (verse && (h.checks || []).length < 1) { h.checks = (h.checks || []).concat(me); h.status = 'Needs 2nd check'; return saveHub('Checked wording and reference of “' + h.t + '”'); } if (verse && h.checks.includes(me)) return; h.status = 'Published'; h.pubAt = new Date().toISOString(); saveHub('Published “' + h.t + '” to Shura Hub'); },
       unpublish: () => { h.status = 'Draft'; saveHub('Unpublished “' + h.t + '”'); } }; });
-    const hubTypes = ['Article', 'Podcast', 'Verse'].map(t => { const on = S.hubType === t; return { t, on: on ? 'true' : 'false', bg: on ? '#1E2522' : '#FFFFFF', ink: on ? '#FFFFFF' : '#1F2522', ring: on ? '#1E2522' : '#D3C9B8', pick: () => this.setState({ hubType: t }) }; });
-    const addHub = () => { const t = S.hubTitle.trim(); if (!t) return this.setState({ flash: 'Please add a title for the draft.', flashBad: true }); hubAll.unshift({ id: 'H' + Date.now(), t, type: S.hubType, status: 'Draft', by: me, checks: [] }); saveHub('Saved draft “' + t + '”'); };
+    const F = S.hf || blank();
+    const setHf = {}; ['t', 'sum', 'body', 'verse', 'ref'].forEach(k => { setHf[k] = (e) => this.setState({ hf: Object.assign({}, this.state.hf || blank(), { [k]: val(e) }) }); });
+    const edTypes = HTYPES.map(t => pill(F.type === t, t, () => this.setState({ hf: Object.assign({}, F, { type: t }) })));
+    const edTopics = TOPICS.map(t => pill(F.topic === t, t, () => this.setState({ hf: Object.assign({}, F, { topic: t }) })));
+    const firstImg = (F.media || []).find(m => m.kind === 'image');
+    const edMedia = (F.media || []).map(m => ({ name: m.name, kind: KIND[m.kind] || m.kind, size: SHURA_MEDIA.size(m.size || 0), isImg: m.kind === 'image', notImg: m.kind !== 'image', url: m.kind === 'image' ? murl(m.id) : '', cover: m === firstImg ? ' · Cover' : '', rmLabel: 'Remove ' + m.name, remove: () => { const cur = this.state.hf || F; this.setState({ hf: Object.assign({}, cur, { media: cur.media.filter(x => x.id !== m.id) }) }); } }));
+    const addFiles = (e) => { const files = Array.from((e && e.target && e.target.files) || []); try { e.target.value = ''; } catch (x) {} if (!files.length) return; if ((F.media || []).length + files.length > 12) return this.setState({ hubErr: 'You can attach up to 12 files to one post.' }); this.setState({ hubBusy: true, hubErr: '' }); const got = [], errs = [];
+      Promise.all(files.map(f => SHURA_MEDIA.accept(f).then(m => { const id = 'hub-' + Date.now().toString(36) + Math.random().toString(36).slice(2, 7); return SHURA_MEDIA.put(id, m.blob).then(() => { got.push({ id, kind: m.kind, name: m.name, size: m.size }); }); }).catch(err => { errs.push((err && err.message) || 'A file could not be saved.'); }))).then(() => { const cur = this.state.hf || blank(); this.setState({ hf: Object.assign({}, cur, { media: (cur.media || []).concat(got) }), hubBusy: false, hubErr: errs.join(' ') }); }); };
+    const saveEd = () => { const t = (F.t || '').trim(); const err = (m) => this.setState({ hubErr: m });
+      if (S.hubBusy) return err('Please wait for the files to finish uploading.');
+      if (!t) return err('Please add a title.');
+      if (F.type === 'Verse' && (!F.verse.trim() || !F.ref.trim())) return err('A verse post needs the verse text and its reference, e.g. Al-Baqarah 2:153.');
+      if (F.type !== 'Verse' && !F.sum.trim()) return err('Please add a short summary. It shows on the card.');
+      if (F.type === 'Video' && !F.media.some(m => m.kind === 'video')) return err('A video post needs a video file. Use “Add files”.');
+      if (F.type === 'Podcast' && !F.media.some(m => m.kind === 'audio' || m.kind === 'video')) return err('A podcast post needs an audio or video file. Use “Add files”.');
+      const fields = { t, type: F.type, topic: F.topic, sum: F.sum.trim(), body: F.body.trim(), verse: F.verse.trim(), ref: F.ref.trim(), media: F.media };
+      if (S.hubEd === 'new') { hubAll.unshift(Object.assign({ id: 'H' + Date.now(), status: 'Draft', by: me, checks: [] }, fields)); return saveHub('Saved draft “' + t + '”', { hubEd: null, hf: null, hubErr: '' }); }
+      const h = hubAll.find(x => x.id === S.hubEd); if (!h) return this.setState({ hubEd: null, hf: null });
+      (h.media || []).filter(m => !F.media.some(n => n.id === m.id)).forEach(m => SHURA_MEDIA.del(m.id));
+      const wasPub = h.status === 'Published'; const verseChanged = h.type === 'Verse' && (h.verse !== fields.verse || h.ref !== fields.ref || F.type !== 'Verse');
+      Object.assign(h, fields, { editedBy: me, editedAt: new Date().toISOString() });
+      if (fields.type === 'Verse' && (verseChanged || h.status === 'Draft')) { if (wasPub || verseChanged) { h.status = 'Draft'; h.checks = []; } }
+      saveHub('Updated “' + t + '”' + (h.status === 'Published' ? ' (live on the Hub)' : wasPub ? ' (taken off the Hub until the verse is checked again)' : ''), { hubEd: null, hf: null, hubErr: '' }); };
+    const cancelEd = () => { const cur = S.hf; if (cur) { const keep = S.hubEd === 'new' ? [] : ((hubAll.find(x => x.id === S.hubEd) || {}).media || []).map(m => m.id); (cur.media || []).filter(m => !keep.includes(m.id)).forEach(m => SHURA_MEDIA.del(m.id)); } this.setState({ hubEd: null, hf: null, hubErr: '' }); };
+    const hubVals = { hub, newPost: () => openEd(null), hubClosed: !S.hubEd, hubOpenEd: !!S.hubEd, edTitle: S.hubEd === 'new' ? 'New post' : 'Edit post', hf: F, setHf, edTypes, edTopics, edVerse: F.type === 'Verse', sumLabel: F.type === 'Verse' ? 'Short reflection (optional, shown under the verse)' : 'Summary (shown on the card)', edMedia, addFiles, mediaAccept: SHURA_MEDIA.ACCEPT, mediaLimits: SHURA_MEDIA.LIMITS, hubBusy: !!S.hubBusy, hubErr: S.hubErr, saveEd, cancelEd,
+      saveLabel: S.hubEd === 'new' ? 'Save draft' : 'Save changes', edNote: S.hubEd === 'new' ? 'Drafts are not visible on the site until published.' : ((hubAll.find(x => x.id === S.hubEd) || {}).status === 'Published' ? (F.type === 'Verse' ? 'Changing a verse takes it off the Hub until it is checked again.' : 'This post is live; changes show on the Hub as soon as you save.') : 'Drafts are not visible on the site until published.') };
+    // website edits
+    const SE = (typeof SHURA_EDIT !== 'undefined') ? SHURA_EDIT : null;
+    const edits = SE ? SE.all() : [];
+    const SP = [['Home', 'index.html?edit=1', 'index'], ['About us', 'about.html?edit=1', 'about'], ['Services', 'services.html?edit=1', 'services'], ['Therapists', 'therapists.html?edit=1', 'therapists'], ['Shura Hub', 'shura-hub.html?edit=1', 'shura-hub'], ['Calm Corner', 'calm-corner.html?edit=1', 'calm-corner'], ['Help', 'help.html?edit=1', 'help'], ['Newsletter', 'newsletter.html?edit=1', 'newsletter'], ['Get started', 'get-started.html?edit=1', 'get-started'], ['Client welcome', 'welcome.html?edit=1', 'welcome'], ['For therapists', 'for-therapists.html?edit=1', 'for-therapists'], ['Book a session', 'book-a-session.html?edit=1', 'book-a-session']];
+    const VIEW = { '*': 'index.html', index: 'index.html', about: 'about.html', services: 'services.html', therapists: 'therapists.html', 'shura-hub': 'shura-hub.html', 'calm-corner': 'calm-corner.html', help: 'help.html', newsletter: 'newsletter.html', 'get-started': 'get-started.html', welcome: 'welcome.html', 'for-therapists': 'for-therapists.html', 'book-a-session': 'book-a-session.html', 'sign-in': 'sign-in.html', 'my-space': 'my-space.html' };
+    const sitePages = SP.map(([n, href, key]) => { const c = edits.filter(e => e.page === key).length; return { n, href, count: c ? (c === 1 ? '1 change' : c + ' changes') : 'Original' }; });
+    const siteList = edits.slice(0, 200).map(e => { const where = (SE && SE.NAMES[e.page]) || e.page; return { where, what: SE ? SE.describe(e) : '', by: e.by || 'Staff', when: fmt(e.when), href: VIEW[e.page] || 'index.html', undo: () => { SE.remove(x => x.id === e.id, 'Undid a website change on ' + where + ': ' + SE.describe(e)); this.setState({ tick: S.tick + 1, flash: 'Change undone. ' + where + ' shows the original again.', flashBad: false }); } }; });
+    const siteVals = { sitePages, siteList, siteCount: edits.length === 1 ? '1 change' : edits.length + ' changes', siteHas: edits.length > 0, siteNone: edits.length === 0,
+      siteResetLabel: S.siteConfirm ? 'Confirm: restore everything' : 'Restore the original website', siteResetBg: S.siteConfirm ? '#9B3B2A' : '#FFFFFF', siteResetInk: S.siteConfirm ? '#FFFFFF' : '#9B3B2A',
+      siteResetAll: () => { if (!S.siteConfirm) return this.setState({ siteConfirm: true, flash: 'This removes all ' + edits.length + ' website changes. Press “Confirm” to go ahead.', flashBad: true }); SE.remove(() => true, 'Restored the original website (removed ' + edits.length + ' changes)'); this.setState({ siteConfirm: false, tick: S.tick + 1, flash: 'The website is back to its original wording and pictures.', flashBad: false }); } };
+    if (want.length) SHURA_MEDIA.load(want).then(() => this.setState({ tick: (this.state.tick || 0) + 1 }));
     // data requests
     const dr = ST.get('shura.admin.data', null) || [{ id: 'D1', kind: 'Download my data', who: 'Client A.K.', got: '27 Nov', due: '27 Dec', status: 'Open' }, { id: 'D2', kind: 'Delete my account', who: 'Client Z.H.', got: '24 Nov', due: '24 Dec', status: 'Open' }, { id: 'D3', kind: 'Correct my name', who: 'Client R.S.', got: '15 Nov', due: '15 Dec', status: 'Completed' }];
     const dataReqs = dr.map(d => { const open = d.status === 'Open'; return { kind: d.kind, who: d.who, got: d.got, due: d.due, status: d.status, bg: open ? '#F3E6CF' : '#DCE8DF', open, doLabel: d.kind.indexOf('Delete') === 0 ? 'Delete & confirm' : d.kind.indexOf('Download') === 0 ? 'Send secure download link' : 'Mark corrected', complete: () => { d.status = 'Completed'; save('shura.admin.data', dr); log('Completed data request ' + d.id + ' (' + d.kind + ', ' + d.who + ')'); this.setState({ tick: S.tick + 1, flash: 'Request completed and the client notified (demo: no email sent).', flashBad: false }); } }; });
@@ -492,11 +877,11 @@ class Component extends DCLogic {
     const logCsvUrl = 'data:text/csv;charset=utf-8,' + encodeURIComponent(['When,Who,Action'].concat(audit.map(l => [l.when, l.who, l.a].map(esc).join(','))).join('\n'));
     // nav
     const openB = allB.filter(isUp).length, pendR = refunds.filter(r => r.pending).length, openD = dataReqs.filter(d => d.open).length, drafts = hubAll.filter(h => h.status !== 'Published').length;
-    const SECS = [['onb', 'Onboarding', String(active.filter(a => a.stage !== 'Live').length)], ['ther', 'Therapists', String(ther.length)], ['book', 'Bookings', openB ? String(openB) : ''], ['pay', 'Payments & refunds', pendR ? String(pendR) : ''], ['hub', 'Hub content', drafts ? String(drafts) : ''], ['data', 'Data requests', openD ? String(openD) : ''], ['log', 'Audit log', '']];
-    const TITLES = { onb: ['Therapist onboarding', 'Review applications, verify credentials and publish profiles. Every action is recorded in the audit log.'], ther: ['Therapists', 'Live profiles on the site. Pause a profile to hide it from new bookings.'], book: ['Bookings', 'Every session booked on Shura. Admins see who and when, never what is said.'], pay: ['Payments & refunds', 'Money in, refunds out, and the split with therapists set in Settings.'], hub: ['Hub content', 'Draft, check and publish articles, podcasts and verses.'], data: ['Data requests', 'Requests to see, correct or delete personal data.'], log: ['Audit log', 'Who did what, and when.'] };
+    const SECS = [['onb', 'Onboarding', String(active.filter(a => a.stage !== 'Live').length)], ['ther', 'Therapists', String(ther.length)], ['book', 'Bookings', openB ? String(openB) : ''], ['pay', 'Payments & refunds', pendR ? String(pendR) : ''], ['hub', 'Hub content', drafts ? String(drafts) : ''], ['site', 'Edit website', edits.length ? String(edits.length) : ''], ['data', 'Data requests', openD ? String(openD) : ''], ['log', 'Audit log', '']];
+    const TITLES = { onb: ['Therapist onboarding', 'Review applications, verify credentials and publish profiles. Every action is recorded in the audit log.'], ther: ['Therapists', 'Live profiles on the site. Pause a profile to hide it from new bookings.'], book: ['Bookings', 'Every session booked on Shura. Admins see who and when, never what is said.'], pay: ['Payments & refunds', 'Money in, refunds out, and the split with therapists set in Settings.'], hub: ['Hub content', 'Write, check and publish articles, podcasts, videos and verses, with pictures, PDFs, video and audio.'], site: ['Edit website', 'Change words, swap pictures or remove parts of the public website. Changes go live straight away.'], data: ['Data requests', 'Requests to see, correct or delete personal data.'], log: ['Audit log', 'Who did what, and when.'] };
     const SECS2 = SECS.filter(([k]) => MYP.includes(k));
     const SEC = MYP.includes(S.sec) ? S.sec : (SECS2[0] || ['onb'])[0];
-    const nav = SECS2.map(([k, t, badge]) => { const on = SEC === k; return { t, badge, cur: on ? 'page' : 'false', bg: on ? 'rgba(237,183,102,.16)' : 'transparent', ink: on ? '#EDB766' : '#E9E2D6', go: () => this.setState({ sec: k, flash: '' }) }; });
+    const nav = SECS2.map(([k, t, badge]) => { const on = SEC === k; return { t, badge, cur: on ? 'page' : 'false', bg: on ? 'rgba(237,183,102,.16)' : 'transparent', ink: on ? '#EDB766' : '#E9E2D6', go: () => { this.setState({ sec: k, flash: '', siteConfirm: false, hubDel: null }); try { history.replaceState(null, '', location.pathname); } catch (e) {} } }; });
     const admins = ADM.map(a => { const on = a.n === me; return { n: a.n, r: a.r, on: on ? 'true' : 'false', bg: on ? 'rgba(237,183,102,.16)' : 'transparent', ring: on ? '#EDB766' : 'rgba(255,255,255,.15)', pick: () => { save('shura.admin.me', a.n); log('Switched acting admin to ' + a.n); this.setState({ tick: S.tick + 1, flash: 'Now acting as ' + a.n + '.', flashBad: false }); } }; });
     const is = {}; SECS.forEach(([k]) => { is[k] = SEC === k; });
     const val = (e) => (e && e.target ? e.target.value : '');
@@ -508,12 +893,12 @@ class Component extends DCLogic {
       hasDeclined: declined.length > 0, declinedList: declined.map(a => a.name + ' (' + a.id + ')').join(', '),
       csv, logCsv: () => { log('Exported applicants as CSV'); }, logCsvUrl,
       ther, bookTabs, bookings, noBookings: bookings.length === 0, payTiles, refunds, noRefunds: refunds.length === 0,
-      hub, hubTypes, hubTitle: S.hubTitle, setHubTitle: (e) => this.setState({ hubTitle: val(e) }), addHub,
+      ...hubVals, ...siteVals,
       dataReqs, fullLog,
       inviteOpen: S.inviteOpen, openInvite: () => this.setState({ inviteOpen: true, invErr: '' }), closeInvite: () => this.setState({ inviteOpen: false }),
       invName: S.invName, invEmail: S.invEmail, invErr: S.invErr, invGender, setInvName: (e) => this.setState({ invName: val(e) }), setInvEmail: (e) => this.setState({ invEmail: val(e) }),
       sendInvite: () => { const n = S.invName.trim(), em = S.invEmail.trim(); if (!n || !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(em)) return this.setState({ invErr: 'Please enter a name and a valid email.' }); const id = 'APP-' + String(apps.length + 1).padStart(4, '0'); apps.push({ id, name: n, stage: 'Applied', type: 'Individual', applied: now.toLocaleDateString(undefined, { day: 'numeric', month: 'short', year: 'numeric' }), gender: S.invG, langs: 'English', fee: 1200, qual: 'To be uploaded', reg: 'To be uploaded', mode: 'Video', spec: 'To be confirmed', done: {}, approvals: [], flag: 'Invite sent' }); log('Invited ' + n + ' as ' + id, id); save('shura.admin.apps', apps); this.setState({ inviteOpen: false, invName: '', invEmail: '', sel: id, sec: 'onb', tick: S.tick + 1, flash: 'Invite sent to ' + em + ' (demo: no email sent). ' + n + ' is now in Applied.', flashBad: false }); },
-      resetDemo: () => { ['shura.admin.apps', 'shura.admin.audit', 'shura.liveExtra', 'shura.paused', 'shura.admin.sampleBookings', 'shura.admin.refundsDone', 'shura.admin.hub', 'shura.admin.data', 'shura.admin.settings', 'shura.admin.team', 'shura.admin.chat', 'shura.photos'].forEach(k => ST.set(k, null)); this.setState({ sel: null, tick: S.tick + 1, flash: 'Admin demo data reset.', flashBad: false }); }
+      resetDemo: () => { ['shura.admin.apps', 'shura.admin.audit', 'shura.liveExtra', 'shura.paused', 'shura.admin.sampleBookings', 'shura.admin.refundsDone', 'shura.admin.hub', 'shura.admin.data', 'shura.admin.settings', 'shura.admin.team', 'shura.admin.chat', 'shura.photos', 'shura.site.edits'].forEach(k => ST.set(k, null)); this.setState({ sel: null, tick: S.tick + 1, flash: 'Admin demo data reset.', flashBad: false }); }
     };
   }
 }

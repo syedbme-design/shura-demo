@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-eval'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self'; connect-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-eval'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Shura — Admin · Team & settings</title>
@@ -149,25 +149,310 @@ const SHURA = (() => {
       { email: 'touseef.ahmed@shura.health', name: 'Touseef Ahmed', role: 'security', title: 'Security', hash: '396c508f945b41f2db5dab63299eb3fe2365fc13ad1aebf0b34c28050079ad78' },
       { email: 'touseef@shura.health', name: 'Touseef', role: 'therapist', title: 'Therapist', hash: '396c508f945b41f2db5dab63299eb3fe2365fc13ad1aebf0b34c28050079ad78' }
     ],
-    PERMS: { super: ['onb', 'ther', 'book', 'pay', 'hub', 'data', 'log', 'settings'], ops: ['onb', 'ther', 'book', 'pay', 'data'], content: ['hub'], security: ['log'], therapist: ['portal'] },
+    PERMS: { super: ['onb', 'ther', 'book', 'pay', 'hub', 'site', 'data', 'log', 'settings'], ops: ['onb', 'ther', 'book', 'pay', 'data'], content: ['hub', 'site'], security: ['log'], therapist: ['portal'] },
     staff: () => { const x = g('shura.staff', null); if (!x) return null; const n = Date.now(); if (n - x.last > 15 * 60000 || n - x.started > 8 * 3600000) { s('shura.staff', null); s('shura.staffExpired', true); return null; } return x; },
     touchStaff: () => { const x = g('shura.staff', null); if (x) { x.last = Date.now(); s('shura.staff', x); } },
     staffSignOut: () => { s('shura.staff', null); },
     can: (perm) => { const x = api.staff(); return !!x && (api.PERMS[x.role] || []).includes(perm); },
     photo: (id) => g('shura.photos', {})[id] || '',
-    readPhoto: (file, done) => {
+    // Checks the file, then opens the cropper. done(dataUrl, error, original); done(null, '') means the person cancelled.
+    readPhoto: (file, done, title) => {
       if (!file) return done(null, 'No file chosen.');
       if (!/^image\/(jpeg|png|webp)$/.test(file.type)) return done(null, 'Please choose a JPG, PNG or WebP photo.');
       if (file.size > 10 * 1024 * 1024) return done(null, 'That photo is over 10 MB. Please choose a smaller one.');
-      const r = new FileReader();
-      r.onload = () => { const im = new Image(); im.onload = () => { const S2 = 480, c = document.createElement('canvas'); c.width = S2; c.height = S2; const k = Math.min(im.width, im.height); const sx = (im.width - k) / 2, sy = Math.max(0, (im.height - k) / 2 - (im.height - k) * 0.15); c.getContext('2d').drawImage(im, sx, sy, k, k, 0, 0, S2, S2); done(c.toDataURL('image/jpeg', 0.85), ''); }; im.onerror = () => done(null, 'That file could not be read as a photo.'); im.src = r.result; };
-      r.onerror = () => done(null, 'That file could not be read.'); r.readAsDataURL(file);
+      const u = URL.createObjectURL(file);
+      SHURA_CROP.open(u, { title }).then(url => { URL.revokeObjectURL(u); done(url, ''); }).catch(() => { URL.revokeObjectURL(u); done(null, 'That file could not be read as a photo.'); });
     },
+    // Re-crop: keeps the uncropped original in this browser's media store
+    keepOriginal: (id, file) => { try { SHURA_MEDIA.put('photo-orig-' + id, file); } catch (e) {} },
+    recrop: (id, done, title) => { SHURA_MEDIA.url('photo-orig-' + id).then(u => { if (!u) return done(null, 'The original photo isn’t on this device. Please upload it again.'); SHURA_CROP.open(u, { title }).then(url => done(url, '')); }); },
+    hubPosts: () => g('shura.admin.hub', null) || [
+      { id: 'H1', t: 'Finding calm before exams', type: 'Article', status: 'Draft', by: 'Syed Arshad Aakhil', checks: [], topic: 'Anxiety', sum: 'Simple, faith-centred steps for the night before an exam.', body: 'Draft in progress.', media: [] },
+      { id: 'H2', t: 'Patience in hardship', type: 'Verse', status: 'Needs 2nd check', by: 'Syed Arshad Aakhil', checks: ['Owais Ahmed'], topic: 'Patience', verse: 'O you who have believed, seek help through patience and prayer. Indeed, Allah is with the patient.', ref: 'Al-Baqarah 2:153', sum: 'Patience is not silence; it is steady trust while we keep going.', body: '', media: [] },
+      { id: 'H3', t: 'Faith and anxiety: you are not weak for struggling', type: 'Article', status: 'Published', by: 'Syed Arshad Aakhil', checks: [], topic: 'Anxiety', sum: 'Feeling anxious does not mean your faith is weak. Here is how faith and therapy can work together.', body: 'Many people tell us they feel guilty for being anxious, as if a stronger faith would make the worry disappear. Anxiety is a human experience, and the Prophets themselves felt fear and grief.\n\nTherapy gives you practical tools: noticing anxious thoughts, slowing your breathing and taking small steps towards what you avoid. Faith gives those tools meaning: trust in Allah, duʿāʾ and the comfort of remembrance.\n\nIf anxiety is getting in the way of your daily life, you don’t have to carry it alone. A Shura therapist can help.', media: [] }
+    ],
     savePhoto: (id, url) => { const ph = g('shura.photos', {}); if (url) ph[id] = url; else delete ph[id]; s('shura.photos', ph); },
     go: (href) => { try { window.location.href = href; } catch (e) {} }
   };
   return api;
 })();
+
+// ---- Shura extras: media store, photo cropper, website editor (demo: all in this browser) ----
+const SHURA_MEDIA = (() => {
+  const DB = 'shura-media', OS = 'files'; let dbp = null; const urls = {}; const waiting = {};
+  const open = () => dbp || (dbp = new Promise((res, rej) => { try { const r = indexedDB.open(DB, 1); r.onupgradeneeded = () => r.result.createObjectStore(OS); r.onsuccess = () => res(r.result); r.onerror = () => rej(r.error); } catch (e) { rej(e); } }));
+  const run = (mode, fn) => open().then(db => new Promise((res, rej) => { const t = db.transaction(OS, mode); const q = fn(t.objectStore(OS)); t.oncomplete = () => res(q ? q.result : undefined); t.onerror = () => rej(t.error); t.onabort = () => rej(t.error || new Error('Storage is full')); }));
+  const forget = (id) => { if (urls[id]) { try { URL.revokeObjectURL(urls[id]); } catch (e) {} delete urls[id]; } };
+  const head = (file, n) => new Promise((res) => { const r = new FileReader(); r.onload = () => res(new Uint8Array(r.result)); r.onerror = () => res(new Uint8Array(0)); r.readAsArrayBuffer(file.slice(0, n)); });
+  const asc = (b, from, to) => String.fromCharCode.apply(null, Array.from(b.slice(from, to)));
+  const MB = 1024 * 1024;
+  const reencode = (file, max) => new Promise((res, rej) => { const u = URL.createObjectURL(file); const im = new Image(); im.onload = () => { const k = Math.min(1, max / Math.max(im.width, im.height)); const c = document.createElement('canvas'); c.width = Math.round(im.width * k); c.height = Math.round(im.height * k); const x = c.getContext('2d'); x.fillStyle = '#FFFFFF'; x.fillRect(0, 0, c.width, c.height); x.drawImage(im, 0, 0, c.width, c.height); URL.revokeObjectURL(u); c.toBlob(b => b ? res(b) : rej(new Error('That picture could not be read.')), 'image/jpeg', 0.86); }; im.onerror = () => { URL.revokeObjectURL(u); rej(new Error('That picture could not be read.')); }; im.src = u; });
+  const api = {
+    LIMITS: 'Pictures (JPG, PNG, WebP) up to 15 MB · PDF up to 20 MB · Video (MP4, WebM) up to 200 MB · Audio (MP3, M4A) up to 100 MB',
+    ACCEPT: 'image/jpeg,image/png,image/webp,application/pdf,video/mp4,video/webm,audio/mpeg,audio/mp4,audio/x-m4a,.m4a,.mp3',
+    // Checks type, size and the file's first bytes, so a renamed file can't slip through. Pictures are redrawn, which strips hidden data.
+    accept: (file) => (async () => {
+      if (!file) throw new Error('No file chosen.');
+      const name = String(file.name || 'file').replace(/[^\w .()\-]+/g, '').slice(-80) || 'file';
+      const ext = (name.split('.').pop() || '').toLowerCase();
+      const b = await head(file, 16);
+      const isMp4 = asc(b, 4, 8) === 'ftyp';
+      if (/^image\/(jpeg|png|webp)$/.test(file.type)) { if (file.size > 15 * MB) throw new Error(name + ' is over 15 MB.'); const blob = await reencode(file, 1800); return { kind: 'image', name, size: blob.size, blob }; }
+      if (file.type === 'application/pdf' || ext === 'pdf') { if (file.size > 20 * MB) throw new Error(name + ' is over 20 MB.'); if (asc(b, 0, 5) !== '%PDF-') throw new Error(name + ' is not a real PDF.'); return { kind: 'pdf', name, size: file.size, blob: new Blob([file], { type: 'application/pdf' }) }; }
+      if (/^video\/(mp4|webm)$/.test(file.type) || ext === 'mp4' || ext === 'webm') { if (file.size > 200 * MB) throw new Error(name + ' is over 200 MB.'); const webm = b[0] === 0x1A && b[1] === 0x45 && b[2] === 0xDF && b[3] === 0xA3; if (!isMp4 && !webm) throw new Error(name + ' is not an MP4 or WebM video.'); return { kind: 'video', name, size: file.size, blob: new Blob([file], { type: webm ? 'video/webm' : 'video/mp4' }) }; }
+      if (/^audio\/(mpeg|mp4|x-m4a)$/.test(file.type) || ext === 'mp3' || ext === 'm4a') { if (file.size > 100 * MB) throw new Error(name + ' is over 100 MB.'); const mp3 = asc(b, 0, 3) === 'ID3' || (b[0] === 0xFF && (b[1] & 0xE0) === 0xE0); if (!mp3 && !isMp4) throw new Error(name + ' is not an MP3 or M4A file.'); return { kind: 'audio', name, size: file.size, blob: new Blob([file], { type: mp3 ? 'audio/mpeg' : 'audio/mp4' }) }; }
+      throw new Error(name + ': please upload a picture, PDF, video or audio file.');
+    })(),
+    put: (id, blob) => run('readwrite', s => s.put(blob, id)).then(() => { forget(id); return id; }),
+    del: (id) => run('readwrite', s => s.delete(id)).then(() => forget(id)).catch(() => {}),
+    get: (id) => run('readonly', s => s.get(id)),
+    url: (id) => urls[id] ? Promise.resolve(urls[id]) : (waiting[id] || (waiting[id] = run('readonly', s => s.get(id)).then(b => { delete waiting[id]; if (b) urls[id] = URL.createObjectURL(b); return urls[id] || ''; }).catch(() => { delete waiting[id]; return ''; }))),
+    cached: (id) => urls[id] || '',
+    load: (ids) => Promise.all((ids || []).filter(Boolean).map(id => api.url(id))),
+    size: (n) => n > MB ? (n / MB).toFixed(1) + ' MB' : Math.max(1, Math.round(n / 1024)) + ' KB'
+  };
+  return api;
+})();
+
+// ---- Photo cropper: drag to move, slider or wheel to zoom, rotate; keyboard works too ----
+const SHURA_CROP = (() => {
+  const css = (el, s) => { el.setAttribute('style', s); return el; };
+  const mk = (tag, s, txt) => { const e = document.createElement(tag); if (s) css(e, s); if (txt) e.textContent = txt; return e; };
+  return {
+    open: (src, opts) => new Promise((resolve) => {
+      opts = opts || {}; const OUT = opts.size || 480; const V = Math.min(320, window.innerWidth - 80);
+      const im = new Image();
+      im.onerror = () => resolve(null);
+      im.onload = () => {
+        let rot = 0, zoom = 1, ox = 0, oy = 0, pic = im;
+        const back = document.activeElement;
+        const wrap = mk('div', 'position:fixed;inset:0;z-index:2147483000;background:rgba(20,26,24,.62);display:flex;align-items:center;justify-content:center;padding:16px;font-family:Inter,system-ui,sans-serif');
+        wrap.setAttribute('data-shura-ui', '1');
+        const card = mk('div', 'width:' + (V + 48) + 'px;max-width:100%;background:#FFFFFF;color:#1F2522;border-radius:22px;padding:22px 24px;display:flex;flex-direction:column;gap:12px;box-shadow:0 20px 60px rgba(0,0,0,.3)');
+        card.setAttribute('role', 'dialog'); card.setAttribute('aria-modal', 'true'); card.setAttribute('aria-labelledby', 'shura-crop-t');
+        const h = mk('h2', 'margin:0;font-family:Lora,serif;font-size:22px;font-weight:600', opts.title || 'Crop the photo'); h.id = 'shura-crop-t';
+        const p = mk('p', 'margin:0;font-size:13px;line-height:1.5;color:#5F6662', 'Drag the photo to centre the face in the circle. Zoom with the slider. Arrow keys move it; + and − zoom.');
+        const cv = mk('canvas', 'width:' + V + 'px;height:' + V + 'px;border-radius:16px;background:#EFE8DC;cursor:grab;touch-action:none;align-self:center');
+        const dpr = window.devicePixelRatio || 1; cv.width = V * dpr; cv.height = V * dpr; cv.tabIndex = 0; cv.setAttribute('role', 'img'); cv.setAttribute('aria-label', 'Crop area. Use arrow keys to move and plus or minus to zoom.');
+        const zl = mk('label', 'display:flex;align-items:center;gap:10px;font-size:13px;font-weight:600', 'Zoom');
+        const zr = mk('input', 'flex:1;accent-color:#2F5D50'); zr.type = 'range'; zr.min = '1'; zr.max = '4'; zr.step = '0.01'; zr.value = '1'; zl.appendChild(zr);
+        const row = mk('div', 'display:flex;gap:8px;flex-wrap:wrap;justify-content:space-between;align-items:center');
+        const bR = mk('button', 'cursor:pointer;padding:9px 14px;border-radius:999px;border:1px solid #D3C9B8;background:#FFFFFF;font-size:13px;font-weight:600', 'Rotate ↻'); bR.type = 'button';
+        const right = mk('span', 'display:flex;gap:8px');
+        const bC = mk('button', 'cursor:pointer;padding:9px 14px;border-radius:999px;border:1px solid #D3C9B8;background:#FFFFFF;font-size:13px;font-weight:600', 'Cancel'); bC.type = 'button';
+        const bS = mk('button', 'cursor:pointer;padding:9px 16px;border-radius:999px;border:0;background:#1E2522;color:#FFFFFF;font-size:13px;font-weight:600', 'Save photo'); bS.type = 'button';
+        right.append(bC, bS); row.append(bR, right); card.append(h, p, cv, zl, row); wrap.appendChild(card); document.body.appendChild(wrap);
+        const ctx = cv.getContext('2d');
+        const dims = () => { const w = pic.width, hh = pic.height; const base = Math.max(V / w, V / hh); return { w, h: hh, s: base * zoom }; };
+        const clamp = () => { const d = dims(); const mx = Math.max(0, (d.w * d.s - V) / 2), my = Math.max(0, (d.h * d.s - V) / 2); ox = Math.max(-mx, Math.min(mx, ox)); oy = Math.max(-my, Math.min(my, oy)); };
+        const paint = (c, size, guide) => { const d = dims(); const k = size / V; c.clearRect(0, 0, size, size); c.fillStyle = '#FFFFFF'; c.fillRect(0, 0, size, size); c.drawImage(pic, (V / 2 - d.w * d.s / 2 + ox) * k, (V / 2 - d.h * d.s / 2 + oy) * k, d.w * d.s * k, d.h * d.s * k); if (guide) { c.save(); c.fillStyle = 'rgba(20,26,24,.45)'; c.beginPath(); c.rect(0, 0, size, size); c.arc(size / 2, size / 2, size * 0.46, 0, Math.PI * 2, true); c.fill('evenodd'); c.strokeStyle = 'rgba(255,255,255,.9)'; c.lineWidth = 2 * dpr; c.beginPath(); c.arc(size / 2, size / 2, size * 0.46, 0, Math.PI * 2); c.stroke(); c.restore(); } };
+        const draw = () => { clamp(); paint(ctx, V * dpr, true); };
+        const rotate = () => { rot = (rot + 90) % 360; const c = document.createElement('canvas'); const w = im.width, hh = im.height; const side = rot % 180 !== 0; c.width = side ? hh : w; c.height = side ? w : hh; const x = c.getContext('2d'); x.translate(c.width / 2, c.height / 2); x.rotate(rot * Math.PI / 180); x.drawImage(im, -w / 2, -hh / 2); pic = c; ox = 0; oy = 0; draw(); };
+        let drag = null;
+        cv.addEventListener('pointerdown', (e) => { drag = { x: e.clientX, y: e.clientY, ox, oy }; cv.setPointerCapture(e.pointerId); cv.style.cursor = 'grabbing'; });
+        cv.addEventListener('pointermove', (e) => { if (!drag) return; ox = drag.ox + (e.clientX - drag.x); oy = drag.oy + (e.clientY - drag.y); draw(); });
+        const up = () => { drag = null; cv.style.cursor = 'grab'; };
+        cv.addEventListener('pointerup', up); cv.addEventListener('pointercancel', up);
+        const setZoom = (z) => { zoom = Math.max(1, Math.min(4, z)); zr.value = String(zoom); draw(); };
+        cv.addEventListener('wheel', (e) => { e.preventDefault(); setZoom(zoom * (e.deltaY < 0 ? 1.06 : 1 / 1.06)); }, { passive: false });
+        zr.addEventListener('input', () => setZoom(parseFloat(zr.value)));
+        const done = (val) => { document.removeEventListener('keydown', key, true); wrap.remove(); try { back && back.focus && back.focus(); } catch (e) {} resolve(val); };
+        const key = (e) => {
+          if (e.key === 'Escape') { e.preventDefault(); return done(null); }
+          if (e.key === 'Tab') { const f = [cv, zr, bR, bC, bS]; const i = f.indexOf(document.activeElement); if (e.shiftKey && i <= 0) { e.preventDefault(); bS.focus(); } else if (!e.shiftKey && i === f.length - 1) { e.preventDefault(); cv.focus(); } return; }
+          if (document.activeElement !== cv) return;
+          const st = e.shiftKey ? 20 : 6;
+          if (e.key === 'ArrowLeft') ox -= st; else if (e.key === 'ArrowRight') ox += st; else if (e.key === 'ArrowUp') oy -= st; else if (e.key === 'ArrowDown') oy += st; else if (e.key === '+' || e.key === '=') return setZoom(zoom * 1.08); else if (e.key === '-') return setZoom(zoom / 1.08); else return;
+          e.preventDefault(); draw();
+        };
+        document.addEventListener('keydown', key, true);
+        bR.addEventListener('click', rotate); bC.addEventListener('click', () => done(null));
+        bS.addEventListener('click', () => { const c = document.createElement('canvas'); c.width = OUT; c.height = OUT; paint(c.getContext('2d'), OUT, false); done(c.toDataURL('image/jpeg', 0.86)); });
+        wrap.addEventListener('click', (e) => { if (e.target === wrap) done(null); });
+        draw(); cv.focus();
+      };
+      im.src = src;
+    })
+  };
+})();
+
+// ---- Website editor: Super admin and Content editor can change words, swap pictures and remove parts of public pages ----
+const SHURA_EDIT = (() => {
+  const KEY = 'shura.site.edits';
+  const ALIAS = { Main: 'index', About: 'about', Services: 'services', Therapists: 'therapists', Hub: 'shura-hub', Calm: 'calm-corner', Help: 'help', Newsletter: 'newsletter', Start: 'get-started', Begin: 'welcome', Auth: 'sign-in', Booking: 'book-a-session', Client: 'my-space', Join: 'for-therapists' };
+  const NAMES = { index: 'Home', about: 'About us', services: 'Services', therapists: 'Therapists', 'shura-hub': 'Shura Hub', 'calm-corner': 'Calm Corner', help: 'Help', newsletter: 'Newsletter', 'get-started': 'Get started', welcome: 'Client welcome', 'sign-in': 'Sign in', 'book-a-session': 'Book a session', 'my-space': 'My space', 'for-therapists': 'For therapists', '*': 'Every page' };
+  const STAFFPG = /^(admin|admin-team|staff-sign-in|therapist-portal|Admin|AdminTeam|StaffLogin|Therapist)$/;
+  const page = () => { let f = ''; try { f = decodeURIComponent(location.pathname.split('/').pop() || ''); } catch (e) {} f = f.replace(/\.dc\.html$|\.html$/, '') || 'index'; return ALIAS[f] || f; };
+  const norm = (s) => String(s || '').replace(/\s+/g, ' ').trim();
+  const all = () => SHURA.get(KEY, []);
+  const LEAF = 'h1,h2,h3,h4,h5,h6,p,span,a,button,li,strong,em,b,i,label,small,figcaption,blockquote,dt,dd,td,th,summary,cite';
+  const isUI = (n) => !!(n && n.closest && n.closest('[data-shura-ui]'));
+  const isLeaf = (el) => { if (!el || el.nodeType !== 1 || !el.matches(LEAF) || isUI(el)) return false; let txt = false; for (const c of el.childNodes) { if (c.nodeType === 3) { if (c.nodeValue.trim()) txt = true; } else if (!(c.nodeType === 1 && c.tagName === 'BR')) return false; } return txt; };
+  const rootEl = () => document.getElementById('dc-root') || document.body;
+  const origOf = (el) => (el.dataset.sedit !== undefined && norm(el.textContent) === el.dataset.sedit) ? el.dataset.sorig : norm(el.textContent);
+  const imgOrig = (el) => (el.dataset.simg && el.getAttribute('src') === el.dataset.simgnow) ? el.dataset.simg : el.getAttribute('src');
+  const sectionOf = (el) => el.closest('section, header, footer') || el;
+  const cardOf = (el) => { const stop = sectionOf(el); let n = el.parentElement; while (n && n !== stop && n !== document.body) { if (n.matches('article, li, [role=listitem]')) return n; const cs = getComputedStyle(n); const bg = cs.backgroundColor; if ((bg && bg !== 'transparent' && !/rgba\(.*,\s*0\)$/.test(bg)) || parseFloat(cs.borderTopWidth) > 0 || cs.boxShadow !== 'none') return n; n = n.parentElement; } return null; };
+  const blockOf = (el, scope) => scope === 'card' ? (cardOf(el) || el) : sectionOf(el);
+  const who = () => { const s = SHURA.staff(); return s ? s.name : ''; };
+  const audit = (a) => { const L = SHURA.get('shura.admin.audit', []) || []; L.unshift({ when: new Date().toISOString(), who: who(), a, ref: 'site' }); SHURA.set('shura.admin.audit', L.slice(0, 300)); };
+  let editing = false, obs = null, busy = false, ui = null, hl = null, pop = null;
+  const canEdit = () => { try { return SHURA.can('site'); } catch (e) { return false; } };
+
+  const index = () => { const pk = page(); const L = all().filter(e => e.page === pk || e.page === '*'); return L; };
+  function apply() {
+    if (busy || STAFFPG.test(page())) return; busy = true;
+    try {
+      const L = index(); const root = rootEl();
+      const leaves = Array.from(root.querySelectorAll(LEAF)).filter(isLeaf);
+      const cnt = {};
+      const loadImgs = [];
+      leaves.forEach(el => {
+        const o = origOf(el); const i = cnt[o] = (cnt[o] || 0) + 1; const occ = i - 1;
+        const hits = L.filter(e => (e.kind === 'text' || e.kind === 'hide') && e.orig === o && (e.occ === -1 || e.occ === occ));
+        const t = hits.find(e => e.kind === 'text');
+        if (t) { if (norm(el.textContent) !== t.val) { el.dataset.sorig = o; el.dataset.sedit = t.val; el.textContent = t.val; } }
+        else if (el.dataset.sedit !== undefined && norm(el.textContent) === el.dataset.sedit) { el.textContent = el.dataset.sorig; delete el.dataset.sedit; }
+        hide(el, hits.find(e => e.kind === 'hide'));
+      });
+      const icnt = {};
+      Array.from(root.querySelectorAll('img')).filter(el => !isUI(el)).forEach(el => {
+        const o = imgOrig(el); const i = icnt[o] = (icnt[o] || 0) + 1; const occ = i - 1;
+        const hits = L.filter(e => (e.kind === 'img' || e.kind === 'hideimg') && e.orig === o && (e.occ === -1 || e.occ === occ));
+        const im = hits.find(e => e.kind === 'img');
+        if (im) { const u = SHURA_MEDIA.cached(im.media); if (u) { if (el.getAttribute('src') !== u) { el.dataset.simg = o; el.dataset.simgnow = u; el.setAttribute('src', u); el.removeAttribute('srcset'); } if (im.alt && el.getAttribute('alt') !== im.alt) el.setAttribute('alt', im.alt); } else loadImgs.push(im.media); }
+        else if (el.dataset.simg && el.getAttribute('src') === el.dataset.simgnow) { el.setAttribute('src', el.dataset.simg); delete el.dataset.simg; delete el.dataset.simgnow; }
+        hide(el, hits.find(e => e.kind === 'hideimg'));
+      });
+      if (loadImgs.length) SHURA_MEDIA.load(loadImgs).then(() => schedule());
+    } finally { busy = false; }
+  }
+  function hide(el, h) {
+    const tgt = h ? (h.scope === 'self' ? el : blockOf(el, h.scope)) : null;
+    if (el.__shuraHid && el.__shuraHid !== tgt) { unhideEl(el.__shuraHid); el.__shuraHid = null; }
+    if (!tgt) return;
+    el.__shuraHid = tgt;
+    if (editing) { tgt.style.setProperty('opacity', '.35', 'important'); tgt.style.setProperty('outline', '2px dashed #9B3B2A', 'important'); tgt.style.removeProperty('display'); tgt.dataset.shid = '1'; }
+    else { tgt.style.setProperty('display', 'none', 'important'); tgt.dataset.shid = '1'; }
+  }
+  function unhideEl(t) { if (!t) return; ['display', 'opacity', 'outline'].forEach(p => t.style.removeProperty(p)); delete t.dataset.shid; }
+  let raf = 0;
+  const schedule = () => { if (raf) return; raf = requestAnimationFrame(() => { raf = 0; if (obs) obs.disconnect(); apply(); watch(); }); };
+  const watch = () => { if (!obs) obs = new MutationObserver((recs) => { if (recs.every(r => isUI(r.target))) return; schedule(); }); obs.observe(rootEl(), { childList: true, subtree: true, characterData: true, attributes: true, attributeFilter: ['src', 'style'] }); };
+
+  const save = (L) => { try { localStorage.setItem(KEY, JSON.stringify(L)); return true; } catch (e) { alertBar('This device is out of space for edits. Remove a picture change and try again.'); return false; } };
+  const add = (e, msg) => { const L = all().filter(x => !(x.page === e.page && x.kind === e.kind && x.orig === e.orig && x.occ === e.occ)); e.id = 'E' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6); e.by = who(); e.when = new Date().toISOString(); L.unshift(e); if (save(L)) { audit(msg); refreshAll(); } };
+  const remove = (pred, msg) => { const L = all(); const gone = L.filter(pred); if (!gone.length) return; save(L.filter(x => !pred(x))); gone.forEach(g => { if (g.media && !L.some(x => x !== g && x.media === g.media)) SHURA_MEDIA.del(g.media); }); audit(msg); refreshAll(); };
+  const refreshAll = () => { const root = rootEl(); root.querySelectorAll('[data-shid]').forEach(unhideEl); root.querySelectorAll('*').forEach(n => { if (n.__shuraHid) n.__shuraHid = null; }); schedule(); updateBar(); };
+
+  // ---- editing UI ----
+  const B = 'cursor:pointer;padding:8px 14px;border-radius:999px;font:600 13px Inter,system-ui,sans-serif;';
+  const mk = (tag, s, txt) => { const e = document.createElement(tag); if (s) e.setAttribute('style', s); if (txt !== undefined) e.textContent = txt; return e; };
+  const btn = (txt, primary, danger) => { const b = mk('button', B + (primary ? 'border:0;background:#1E2522;color:#FFFFFF' : danger ? 'border:1px solid #E8B4A6;background:#FFFFFF;color:#9B3B2A' : 'border:1px solid #D3C9B8;background:#FFFFFF;color:#1F2522'), txt); b.type = 'button'; return b; };
+  let barMsg = null;
+  const alertBar = (m) => { if (barMsg) { barMsg.textContent = m; barMsg.style.color = '#F7C9B8'; } };
+  function updateBar() { if (!ui) return; const n = index().length; ui.querySelector('[data-n]').textContent = n === 1 ? '1 change on this page' : n + ' changes on this page'; }
+  function bar() {
+    ui = mk('div', 'position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:2147482000;width:min(860px,calc(100% - 24px));background:#1E2522;color:#F3EEE4;border-radius:20px;padding:12px 16px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;box-shadow:0 12px 40px rgba(0,0,0,.35);font:500 13px/1.45 Inter,system-ui,sans-serif');
+    ui.setAttribute('data-shura-ui', '1'); ui.setAttribute('role', 'region'); ui.setAttribute('aria-label', 'Website editor');
+    const left = mk('span', 'display:flex;flex-direction:column;gap:2px;min-width:0');
+    const t = mk('strong', 'color:#EDB766;font-size:14px', 'Editing ' + (NAMES[page()] || page()) + ' as ' + who());
+    barMsg = mk('span', '', 'Click any words or picture to change or remove them. Links and buttons don’t open while you edit.');
+    barMsg.setAttribute('role', 'status');
+    left.append(t, barMsg);
+    const right = mk('span', 'display:flex;gap:8px;flex-wrap:wrap;align-items:center');
+    const n = mk('span', 'font-size:12px;opacity:.8'); n.setAttribute('data-n', '1');
+    const undo = btn('Undo last'); undo.addEventListener('click', () => { const L = index(); if (!L.length) return alertBar('Nothing to undo on this page.'); const last = L.slice().sort((a, b) => b.when < a.when ? -1 : 1)[0]; remove(x => x.id === last.id, 'Undid a website change on ' + (NAMES[last.page] || last.page)); alertBar('Last change undone.'); });
+    const adm = mk('a', B + 'border:1px solid rgba(255,255,255,.25);color:#F3EEE4;text-decoration:none', 'All changes'); adm.href = 'admin.html#site';
+    const done = btn('Finish editing', true); done.style.background = '#EDB766'; done.style.color = '#1E2522';
+    done.addEventListener('click', () => stop());
+    right.append(n, undo, adm, done); ui.append(left, right); document.body.appendChild(ui);
+    hl = mk('div', 'position:fixed;z-index:2147481000;pointer-events:none;border:2px solid #C98B2F;border-radius:6px;background:rgba(237,183,102,.12);display:none'); hl.setAttribute('data-shura-ui', '1'); document.body.appendChild(hl);
+    updateBar();
+  }
+  const target = (n) => { if (!n || isUI(n)) return null; if (n.nodeType === 1 && n.tagName === 'IMG') return n; let el = n.nodeType === 1 ? n : n.parentElement; while (el && el !== document.body) { if (el.tagName === 'IMG') return el; if (isLeaf(el)) return el; el = el.parentElement; } return null; };
+  const onOver = (e) => { if (pop) return; const el = target(e.target); if (!el) { hl.style.display = 'none'; return; } const r = el.getBoundingClientRect(); Object.assign(hl.style, { display: 'block', left: (r.left - 3) + 'px', top: (r.top - 3) + 'px', width: (r.width + 6) + 'px', height: (r.height + 6) + 'px' }); };
+  const block = (e) => { if (isUI(e.target)) return; e.preventDefault(); e.stopPropagation(); if (e.stopImmediatePropagation) e.stopImmediatePropagation(); };
+  const onClick = (e) => { if (isUI(e.target)) return; block(e); const el = target(e.target); if (el) openPop(el); };
+  const onKey = (e) => { if (isUI(e.target)) return; if (e.key === 'Enter' && !pop) { const el = target(document.activeElement); if (el) { block(e); openPop(el); } } };
+  const occOf = (el, isImg) => { const root = rootEl(); if (isImg) { const o = imgOrig(el); return Array.from(root.querySelectorAll('img')).filter(x => !isUI(x) && imgOrig(x) === o).indexOf(el); } const o = origOf(el); return Array.from(root.querySelectorAll(LEAF)).filter(isLeaf).filter(x => origOf(x) === o).indexOf(el); };
+  const short = (s) => { s = norm(s); return s.length > 60 ? s.slice(0, 57) + '…' : s; };
+
+  function closePop() { if (pop) { pop.remove(); pop = null; } }
+  function openPop(el) {
+    closePop(); hl.style.display = 'none';
+    const isImg = el.tagName === 'IMG'; const pk = page();
+    const inChrome = !!el.closest('header, footer, nav');
+    const o = isImg ? imgOrig(el) : origOf(el); const occ = occOf(el, isImg);
+    const mine = all().filter(x => (x.page === pk || x.page === '*') && x.orig === o && (x.occ === -1 || x.occ === occ));
+    pop = mk('div', 'position:fixed;z-index:2147482500;width:min(440px,calc(100% - 24px));background:#FFFFFF;color:#1F2522;border-radius:18px;padding:18px;display:flex;flex-direction:column;gap:10px;box-shadow:0 16px 50px rgba(0,0,0,.3);font:400 14px/1.5 Inter,system-ui,sans-serif');
+    pop.setAttribute('data-shura-ui', '1'); pop.setAttribute('role', 'dialog'); pop.setAttribute('aria-label', isImg ? 'Change picture' : 'Change text');
+    const r = el.getBoundingClientRect(); const top = r.bottom + 10 + 330 < window.innerHeight ? r.bottom + 10 : Math.max(12, r.top - 340); pop.style.top = Math.max(12, top) + 'px'; pop.style.left = Math.max(12, Math.min(window.innerWidth - 452, r.left)) + 'px';
+    const h = mk('strong', 'font-size:15px', isImg ? 'Picture' : 'Text'); pop.appendChild(h);
+    const every = mk('label', 'display:flex;gap:8px;align-items:center;font-size:13px'); const cb = mk('input'); cb.type = 'checkbox'; cb.checked = inChrome || mine.some(x => x.page === '*'); every.append(cb, document.createTextNode('Apply on every page (menus and footer)'));
+    const scopeOf = () => cb.checked ? { page: '*', occ: -1 } : { page: pk, occ };
+    const where = () => cb.checked ? 'every page' : (NAMES[pk] || pk);
+    const msg = mk('span', 'font-size:12px;color:#9B3B2A'); msg.setAttribute('role', 'alert');
+    const row = mk('div', 'display:flex;gap:8px;flex-wrap:wrap');
+    const row2 = mk('div', 'display:flex;gap:8px;flex-wrap:wrap;padding-top:6px;border-top:1px solid #EFE8DC');
+    const cancel = btn('Close'); cancel.addEventListener('click', closePop);
+    if (!isImg) {
+      const lab = mk('label', 'font-size:12px;font-weight:600;color:#5F6662', 'Words'); const ta = mk('textarea', 'width:100%;min-height:90px;box-sizing:border-box;padding:10px 12px;border-radius:12px;border:1px solid #D3C9B8;background:#FAF7F2;font:400 14px/1.5 Inter,system-ui,sans-serif;resize:vertical'); ta.maxLength = 2000; ta.value = norm(el.textContent); ta.id = 'shura-ed-ta'; lab.htmlFor = 'shura-ed-ta';
+      const sv = btn('Save', true); sv.addEventListener('click', () => { const v = norm(ta.value); if (!v) return (msg.textContent = 'Type the new words, or use “Remove this text”.'); if (v === o) { remove(x => x.kind === 'text' && x.orig === o && mine.includes(x), 'Restored original text on ' + where()); return closePop(); } add(Object.assign({ kind: 'text', orig: o, val: v }, scopeOf()), 'Changed text on ' + where() + ': “' + short(o) + '” → “' + short(v) + '”'); closePop(); });
+      row.append(sv, cancel);
+      const rm = btn('Remove this text', false, true); rm.addEventListener('click', () => { add(Object.assign({ kind: 'hide', scope: 'self', orig: o }, scopeOf()), 'Removed text on ' + where() + ': “' + short(o) + '”'); closePop(); });
+      const hov = (b, getEl) => { b.addEventListener('mouseenter', () => { const t = getEl(); if (!t) return; const r2 = t.getBoundingClientRect(); Object.assign(hl.style, { display: 'block', left: r2.left + 'px', top: r2.top + 'px', width: r2.width + 'px', height: r2.height + 'px', borderColor: '#9B3B2A', background: 'rgba(155,59,42,.08)' }); }); b.addEventListener('mouseleave', () => { hl.style.display = 'none'; hl.style.borderColor = '#C98B2F'; hl.style.background = 'rgba(237,183,102,.12)'; }); };
+      const card = cardOf(el);
+      const rc = btn('Remove this card', false, true); hov(rc, () => card);
+      rc.addEventListener('click', () => { add(Object.assign({ kind: 'hide', scope: 'card', orig: o }, scopeOf()), 'Removed a card on ' + where() + ' (with “' + short(o) + '”)'); hl.style.display = 'none'; closePop(); });
+      const rb = btn('Remove the whole section', false, true); hov(rb, () => sectionOf(el));
+      rb.addEventListener('click', () => { add(Object.assign({ kind: 'hide', scope: 'block', orig: o }, scopeOf()), 'Removed a section on ' + where() + ' (with “' + short(o) + '”)'); hl.style.display = 'none'; closePop(); });
+      row2.append(rm); if (card) row2.append(rc); row2.append(rb);
+      pop.append(lab, ta, every, row, row2);
+    } else {
+      const pv = mk('img', 'width:100%;max-height:160px;object-fit:contain;border-radius:12px;background:#EFE8DC'); pv.src = el.getAttribute('src'); pv.alt = '';
+      const al = mk('label', 'font-size:12px;font-weight:600;color:#5F6662', 'Describe the picture for people using screen readers'); const ai = mk('input', 'padding:9px 12px;border-radius:12px;border:1px solid #D3C9B8;background:#FAF7F2;font-size:14px'); ai.id = 'shura-ed-alt'; al.htmlFor = 'shura-ed-alt'; ai.value = el.getAttribute('alt') || ''; ai.maxLength = 200;
+      const up = mk('label', B + 'border:0;background:#1E2522;color:#FFFFFF;position:relative', 'Choose a new picture'); const fi = mk('input', 'position:absolute;width:1px;height:1px;opacity:0'); fi.type = 'file'; fi.accept = 'image/jpeg,image/png,image/webp'; up.appendChild(fi);
+      fi.addEventListener('change', () => { const f = fi.files && fi.files[0]; if (!f) return; if (!/^image\//.test(f.type)) return (msg.textContent = 'Please choose a JPG, PNG or WebP picture.'); msg.style.color = '#5F6662'; msg.textContent = 'Saving…'; SHURA_MEDIA.accept(f).then(m => { const id = 'site-' + Date.now().toString(36); return SHURA_MEDIA.put(id, m.blob).then(() => SHURA_MEDIA.url(id)).then(() => { add(Object.assign({ kind: 'img', orig: o, media: id, alt: norm(ai.value) || el.getAttribute('alt') || '' }, scopeOf()), 'Replaced a picture on ' + where()); closePop(); }); }).catch(err => { msg.style.color = '#9B3B2A'; msg.textContent = err.message || 'That picture could not be saved.'; }); });
+      const sa = btn('Save description'); sa.addEventListener('click', () => { const ex = mine.find(x => x.kind === 'img'); if (!ex) { msg.textContent = 'Choose a new picture first; the description is saved with it.'; return; } add(Object.assign({}, ex, { alt: norm(ai.value) }), 'Changed a picture description on ' + where()); closePop(); });
+      row.append(up, sa, cancel);
+      const rm = btn('Remove this picture', false, true); rm.addEventListener('click', () => { add(Object.assign({ kind: 'hideimg', scope: 'self', orig: o }, scopeOf()), 'Removed a picture on ' + where()); closePop(); });
+      row2.append(rm);
+      pop.append(pv, al, ai, every, row, row2);
+    }
+    if (mine.length) { const rs = btn('Restore original'); rs.addEventListener('click', () => { remove(x => mine.includes(x), 'Restored the original on ' + (NAMES[pk] || pk)); closePop(); }); row2.append(rs); const note = mk('span', 'font-size:12px;color:#5F6662', 'Changed by ' + (mine[0].by || 'staff') + '.'); pop.append(note); }
+    pop.append(msg); document.body.appendChild(pop);
+    const first = pop.querySelector('textarea, input[type=text], input:not([type])') || pop.querySelector('button'); if (first) first.focus();
+  }
+  const esc = (e) => { if (e.key === 'Escape' && pop) { e.preventDefault(); closePop(); } };
+  function start() {
+    if (editing || !canEdit()) return; editing = true; try { sessionStorage.setItem('shura.editing', '1'); } catch (e) {}
+    bar(); document.addEventListener('mouseover', onOver, true);
+    ['click', 'submit', 'auxclick'].forEach(t => document.addEventListener(t, onClick, true));
+    ['mousedown', 'pointerdown', 'input', 'change'].forEach(t => document.addEventListener(t, (e) => { if (editing && !isUI(e.target) && t !== 'mousedown' && t !== 'pointerdown') block(e); }, true));
+    document.addEventListener('keydown', onKey, true); document.addEventListener('keydown', esc, true);
+    audit('Opened the website editor on ' + (NAMES[page()] || page()));
+    refreshAll();
+  }
+  function stop() {
+    editing = false; try { sessionStorage.removeItem('shura.editing'); } catch (e) {}
+    closePop(); if (ui) ui.remove(); if (hl) hl.remove(); ui = hl = null;
+    document.removeEventListener('mouseover', onOver, true); ['click', 'submit', 'auxclick'].forEach(t => document.removeEventListener(t, onClick, true)); document.removeEventListener('keydown', onKey, true); document.removeEventListener('keydown', esc, true);
+    try { history.replaceState(null, '', location.pathname); } catch (e) {}
+    refreshAll();
+  }
+  function boot() {
+    if (STAFFPG.test(page())) return;
+    watch(); schedule();
+    const want = /[?&]edit=1\b/.test(location.search) || (() => { try { return sessionStorage.getItem('shura.editing') === '1'; } catch (e) { return false; } })();
+    if (want) { if (canEdit()) setTimeout(start, 50); else { try { sessionStorage.removeItem('shura.editing'); } catch (e) {} } }
+    window.addEventListener('storage', (e) => { if (e.key === KEY) refreshAll(); });
+  }
+  if (typeof document !== 'undefined') { if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', () => setTimeout(boot, 0)); else setTimeout(boot, 0); }
+  return { all, NAMES, ALIAS, page, remove, start, stop, refresh: refreshAll,
+    describe: (e) => e.kind === 'text' ? 'Changed “' + short(e.orig) + '” to “' + short(e.val) + '”' : e.kind === 'hide' ? (e.scope === 'block' ? 'Removed the section with “' + short(e.orig) + '”' : e.scope === 'card' ? 'Removed the card with “' + short(e.orig) + '”' : 'Removed “' + short(e.orig) + '”') : e.kind === 'img' ? 'Replaced a picture' + (e.alt ? ' (' + short(e.alt) + ')' : '') : 'Removed a picture' };
+})();
+
 // sakina:end
 class Component extends DCLogic {
   constructor(p) { super(p); this.state = { flash: '', flashBad: false, inviteOpen: false, invName: '', invEmail: '', invRole: 'Operations admin', invErr: '', editing: null, editVal: '', editWhy: '', tick: 0 }; }
@@ -195,10 +480,10 @@ class Component extends DCLogic {
     const teamSeed = [
       { n: 'Asma Fathima', r: 'CEO · Super admin', bg: '#F3E6CF', can: 'Everything; manage admins and settings; final approver', cannot: '—' },
       { n: 'Owais Ahmed', r: 'Operations admin', bg: '#DCE8DF', can: 'Therapist onboarding (2nd approver), bookings, refunds, grievances', cannot: 'Read session notes or chats' },
-      { n: 'Syed Arshad Aakhil', r: 'Marketing · Content editor', bg: '#E6E0F3', can: 'Hub articles and verses (through verification), FAQs, home page content', cannot: 'Any client or therapist data' },
+      { n: 'Syed Arshad Aakhil', r: 'Marketing · Content editor', bg: '#E6E0F3', can: 'Hub posts with pictures, PDFs and videos (verses through verification), and editing words and pictures on the website', cannot: 'Any client or therapist data' },
       { n: 'Touseef Ahmed', r: 'Security', bg: '#DAE6F4', can: 'Audit logs, sign-in alerts, access reviews, incident log', cannot: 'Client data or records' }
     ];
-    const ROLEINFO = { 'Operations admin': ['#DCE8DF', 'Therapist onboarding (2nd approver), bookings, refunds, grievances', 'Read session notes or chats'], 'Content editor': ['#E6E0F3', 'Hub articles and verses (through verification), FAQs', 'Any client or therapist data'], 'Security': ['#DAE6F4', 'Audit logs, sign-in alerts, access reviews', 'Client data or records'], 'Support': ['#F3E6CF', 'Client questions, booking changes', 'Session notes, payments settings'] };
+    const ROLEINFO = { 'Operations admin': ['#DCE8DF', 'Therapist onboarding (2nd approver), bookings, refunds, grievances', 'Read session notes or chats'], 'Content editor': ['#E6E0F3', 'Hub posts (verses through verification) and editing the website', 'Any client or therapist data'], 'Security': ['#DAE6F4', 'Audit logs, sign-in alerts, access reviews', 'Client data or records'], 'Support': ['#F3E6CF', 'Client questions, booking changes', 'Session notes, payments settings'] };
     const teamAll = ST.get('shura.admin.team', null) || teamSeed.map(m => Object.assign({ two: 'On' }, m));
     const team = teamAll.map((m, i) => ({ n: m.n, r: m.r, bg: m.bg, can: m.can, cannot: m.cannot, two: m.two || 'On', twoInk: m.two === 'Invited' ? '#9A7134' : '#2F5D50', removable: i > 0 && isSuper, remove: () => { const nt = teamAll.filter((_, k) => k !== i); ST.set('shura.admin.team', nt); log('Removed admin ' + m.n); ok(m.n + ' was removed. Their access ends immediately.'); } }));
     const roles = Object.keys(ROLEINFO).map(t => { const on = S.invRole === t; return { t, on: on ? 'true' : 'false', bg: on ? '#1E2522' : '#FFFFFF', ink: on ? '#FFFFFF' : '#1F2522', ring: on ? '#1E2522' : '#D3C9B8', pick: () => this.setState({ invRole: t }) }; });
