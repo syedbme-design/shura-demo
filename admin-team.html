@@ -27,11 +27,12 @@ input{font:inherit}
   <div style="max-width: 1240px; margin: 0 auto; display: flex; flex-direction: column; gap: 20px">
     <div style="display: flex; flex-wrap: wrap; gap: 12px; justify-content: space-between; align-items: center">
       <span style="display: flex; align-items: center; gap: 10px"><span style="display: inline-flex; flex-direction: column; align-items: center; gap: 2px"><img src="assets/img/logo-mark.png" alt="Shura" width="52" height="35" style="display: block; width: 52px; height: 35px"><span aria-hidden="true" style="font-family: Lora, serif; font-size: 11px; font-weight: 600; letter-spacing: 4px; padding-left: 4px; color: #1F2522">SHURA</span></span><h1 style="margin: 0; font-family: Lora, serif; font-size: 30px; font-weight: 600">Team, roles and settings</h1></span>
-      <span style="padding: 7px 12px; border-radius: 999px; background: #DCE8DF; color: #2F5D50; font-size: 12px; font-weight: 600">Signed in as Asma Fathima · Super admin</span>
+      <span style="display: flex; gap: 10px; align-items: center; flex-wrap: wrap"><a href="admin.html" style="padding: 9px 14px; border-radius: 999px; border: 1px solid #D3C9B8; color: #1F2522; font-size: 13px; font-weight: 600; text-decoration: none">← Back to admin console</a><span style="padding: 7px 12px; border-radius: 999px; background: #DCE8DF; color: #2F5D50; font-size: 12px; font-weight: 600">Acting as {{me}}</span></span>
     </div>
 
+    <sc-if value="{{flash}}" hint-placeholder-val="{{ false }}"><div role="status" style="padding: 12px 16px; border-radius: 14px; background: {{flashBg}}; font-size: 14px; font-weight: 500">{{flash}}</div></sc-if>
     <section style="padding: 24px; border-radius: 24px; background: #FFFFFF; display: flex; flex-direction: column; gap: 14px">
-      <div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; align-items: center"><strong style="font-size: 18px">Admin team</strong><button type="button" style="padding: 10px 16px; border-radius: 999px; border: 0; background: #1E2522; color: #FFFFFF; font-size: 14px; font-weight: 600">Invite admin</button></div>
+      <div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; align-items: center"><strong style="font-size: 18px">Admin team</strong><button type="button" onClick="{{openInvite}}" style="cursor: pointer; "padding: 10px 16px; border-radius: 999px; border: 0; background: #1E2522; color: #FFFFFF; font-size: 14px; font-weight: 600">Invite admin</button></div>
       <div style="overflow-x: auto"><div role="table" aria-label="Admin team" style="font-size: 14px">
         <div role="row" style="display: grid; grid-template-columns: 1.1fr 1.2fr 2fr 1.4fr .6fr; gap: 0 14px; min-width: 760px; color: #5F6662; font-weight: 600; padding: 10px 8px"><span role="columnheader">Person</span><span role="columnheader">Role</span><span role="columnheader">Can</span><span role="columnheader">Cannot</span><span role="columnheader">2-step</span></div>
         <sc-for list="{{team}}" as="m" hint-placeholder-count="4"><div role="row" style="display: grid; grid-template-columns: 1.1fr 1.2fr 2fr 1.4fr .6fr; gap: 0 14px; min-width: 760px; padding: 12px 8px; border-top: 1px solid #EFE8DC; align-items: start">
@@ -39,9 +40,22 @@ input{font:inherit}
           <span role="cell"><span style="display: inline-block; padding: 4px 10px; border-radius: 999px; background: {{m.bg}}; font-size: 12px; font-weight: 700">{{m.r}}</span></span>
           <span role="cell" style="line-height: 1.5">{{m.can}}</span>
           <span role="cell" style="line-height: 1.5; color: #9B3B2A">{{m.cannot}}</span>
-          <span role="cell" style="color: #2F5D50; font-weight: 600">On</span>
+          <span role="cell" style="color: {{m.twoInk}}; font-weight: 600">{{m.two}}<sc-if value="{{m.removable}}" hint-placeholder-val="{{ false }}"><button type="button" onClick="{{m.remove}}" style="cursor: pointer; display: block; margin-top: 6px; padding: 0; border: 0; background: transparent; color: #9B3B2A; font-size: 12px; font-weight: 600">Remove</button></sc-if></span>
         </div></sc-for>
       </div></div>
+      <sc-if value="{{inviteOpen}}" hint-placeholder-val="{{ false }}">
+        <div style="padding: 18px; border-radius: 18px; background: #FAF7F2; display: flex; flex-direction: column; gap: 10px">
+          <strong style="font-size: 15px">Invite an admin</strong>
+          <div style="display: flex; flex-wrap: wrap; gap: 10px">
+            <input aria-label="Name" type="text" placeholder="Name" value="{{invName}}" onInput="{{setInvName}}" style="flex: 1 1 200px; padding: 11px 14px; border-radius: 12px; border: 1px solid #D3C9B8; background: #FFFFFF; font-size: 14px">
+            <input aria-label="Email" type="email" placeholder="Work email" value="{{invEmail}}" onInput="{{setInvEmail}}" style="flex: 1 1 220px; padding: 11px 14px; border-radius: 12px; border: 1px solid #D3C9B8; background: #FFFFFF; font-size: 14px">
+          </div>
+          <div style="display: flex; gap: 8px; flex-wrap: wrap"><sc-for list="{{roles}}" as="r" hint-placeholder-count="4"><button type="button" onClick="{{r.pick}}" aria-pressed="{{r.on}}" style="cursor: pointer; padding: 8px 14px; border-radius: 999px; border: 1px solid {{r.ring}}; background: {{r.bg}}; color: {{r.ink}}; font-size: 13px; font-weight: 600">{{r.t}}</button></sc-for></div>
+          <span style="font-size: 12px; color: #5F6662">They set their own password and two-step sign-in from the invite link. Nobody else ever sees their password.</span>
+          <span role="alert" style="font-size: 13px; font-weight: 600; color: #B3462F">{{invErr}}</span>
+          <div style="display: flex; gap: 10px"><button type="button" onClick="{{sendInvite}}" style="cursor: pointer; padding: 10px 16px; border-radius: 999px; border: 0; background: #1E2522; color: #FFFFFF; font-size: 14px; font-weight: 600">Send invite</button><button type="button" onClick="{{closeInvite}}" style="cursor: pointer; padding: 10px 16px; border-radius: 999px; border: 1px solid #D3C9B8; background: #FFFFFF; font-size: 14px; font-weight: 600">Cancel</button></div>
+        </div>
+      </sc-if>
       <span style="font-size: 13px; color: #5F6662">Therapist approval needs two different admins with approval rights (Asma and Owais). Opening any client record needs a written reason and is logged.</span>
     </section>
 
@@ -53,6 +67,13 @@ input{font:inherit}
             <span style="font-size: 13px; font-weight: 600; color: #5F6662">{{s.k}}</span>
             <strong style="font-size: 20px">{{s.v}}</strong>
             <span style="font-size: 12px; line-height: 1.5; color: #5F6662">{{s.note}}</span>
+            <sc-if value="{{s.viewing}}" hint-placeholder-val="{{ true }}"><button type="button" onClick="{{s.edit}}" style="cursor: pointer; align-self: flex-start; margin-top: 4px; padding: 6px 12px; border-radius: 999px; border: 1px solid #D3C9B8; background: #FFFFFF; font-size: 12px; font-weight: 600">Change</button></sc-if>
+            <sc-if value="{{s.editing}}" hint-placeholder-val="{{ false }}">
+              <input aria-label="New value for {{s.k}}" type="text" value="{{editVal}}" onInput="{{setEditVal}}" style="padding: 9px 12px; border-radius: 10px; border: 1px solid #D3C9B8; background: #FFFFFF; font-size: 14px">
+              <input aria-label="Reason for the change" type="text" placeholder="Reason for the change (required)" value="{{editWhy}}" onInput="{{setEditWhy}}" style="padding: 9px 12px; border-radius: 10px; border: 1px solid #D3C9B8; background: #FFFFFF; font-size: 13px">
+              <div style="display: flex; gap: 8px"><button type="button" onClick="{{saveEdit}}" style="cursor: pointer; padding: 7px 12px; border-radius: 999px; border: 0; background: #1E2522; color: #FFFFFF; font-size: 12px; font-weight: 600">Save</button><button type="button" onClick="{{cancelEdit}}" style="cursor: pointer; padding: 7px 12px; border-radius: 999px; border: 1px solid #D3C9B8; background: #FFFFFF; font-size: 12px; font-weight: 600">Cancel</button></div>
+            </sc-if>
+            <span style="font-size: 11px; color: #8A8F8B">{{s.changed}}</span>
           </div>
         </sc-for>
       </div>
@@ -61,7 +82,8 @@ input{font:inherit}
 
     <section style="padding: 24px; border-radius: 24px; background: #FFFFFF; display: flex; flex-direction: column; gap: 12px">
       <strong style="font-size: 18px">Chat protection</strong>
-      <sc-for list="{{chat}}" as="c" hint-placeholder-count="5"><label style="display: flex; gap: 10px; align-items: flex-start; font-size: 14px; line-height: 1.5"><input type="checkbox" checked style="width: 18px; height: 18px; margin-top: 2px; accent-color: #2F5D50"><span><strong>{{c.t}}</strong> · {{c.d}}</span></label></sc-for>
+      <span style="font-size: 13px; color: #5F6662">These rules apply to client and therapist messages straight away. Try them in My space.</span>
+      <sc-for list="{{chat}}" as="c" hint-placeholder-count="5"><label style="display: flex; gap: 10px; align-items: flex-start; font-size: 14px; line-height: 1.5"><input type="checkbox" checked="{{c.on}}" onChange="{{c.toggle}}" style="width: 18px; height: 18px; margin-top: 2px; accent-color: #2F5D50"><span><strong>{{c.t}}</strong> · {{c.d}}</span></label></sc-for>
     </section>
   </div>
 </div>
@@ -74,15 +96,58 @@ input{font:inherit}
 </div>
 </template>
 <script type="text/plain" id="dc-logic">
+// sakina:start
+// ---- Shura demo store: everything is kept in this browser only ----
+const SHURA = (() => {
+  const g = (k, d) => { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch (e) { return d; } };
+  const s = (k, v) => { try { if (v === null || v === undefined) localStorage.removeItem(k); else localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} };
+  const THER = [
+    { id: 'touseef', name: 'Touseef', role: 'Licensed therapist · Online', line: 'Supports clients with CBT through faith-centered care.', img: 'assets/img/therapist-brother.webp', fee: 1200, gender: 'Brother', chips: ['CBT', 'English', '50-minute sessions'] },
+    { id: 'sister', name: 'Sister therapist (sample)', role: 'Sample profile · Online', line: 'Family, child and couple support with faith-sensitive care.', img: 'assets/img/therapist-sister.webp', fee: 1500, gender: 'Sister', chips: ['Family', 'Arabic', '50-minute sessions'] }
+  ];
+  const api = {
+    get: g, set: s,
+    get therapists() {
+      const paused = g('shura.paused', []);
+      const extra = g('shura.liveExtra', []).map(x => ({ id: x.id, name: x.name, role: x.role, line: x.line, img: x.gender === 'Sister' ? THER[1].img : THER[0].img, fee: x.fee, gender: x.gender, chips: x.langs.slice(0, 2).concat('50-minute sessions') }));
+      const all = THER.concat(extra).filter(x => !paused.includes(x.id));
+      return all.length ? all : THER;
+    },
+    therapist: (id) => { const L = api.therapists; return L.find(x => x.id === id || x.name === id) || L[0]; },
+    user: () => { const u = g('shura.user', null); return u && u.signedIn !== false ? u : null; },
+    profile: () => g('shura.user', null),
+    saveUser: (u) => s('shura.user', u ? Object.assign({}, u, { signedIn: true }) : u),
+    signOut: () => { const u = g('shura.user', null); if (u) s('shura.user', Object.assign({}, u, { signedIn: false })); },
+    bookings: () => g('shura.bookings', []),
+    saveBookings: (b) => s('shura.bookings', b),
+    upcoming: () => g('shura.bookings', []).filter(b => b.status === 'booked' && new Date(b.start).getTime() > Date.now() - 50 * 60000).sort((a, b) => new Date(a.start) - new Date(b.start)),
+    go: (href) => { try { window.location.href = href; } catch (e) {} }
+  };
+  return api;
+})();
+// sakina:end
 class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { flash: '', flashBad: false, inviteOpen: false, invName: '', invEmail: '', invRole: 'Operations admin', invErr: '', editing: null, editVal: '', editWhy: '', tick: 0 }; }
   renderVals() {
-    const team = [
+    const S = this.state, ST = SHURA;
+    const me = ST.get('shura.admin.me', 'Asma Fathima');
+    const audit = ST.get('shura.admin.audit', null) || [];
+    const log = (a) => { audit.unshift({ when: new Date().toISOString(), who: me, a, ref: '' }); ST.set('shura.admin.audit', audit.slice(0, 300)); };
+    const val = (e) => (e && e.target ? e.target.value : '');
+    const ok = (m) => this.setState({ tick: S.tick + 1, flash: m, flashBad: false });
+    const bad = (m) => this.setState({ flash: m, flashBad: true });
+    const isSuper = me === 'Asma Fathima';
+    const teamSeed = [
       { n: 'Asma Fathima', r: 'CEO · Super admin', bg: '#F3E6CF', can: 'Everything; manage admins and settings; final approver', cannot: '—' },
       { n: 'Owais Ahmed', r: 'Operations admin', bg: '#DCE8DF', can: 'Therapist onboarding (2nd approver), bookings, refunds, grievances', cannot: 'Read session notes or chats' },
       { n: 'Syed Arshad Aakhil', r: 'Marketing · Content editor', bg: '#E6E0F3', can: 'Hub articles and verses (through verification), FAQs, home page content', cannot: 'Any client or therapist data' },
       { n: 'Touseed Ahmed', r: 'Security', bg: '#DAE6F4', can: 'Audit logs, sign-in alerts, access reviews, incident log', cannot: 'Client data or records' }
     ];
-    const settings = [
+    const ROLEINFO = { 'Operations admin': ['#DCE8DF', 'Therapist onboarding (2nd approver), bookings, refunds, grievances', 'Read session notes or chats'], 'Content editor': ['#E6E0F3', 'Hub articles and verses (through verification), FAQs', 'Any client or therapist data'], 'Security': ['#DAE6F4', 'Audit logs, sign-in alerts, access reviews', 'Client data or records'], 'Support': ['#F3E6CF', 'Client questions, booking changes', 'Session notes, payments settings'] };
+    const teamAll = ST.get('shura.admin.team', null) || teamSeed.map(m => Object.assign({ two: 'On' }, m));
+    const team = teamAll.map((m, i) => ({ n: m.n, r: m.r, bg: m.bg, can: m.can, cannot: m.cannot, two: m.two || 'On', twoInk: m.two === 'Invited' ? '#9A7134' : '#2F5D50', removable: i > 0 && isSuper, remove: () => { const nt = teamAll.filter((_, k) => k !== i); ST.set('shura.admin.team', nt); log('Removed admin ' + m.n); ok(m.n + ' was removed. Their access ends immediately.'); } }));
+    const roles = Object.keys(ROLEINFO).map(t => { const on = S.invRole === t; return { t, on: on ? 'true' : 'false', bg: on ? '#1E2522' : '#FFFFFF', ink: on ? '#FFFFFF' : '#1F2522', ring: on ? '#1E2522' : '#D3C9B8', pick: () => this.setState({ invRole: t }) }; });
+    const settingsSeed = [
       { k: 'Shura commission', v: '30%', note: 'Therapist receives 70%. Gateway fee is paid from Shura’s share.' },
       { k: 'Free cancellation window', v: '4 hours', note: 'Full refund before this; none after or for no-shows.' },
       { k: 'Refund time stated', v: '5–7 business days', note: 'Shown on the refund policy page.' },
@@ -90,14 +155,23 @@ class Component extends DCLogic {
       { k: 'Therapist payouts', v: 'Weekly · Monday', note: 'Paid by our payment provider to verified bank accounts.' },
       { k: 'GST on invoices', v: 'Off', note: 'Switch on after GST registration.' }
     ];
-    const chat = [
+    const savedS = ST.get('shura.admin.settings', {});
+    const settings = settingsSeed.map((x) => { const sv = savedS[x.k]; const ed = S.editing === x.k; return { k: x.k, v: sv ? sv.v : x.v, note: x.note, changed: sv ? 'Changed by ' + sv.who + ' · ' + sv.why : '', viewing: !ed, editing: ed, edit: () => { if (!isSuper) return bad('Only the super admin (Asma Fathima) can change business settings. Switch “Acting as” in the admin console.'); this.setState({ editing: x.k, editVal: sv ? sv.v : x.v, editWhy: '' }); } }; });
+    const saveEdit = () => { const k = S.editing; if (!S.editVal.trim()) return bad('Please enter a value.'); if (!S.editWhy.trim()) return bad('Please give a reason for the change. It is kept in the audit log.'); savedS[k] = { v: S.editVal.trim(), who: me, why: S.editWhy.trim() }; ST.set('shura.admin.settings', savedS); log('Changed “' + k + '” to ' + S.editVal.trim() + ' — ' + S.editWhy.trim()); this.setState({ editing: null, tick: S.tick + 1, flash: '“' + k + '” updated. It applies to new bookings only.', flashBad: false }); };
+    const chatSeed = [
       { t: 'Block phone numbers', d: 'including numbers written as words or spaced out' },
       { t: 'Block emails, links and UPI IDs', d: 'including “at gmail dot com” style' },
       { t: 'Block social media handles and addresses', d: '@names, app names, house and street numbers' },
       { t: 'No files or photos', d: 'text only, both ways' },
       { t: 'Crisis words show helplines', d: 'and notify the client’s therapist' }
     ];
-    return { team, settings, chat };
+    const chatOn = ST.get('shura.admin.chat', [true, true, true, true, true]);
+    const chat = chatSeed.map((c, i) => ({ t: c.t, d: c.d, on: chatOn[i] !== false, toggle: (e) => { const n = chatOn.slice(); n[i] = e && e.target ? !!e.target.checked : !(chatOn[i] !== false); ST.set('shura.admin.chat', n); log((n[i] ? 'Turned on “' : 'Turned off “') + c.t + '”'); ok('“' + c.t + '” is now ' + (n[i] ? 'on' : 'off') + '.'); } }));
+    return { team, settings, chat, me, roles, flash: S.flash, flashBg: S.flashBad ? '#F7DECF' : '#DCE8DF',
+      inviteOpen: S.inviteOpen, openInvite: () => isSuper ? this.setState({ inviteOpen: true, invErr: '' }) : bad('Only the super admin can invite admins.'), closeInvite: () => this.setState({ inviteOpen: false }),
+      invName: S.invName, invEmail: S.invEmail, invErr: S.invErr, setInvName: (e) => this.setState({ invName: val(e) }), setInvEmail: (e) => this.setState({ invEmail: val(e) }),
+      sendInvite: () => { const n = S.invName.trim(), em = S.invEmail.trim(); if (!n || !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(em)) return this.setState({ invErr: 'Please enter a name and a valid email.' }); const ri = ROLEINFO[S.invRole]; const nt = teamAll.concat({ n, r: S.invRole, bg: ri[0], can: ri[1], cannot: ri[2], two: 'Invited' }); ST.set('shura.admin.team', nt); log('Invited ' + n + ' as ' + S.invRole); this.setState({ inviteOpen: false, invName: '', invEmail: '', tick: S.tick + 1, flash: 'Invite sent to ' + em + ' (demo: no email sent).', flashBad: false }); },
+      editVal: S.editVal, editWhy: S.editWhy, setEditVal: (e) => this.setState({ editVal: val(e) }), setEditWhy: (e) => this.setState({ editWhy: val(e) }), saveEdit, cancelEdit: () => this.setState({ editing: null }) };
   }
 }
 </script>

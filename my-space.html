@@ -162,8 +162,14 @@ const SHURA = (() => {
     { id: 'sister', name: 'Sister therapist (sample)', role: 'Sample profile · Online', line: 'Family, child and couple support with faith-sensitive care.', img: 'assets/img/therapist-sister.webp', fee: 1500, gender: 'Sister', chips: ['Family', 'Arabic', '50-minute sessions'] }
   ];
   const api = {
-    get: g, set: s, therapists: THER,
-    therapist: (id) => THER.find(x => x.id === id || x.name === id) || THER[0],
+    get: g, set: s,
+    get therapists() {
+      const paused = g('shura.paused', []);
+      const extra = g('shura.liveExtra', []).map(x => ({ id: x.id, name: x.name, role: x.role, line: x.line, img: x.gender === 'Sister' ? THER[1].img : THER[0].img, fee: x.fee, gender: x.gender, chips: x.langs.slice(0, 2).concat('50-minute sessions') }));
+      const all = THER.concat(extra).filter(x => !paused.includes(x.id));
+      return all.length ? all : THER;
+    },
+    therapist: (id) => { const L = api.therapists; return L.find(x => x.id === id || x.name === id) || L[0]; },
     user: () => { const u = g('shura.user', null); return u && u.signedIn !== false ? u : null; },
     profile: () => g('shura.user', null),
     saveUser: (u) => s('shura.user', u ? Object.assign({}, u, { signedIn: true }) : u),
@@ -333,8 +339,10 @@ class Component extends DCLogic {
       [/(^|\s)@[a-z0-9_.]{3,}|\b(insta|instagram|whatsapp|telegram|snapchat|facebook|twitter)\b/i, 'a social media handle'],
       [/\b(house|flat|street|road|nagar|colony)\s*(no\.?|number)?\s*\d+/i, 'an address']
     ];
-    if (words >= 6) return 'a phone number';
-    for (const [re, why] of rules) if (re.test(t)) return why;
+    const on = SHURA.get('shura.admin.chat', [true, true, true, true, true]);
+    const grp = { 'a phone number': 0, 'an email address': 1, 'a UPI ID': 1, 'a link': 1, 'a social media handle': 2, 'an address': 2 };
+    if (words >= 6 && on[0] !== false) return 'a phone number';
+    for (const [re, why] of rules) if (on[grp[why]] !== false && re.test(t)) return why;
     return '';
   }
   renderVals() {
@@ -351,7 +359,8 @@ class Component extends DCLogic {
     const tname = up.length ? up[0].tname : (all.length ? all[all.length - 1].tname : 'Touseef');
     const mkey = 'shura.msgs';
     const stored = SHURA.get(mkey, null) || [{ me: false, text: 'Assalāmu ʿalaykum' + (U && U.name ? ' ' + U.name.split(' ')[0] : '') + ', welcome to Shura. You can message me here any time before our session. I usually reply within a day.', meta: tname + ' · welcome' }];
-    const crisis = crisisRe.test(d) || stored.some(m => m.me && crisisRe.test(m.text));
+    const crisisOn = SHURA.get('shura.admin.chat', [true, true, true, true, true])[4] !== false;
+    const crisis = crisisOn && (crisisRe.test(d) || stored.some(m => m.me && crisisRe.test(m.text)));
     const NAVTO = { 'Home': 'my-space.html', 'My sessions': 'book-a-session.html', 'Calm Corner': 'calm-corner.html', 'Therapists': 'therapists.html', 'Help': 'help.html' };
     const nav = ['Home', 'My sessions', 'Therapists', 'Calm Corner', 'Help'].map((t, i) => ({ t, href: NAVTO[t], bg: i === 0 ? '#DCE8DF' : 'transparent', ink: i === 0 ? '#2F5D50' : '#3E4642' }));
     const today = new Date().toDateString();

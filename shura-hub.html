@@ -173,8 +173,14 @@ const SHURA = (() => {
     { id: 'sister', name: 'Sister therapist (sample)', role: 'Sample profile · Online', line: 'Family, child and couple support with faith-sensitive care.', img: 'assets/img/therapist-sister.webp', fee: 1500, gender: 'Sister', chips: ['Family', 'Arabic', '50-minute sessions'] }
   ];
   const api = {
-    get: g, set: s, therapists: THER,
-    therapist: (id) => THER.find(x => x.id === id || x.name === id) || THER[0],
+    get: g, set: s,
+    get therapists() {
+      const paused = g('shura.paused', []);
+      const extra = g('shura.liveExtra', []).map(x => ({ id: x.id, name: x.name, role: x.role, line: x.line, img: x.gender === 'Sister' ? THER[1].img : THER[0].img, fee: x.fee, gender: x.gender, chips: x.langs.slice(0, 2).concat('50-minute sessions') }));
+      const all = THER.concat(extra).filter(x => !paused.includes(x.id));
+      return all.length ? all : THER;
+    },
+    therapist: (id) => { const L = api.therapists; return L.find(x => x.id === id || x.name === id) || L[0]; },
     user: () => { const u = g('shura.user', null); return u && u.signedIn !== false ? u : null; },
     profile: () => g('shura.user', null),
     saveUser: (u) => s('shura.user', u ? Object.assign({}, u, { signedIn: true }) : u),
@@ -416,6 +422,9 @@ class Component extends DCLogic {
       { name: 'Touseef', role: 'Licensed therapist · Online', line: 'Supports clients with CBT through faith-centered care.', img: 'assets/img/therapist-brother.webp', alt: 'Illustrated placeholder of a bearded brother counsellor', gender: 'Brother', type: ['Individual','Couple'], concern: ['Anxiety','Depression','Stress','Faith & doubts','Coping skills','Self-esteem','Sleep or insomnia','Spirituality','Career guidance','Men’s issues','Anger management','Internet addiction'], lang: ['English'], mode: ['Video'], fee: 1200, maghrib: true, chips: ['CBT','Individual','Video','English'] },
       { name: '[Therapist name]', role: 'Sample profile · Online', line: '[One line on how they help, from their profile.]', img: 'assets/img/therapist-sister.webp', alt: 'Illustrated placeholder of a sister counsellor in hijab', gender: 'Sister', type: ['Individual','Family','Child'], concern: ['Anxiety','Grief','Family conflict','Marital','Parenting','Premarital','Child issues','School issues','Pregnancy, prenatal and postpartum','Women’s issues','Relationship issues','Trauma','Infertility','Divorce'], lang: ['English','Arabic'], mode: ['Video','Audio'], fee: 1500, maghrib: false, chips: ['Family','Child','Audio','Arabic'] }
     ];
+    THER[0].id = 'touseef'; THER[1].id = 'sister';
+    SHURA.get('shura.liveExtra', []).forEach(x => { if (!THER.some(t => t.id === x.id)) THER.push({ id: x.id, name: x.name, role: x.role, line: x.line, img: x.gender === 'Sister' ? THER[1].img : THER[0].img, alt: 'Illustrated placeholder portrait', gender: x.gender, type: x.type, concern: x.concern, lang: x.langs, mode: x.mode, fee: x.fee, maghrib: false, chips: x.langs.slice(0, 2).concat(x.mode.slice(0, 1)) }); });
+    { const paused = SHURA.get('shura.paused', []); for (let i = THER.length - 1; i >= 0; i--) if (paused.includes(THER[i].id)) THER.splice(i, 1); }
     const CONCERNS = ["ADHD", "Addiction", "Aggression management", "Alcohol use", "Anger management", "Antisocial personality", "Anxiety", "Asperger’s syndrome", "Autism", "Behavioural issues", "Bipolar disorder", "Borderline personality disorder (BPD)", "Bullying", "Career guidance", "Caste issues", "Child issues", "Chronic illness", "Chronic impulsivity", "Chronic pain", "Codependency", "Coping skills", "Depression", "Developmental disorders", "Dissociative disorders (DID)", "Divorce", "Domestic violence", "Drug use", "Eating disorders", "Education and learning disabilities", "Elderly persons’ disorders", "Emotional disturbance", "Faith & doubts", "Family conflict", "Gambling", "Grief", "Hoarding", "Impulse control disorders", "Infertility", "Infidelity", "Intellectual disability", "Internet addiction", "Lifestyle changes", "Marital", "Medication management", "Men’s issues", "Mood disorders", "Narcissistic personality disorder (NPD)", "Obesity", "Obsessive-compulsive disorder (OCD)", "Oppositional defiant disorder (ODD)", "Parenting", "Peer relationships", "Personality disorders", "Pornography", "Post-traumatic stress disorder (PTSD)", "Pregnancy, prenatal and postpartum", "Premarital", "Psychosis", "Relationship issues", "School issues", "Self-esteem", "Self-harming", "Sensory processing", "Sexual abuse", "Sleep or insomnia", "Spirituality", "Stress", "Substance use", "Suicidal thoughts", "Teen violence", "Trauma", "Traumatic brain injury (TBI)", "Video game addiction", "Weight issues", "Women’s issues"];
     const FDEF = [
       ['type', 'Therapy type', ['Individual','Couple','Family','Child']],
@@ -462,7 +471,7 @@ class Component extends DCLogic {
     let matched = THER.filter(fits);
     const needFallback = !!needTxt.trim() && mapped.concerns.length > 0 && matched.length === 0;
     if (needFallback) matched = THER.filter(fitsF);
-    const tlist = matched.map(p => ({ name: p.name, role: p.role, line: p.line, img: p.img, alt: p.alt, chips: p.chips, price: 'From ' + money(p.fee) + ' per session', book: () => SHURA.set('shura.pick', p.gender === 'Sister' ? 'sister' : 'touseef') }));
+    const tlist = matched.map(p => ({ name: p.name, role: p.role, line: p.line, img: p.img, alt: p.alt, chips: p.chips, price: 'From ' + money(p.fee) + ' per session', book: () => SHURA.set('shura.pick', p.id) }));
     const tcount = matched.length === 1 ? '1 therapist' : matched.length + ' therapists';
     const tnone = matched.length === 0;
     const clearFilters = () => { SHURA.set('shura.matchNext', null); this.setState({ f: {}, fopen: null, fq: '', need: '', fTouched: true }); };
